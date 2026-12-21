@@ -1,0 +1,4 @@
+﻿set,valid_unique,reference_unique,exact_matches,exact_recovery_pct,absent_molecules,reference_scaffolds,matched_scaffolds,scaffold_recovery_pct,reference_cyclic_molecules,ref_cyclic_on_matched_scaffolds,ref_cyclic_on_matched_pct,generated_scaffolds,absent_scaffolds,absent_scaffolds_pct,generated_cyclic,cyclic_on_listed,cyclic_on_absent,cyclic_on_absent_pct_of_cyclic,cyclic_on_absent_pct_of_all,generated_acyclic,heavy_atom_overlap_pct,ring_count_overlap_pct
+H,471721,1788,389,21.7561521,471332,740,395,53.3783784,1713,1228,71.6870987,210974,210579,99.8127731,461305,100679,360626,78.1751769,76.4490027,10416,94.42837,87.0832435
+T,448377,1788,384,21.4765101,447993,740,389,52.5675676,1713,1239,72.3292469,188815,188426,99.7939782,439478,92748,346730,78.8958719,77.3300147,8899,93.9851715,83.6610137
+HT,886337,1788,466,26.0626398,885871,740,431,58.2432432,1713,1300,75.890251,366688,366257,99.8824614,867805,177183,690622,79.5826251,77.9186698,18532,93.1949682,84.2163353

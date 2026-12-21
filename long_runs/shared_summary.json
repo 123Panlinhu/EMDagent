@@ -1,0 +1,32 @@
+{
+  "shared": {
+    "mol": 33761,
+    "rings": 33101,
+    "h": 992,
+    "t": 458,
+    "pair": 56,
+    "delta": {
+      "positive": 56,
+      "zero": 0,
+      "negative": 0,
+      "median": 0.11,
+      "q1": 0.09,
+      "q3": 0.13
+    },
+    "unequal": 56,
+    "different_sets": 0,
+    "only_h": 936,
+    "only_t": 402,
+    "union": 1394,
+    "neither": 31707
+  },
+  "first_seen_counts_verified": true,
+  "summary_sha256": {
+    "H": "3bdb19c13c8141d3d5b71db9e82bbfce7bc1dad38c080449d1a4edb653b0be03",
+    "T": "7ca70427bcd7e5ca422fe6beed01b3e38db7470e1ed67e0dff2205a4d3ed66ea"
+  },
+  "representative_sha256": {
+    "H": "a2399692acca542b0d7c20598e2bfa127d0497fd381caa894829d3da3f362508",
+    "T": "9c0c1148abb03be8b7d7f2914db657786043d9b80329df2ff03bfc544790a162"
+  }
+}
