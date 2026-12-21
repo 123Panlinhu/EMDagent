@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use the EMDagent source data or analysis scripts, please cite this dataset."
+type: dataset
+title: "EMDagent: Source data and analysis code for ‘An AI agent increases candidate yield and scaffold coverage in energetic molecule design’"
+authors:
+  - family-names: "Pan"
+    given-names: "Linhu"
+  - family-names: "Wang"
+    given-names: "Ruihui"
+  - family-names: "Su"
+    given-names: "Yinuo"
+  - family-names: "Yang"
+    given-names: "Zixuan"
+  - family-names: "Feng"
+    given-names: "Xiaoyu"
+  - family-names: "Wang"
+    given-names: "Yi"
+  - family-names: "Qi"
+    given-names: "Xiujuan"
+  - family-names: "Song"
+    given-names: "Siwei"
+  - family-names: "Zhang"
+    given-names: "Qinghua"
+date-released: 2026-12-21
+commit: "6dd308fac7cc6b7551e39e4a381ee32fdbba34c6"
+url: "https://github.com/123Panlinhu/EMDagent-Source-Data"
