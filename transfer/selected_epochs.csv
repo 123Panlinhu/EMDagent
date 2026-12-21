@@ -1,0 +1,3 @@
+epoch,route,sha256,also_in_frozen_agent,min_validation_ce
+39,one_transfer,336a8c5901e9f3ebd2b7daffbc0b4dc161defdaa6ab32f0101b123243a723c55,0,1.239568
+44,two_transfer,fa51df93e483f809c1da6ecb7ec22819f844805f02ca25d19b5cac23f651716a,1,1.188807

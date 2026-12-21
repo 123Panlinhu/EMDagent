@@ -1,0 +1,16 @@
+metric,one_transfer,two_transfer
+requested_rows,128,128
+valid_export_count,58,66
+connected_export_count,53,63
+eligible_export_count,49,55
+unique_eligible_count,49,55
+novel_target_count,48,55
+intermediate_overlap_count,1,1
+novel_common_union_count,47,54
+eligible_unique_novel_yield,0.3671875,0.421875
+intdiv1_eligible,0.8633245293595583,0.8488756627133279
+unique_nonempty_scaffolds,45,52
+acyclic_eligible_rate,0.061224489795918366,0.03636363636363636
+snn_target_valid,0.27969120193927566,0.3008968956640429
+snn_target_train,0.3603642431315246,0.3663188051936435
+snn_intermediate_train,0.38702276863936547,0.37355239285919634
