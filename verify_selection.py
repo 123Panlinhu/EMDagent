@@ -1,0 +1,119 @@
+"""Check the anonymised counts accompanying Figs. 3–5. Python 3, standard library."""
+from pathlib import Path
+from decimal import Decimal as D
+from collections import defaultdict, Counter
+from itertools import product
+from statistics import median
+import csv
+
+if not __debug__:
+    raise RuntimeError("Run Python without -O or -OO so that checks are enabled.")
+
+root = Path(__file__).resolve().parent
+def read(name):
+    with (root / name).open(encoding="utf-8-sig",newline="") as f:
+        return list(csv.DictReader(f))
+
+# One validated plan per transition. The number of language model turns can differ.
+logs = read('benchmark/decision_rounds.csv')
+runs = defaultdict(list)
+for r in logs:
+    runs[r['task'],r['seed_index'],r['arm']].append(r)
+    assert int(r['parents'])==24 and int(r['requests'])==1024
+    assert int(r['plan_submissions'])-int(r['repairs'])==int(int(r['turns'])>0)
+    assert not int(r['fallback'])
+assert len(logs)==2640 and len(runs)==880
+for r in read('benchmark/workload.csv'):
+    plan = runs.get((r['task'],r['seed_index'],r['arm']),[])
+    assert sorted(int(x['round']) for x in plan)==([] if r['arm']=='htvs' else [2,3,4])
+    for key in ('turns','repairs'):
+        assert sum(int(x[key]) for x in plan)==int(r[key])
+agents = [r for r in logs if int(r['turns'])]
+assert len(agents)==1440 and sum(int(r['repairs']) for r in agents)==28
+assert sum(int(r['turns']) for r in agents)==3535
+print('Verified 2,640 plans and 3,535 model turns across 11 iterative policies.')
+
+# Rank is assigned separately for the quantum analysis. Fig. 4g orders the counts.
+sc = read('long_runs/representative_pairs.csv')
+cand = read('long_runs/representative_candidates.csv')
+assert len(sc)==56 and len(cand)==300
+assert [int(x['size_rank']) for x in sorted(sc,key=lambda r:tuple(int(r[k]) for k in
+    ['scaffold_heavy_atoms','scaffold_rings','scaffold_string_rank']))]==list(range(1,57))
+assert sorted(int(r['scaffold_string_rank']) for r in sc)==list(range(1,57))
+assert Counter(r['task'] for r in cand)=={'H':173,'T':127}
+assert len({(r['candidate_id'],r['task'])for r in cand})==300
+figure=[(int(r['H_records']),int(r['T_records']))for r in read('long_runs/shared_counts.csv')]
+assert sorted([(int(r['H_count']),int(r['T_count'])) for r in sc],key=lambda u:(-sum(u),-u[0]))==figure
+groups=defaultdict(list)
+for c in cand:
+    groups[c['size_rank'],c['task']].append(c)
+delta=[]
+all_delta=[]
+ties=0
+matches=0
+case={}
+for s in sc:
+    k=s['size_rank']
+    records=[]
+    winners=[]
+    tie=False
+    for t in 'HT':
+        members=groups[k,t]
+        assert len(members)==int(s[t+'_count'])
+        score=lambda x:D(x['min_standardised_margin'])
+        assert min(map(score,members))>0
+        win=min(members,key=lambda x:(-score(x),x['candidate_id']))
+        n=sum(score(y)==score(win) for y in members)
+        assert n==int(s[t+'_tied_at_top'])
+        tie |= n>1
+        assert [y for y in members if int(y['retained'])]==[win]
+        assert win['candidate_id']==s[t+'_id']
+        winners.append(win)
+        records.append(members)
+        if s['figure5_pair']:
+            case[s['figure5_pair'],t]=k,win['candidate_id']
+    ties+=int(tie)
+    dif=lambda h,t: D(h['density_offset_g_cm3'])-D(t['density_offset_g_cm3'])
+    delta.append(dif(*winners))
+    assert delta[-1]==D(s['H_minus_T_g_cm3'])
+    same=sum(h['candidate_id']==t['candidate_id'] for h,t in product(*records))
+    matches+=same
+    assert same==int(s['identical_pairs'])
+    diff=[dif(h,t)for h,t in product(*records)]
+    all_delta.extend(diff)
+    assert (len(diff),sum(d>0 for d in diff),diff.count(0),sum(d<0 for d in diff))==tuple(
+        int(s[col]) for col in ['all_pairs','H_higher','equal_density','T_higher'])
+assert sum(a==b==1 for a,b in figure)==19 and ties==10
+assert matches==0 and len(all_delta)==383 and sum(d>0 for d in all_delta)==380 and min(all_delta)==0
+assert min(delta)>0 and median(delta)==D('0.11')
+assert [int(case[str(j),'H'][0]) for j in range(1,7)]==[1,11,21,31,41,56]
+print('Verified 112 selected records on 56 scaffolds, 383 pairings and 6 case selections.')
+
+units=read('quantum/six_pair_link.csv')
+assert len(units)==len(case)==12
+levels={}
+for r in units:
+    key=(r['pair'],r['task'])
+    assert case[key]==(r['size_rank'],r['candidate_id'])
+    h,l=D(r['HOMO_hartree']),D(r['LUMO_hartree'])
+    levels[key]=(l-h,(l+h)/2)
+diffs={p:tuple(abs(a-b) for a,b in zip(levels[p,'H'],levels[p,'T'])) for p in '123456'}
+for r in read('quantum/pair_differences.csv'):
+    for x,name in zip(diffs[r['pair']],('d_gap_eV','d_mid_eV')):
+        assert abs(x*D('27.211386245988')-abs(D(r[name])))<D('0.000001')
+assert min(diffs,key=lambda p:diffs[p][0])=='4'
+assert diffs['4']==(D('0.00288'),D('0.08699'))
+# This check aggregates released scaffold summaries. Molecular log files are not required.
+freq=read('quantum/pair4_by_scaffold.csv')
+families=read('quantum/family_profiles.csv')
+assert len(freq)==len(families)==224
+for a,b in zip(freq,families):
+    assert (a['family'],a['members'],a['all_pairs'])==(b['family'],b['members'],b['pairs'])
+    assert 0<=int(a['also_midpoint_at_least_pair4'])<=int(a['gap_at_most_pair4'])<=int(a['all_pairs'])
+def total(field):
+    counts=[int(r[field]) for r in freq]
+    return sum(counts),sum(v>0 for v in counts)
+assert total('all_pairs')==(14208,224)
+assert total('gap_at_most_pair4')==(1639,104)
+assert total('also_midpoint_at_least_pair4')==(7,4)
+print('Verified pair 4 thresholds and scaffold totals for the separate 1,551-molecule archive.')

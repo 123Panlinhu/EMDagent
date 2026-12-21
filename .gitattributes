@@ -1,0 +1,5 @@
+# Preserve the original bytes on all platforms for MANIFEST.sha256.
+* -text
+*.zip binary
+*.pdf binary
+*.npz binary
