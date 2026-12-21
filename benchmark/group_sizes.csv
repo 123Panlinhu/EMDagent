@@ -1,0 +1,961 @@
+arm,task,seed_index,sizes
+full,H,0,1 1 1 1 1 1 1 1 2 2 2 2 2 2 3 3 3 3 4 4 8 8
+deterministic,H,0,1 1 1 1 1 2 2 2 2 2 3 3 4 4 6 11
+random_random,H,0,1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 6
+exp3_ucb,H,0,1 1 1 1 1 1 1 1 2 2 2 2 2 2 3 4 4 4 8
+ts_llm_parent,H,0,1 1 1 1 1 1 1 2 2 2 2 2 2 3 3 4 4 4 6 6
+permuted_source_feedback,H,0,1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 3 3 4 4 4 8 8
+no_source_feedback,H,0,1 1 1 1 2 2 2 2 2 3 3 4 8
+parent_only,H,0,1 1 1 1 2 2 2 2 2 2 2 3 3 3 4 8
+allocation_only,H,0,1 1 1 1 1 1 2 2 2 2 2 3 4 4 6 11
+ts_ei,H,0,1 1 1 1 2 2 2 2 2 3 3 3 4 4 6 8 8
+ucb1_diversity,H,0,1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 6 9
+htvs,H,0,1 1 1 1 1 2 2 2 2 3 3 4
+full,H,1,1 2 2 2 3 3 3 4 4 4 5 8
+deterministic,H,1,1 2 2 2 3 3 3 4 6
+random_random,H,1,1 1 1 1 1 1 2 2 2 3 4 4 5 5 8
+exp3_ucb,H,1,1 1 2 2 2 3 3 3 4 4 4 5 8
+ts_llm_parent,H,1,1 2 2 2 3 3 3 4 4 5 8
+permuted_source_feedback,H,1,1 1 2 2 2 3 3 3 4 5 5 8
+no_source_feedback,H,1,1 1 2 2 2 3 3 3 4 4 8
+parent_only,H,1,2 2 2 3 3 3 3 4 5 5 6
+allocation_only,H,1,1 1 2 2 2 2 2 3 3 3 4 6
+ts_ei,H,1,1 1 1 1 1 2 2 2 3 3 3 4 4 5 8
+ucb1_diversity,H,1,1 1 1 2 2 2 3 3 4 4 5 6
+htvs,H,1,1 1 1 1 1 2 2 2 2 3 4 4
+full,H,2,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 4 5 8 17
+deterministic,H,2,1 1 1 1 1 1 1 2 2 2 3 3 4 5 6 17
+random_random,H,2,1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 4 4 5 8 13
+exp3_ucb,H,2,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 4 4 5 8
+ts_llm_parent,H,2,1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 4 5 8 17
+permuted_source_feedback,H,2,1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 4 5 8 17
+no_source_feedback,H,2,1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 4 5 6 17
+parent_only,H,2,1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 4 5 6 17
+allocation_only,H,2,1 1 1 1 1 1 1 1 2 2 2 3 3 4 5 6 17
+ts_ei,H,2,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 4 5 8 17
+ucb1_diversity,H,2,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 4 5 6 17
+htvs,H,2,1 1 1 1 1 1 2 2 2 2 3 4 4
+full,H,3,1 1 1 1 1 1 1 2 2 2 2 3 3 4 5 8
+deterministic,H,3,1 1 1 1 1 2 2 2 2 3 3 4 5 6 15
+random_random,H,3,1 1 1 1 2 2 2 2 3 3 3 5 8 8
+exp3_ucb,H,3,1 1 1 1 1 1 1 1 2 2 2 3 3 3 4 4 5 8
+ts_llm_parent,H,3,1 1 1 1 1 1 2 2 2 2 3 3 4 5 8
+permuted_source_feedback,H,3,1 1 1 1 1 1 1 1 2 2 2 2 3 3 3 4 5 8
+no_source_feedback,H,3,1 1 1 1 1 2 2 2 2 3 3 4 5 8
+parent_only,H,3,1 1 1 1 1 1 2 2 2 2 3 3 4 5 5 8
+allocation_only,H,3,1 1 1 1 2 2 2 3 3 4 5 6 15
+ts_ei,H,3,1 1 1 1 1 1 2 2 2 3 3 3 4 5 8
+ucb1_diversity,H,3,1 1 1 1 1 1 1 2 2 2 3 3 4 5 6
+htvs,H,3,1 1 1 1 2 2 2 2 2 3 3 4
+full,H,4,1 1 1 1 2 2 2 3 3 4 6 8 8 10
+deterministic,H,4,1 1 1 2 2 2 3 3 4 6 6
+random_random,H,4,1 1 1 1 1 1 1 1 2 2 2 2 2 3 4 8 9
+exp3_ucb,H,4,1 1 1 1 1 2 2 2 3 4 4 8 10
+ts_llm_parent,H,4,1 1 1 1 1 2 2 2 3 3 4 6 8 8 10
+permuted_source_feedback,H,4,1 1 1 1 2 2 2 3 4 4 5 6 6 8
+no_source_feedback,H,4,1 1 1 1 1 2 2 2 2 3 3 4 6 8 8
+parent_only,H,4,1 1 1 1 2 2 2 2 3 3 4 6 8 8
+allocation_only,H,4,1 1 1 1 1 1 1 2 2 2 3 3 4 6 6
+ts_ei,H,4,1 1 1 1 1 1 2 2 2 3 4 4 8 10
+ucb1_diversity,H,4,1 1 1 1 2 2 2 3 4 4 6 6
+htvs,H,4,1 1 1 1 1 2 2 2 2 3 4 4
+full,H,5,1 1 1 1 1 1 2 2 2 2 2 3 3 4 6
+deterministic,H,5,1 1 1 1 1 1 1 1 2 2 2 2 3 3 3 4 6
+random_random,H,5,1 1 1 1 1 1 1 1 2 2 2 2 2 2 3 3 8
+exp3_ucb,H,5,1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 8
+ts_llm_parent,H,5,1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 6
+permuted_source_feedback,H,5,1 1 1 1 1 2 2 2 2 2 3 3 4 8
+no_source_feedback,H,5,1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 3 3 4 4 8
+parent_only,H,5,1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 8
+allocation_only,H,5,1 1 1 1 1 1 1 1 2 2 2 2 3 3 3 4 6
+ts_ei,H,5,1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 8
+ucb1_diversity,H,5,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 6
+htvs,H,5,1 1 2 2 2 2 3 3 4
+full,H,6,1 1 1 1 1 1 2 2 2 2 2 2 3 4 4 4 8
+deterministic,H,6,2 2 2 2 2 3 3 4 6
+random_random,H,6,1 1 1 1 1 1 2 2 2 2 4 4 4 8
+exp3_ucb,H,6,1 1 1 1 1 1 1 2 2 2 2 2 2 3 3 4 4 5 8
+ts_llm_parent,H,6,1 1 1 1 1 2 2 2 2 2 3 3 4 4 6
+permuted_source_feedback,H,6,1 1 1 1 1 1 2 2 2 2 2 2 4 4 4 4 6
+no_source_feedback,H,6,1 1 2 2 2 2 2 3 4 4 6 8
+parent_only,H,6,1 1 1 2 2 2 2 3 3 4 4 5 8
+allocation_only,H,6,1 1 1 2 2 2 2 3 4 4 6
+ts_ei,H,6,1 1 1 1 1 1 1 1 2 2 2 2 2 2 3 3 4 4 8
+ucb1_diversity,H,6,1 1 1 1 1 1 2 2 2 2 2 3 3 4 5 6
+htvs,H,6,1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,7,1 1 1 1 2 2 2 3 3 4 6
+deterministic,H,7,1 2 2 2 3 3 4 4 5 6
+random_random,H,7,1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 8
+exp3_ucb,H,7,1 1 1 1 1 1 2 2 2 3 3 4 4 5 8
+ts_llm_parent,H,7,2 2 2 3 3 4 5 8
+permuted_source_feedback,H,7,1 1 1 1 2 2 2 3 3 4 5 8
+no_source_feedback,H,7,1 2 2 2 3 3 4 8
+parent_only,H,7,1 2 2 2 3 3 4 4 5 6
+allocation_only,H,7,1 2 2 2 3 3 4 5 6
+ts_ei,H,7,2 2 2 3 3 4 5 8 8
+ucb1_diversity,H,7,1 1 1 1 1 2 2 2 3 3 4 5 5 6 6
+htvs,H,7,1 1 1 1 2 2 2 2 2 3 3 4
+full,H,8,1 1 1 1 2 2 2 2 3 4 4 4 4 6 8 8
+deterministic,H,8,1 1 2 2 2 3 3 4 4 6
+random_random,H,8,1 1 1 1 1 2 2 2 2 3 3 4 4 7 8
+exp3_ucb,H,8,1 1 1 1 1 2 2 2 2 3 4 4 4 4 8 8
+ts_llm_parent,H,8,1 1 1 2 2 2 3 3 4 4 4 6 6 8
+permuted_source_feedback,H,8,1 1 1 2 2 2 2 3 4 4 4 4 8 8
+no_source_feedback,H,8,1 1 2 2 2 3 4 4 4 4 8 8
+parent_only,H,8,1 1 1 2 2 2 3 3 4 4 6 8 8
+allocation_only,H,8,1 1 1 2 2 2 3 4 4 4 6
+ts_ei,H,8,1 1 1 1 2 2 2 3 3 4 4 4 7 8 8
+ucb1_diversity,H,8,1 1 1 1 2 2 2 3 4 4 4 6
+htvs,H,8,1 1 1 2 2 2 2 3 3 4
+full,H,9,1 1 2 2 2 2 3 3 3 4 4 4 7 8
+deterministic,H,9,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 6 7
+random_random,H,9,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 3 3 4 4 4 7 8
+exp3_ucb,H,9,1 1 1 1 1 1 1 2 2 2 3 3 4 4 6 7 8
+ts_llm_parent,H,9,1 1 2 2 2 2 2 3 3 3 4 4 4 7 7 8
+permuted_source_feedback,H,9,1 1 2 2 2 2 3 3 3 4 4 4 7 8
+no_source_feedback,H,9,1 1 1 1 1 2 2 2 2 2 3 3 3 4 7 8
+parent_only,H,9,1 1 2 2 2 3 3 3 4 4 4 7 8
+allocation_only,H,9,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 4 6 6
+ts_ei,H,9,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 7 8
+ucb1_diversity,H,9,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 6 6
+htvs,H,9,1 1 1 1 1 1 2 2 2 2 3 4 4
+full,H,10,1 1 1 1 1 1 1 1 2 2 2 2 2 2 3 3 4 5 8
+deterministic,H,10,1 1 1 2 2 2 3 4 4 5 6
+random_random,H,10,1 1 1 1 1 1 2 2 2 2 3 3 4 5 5 6
+exp3_ucb,H,10,1 1 1 1 1 1 2 2 2 2 2 2 3 4 5 8 12
+ts_llm_parent,H,10,1 1 1 2 2 2 2 2 2 3 3 4 5 8
+permuted_source_feedback,H,10,1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 3 3 4 5 8
+no_source_feedback,H,10,1 1 1 2 2 2 2 2 3 3 4 4 5 8
+parent_only,H,10,1 1 1 2 2 2 2 2 2 3 4 4 5 8
+allocation_only,H,10,1 1 1 2 2 2 3 3 4 5 6
+ts_ei,H,10,1 1 1 1 2 2 2 2 2 2 2 3 3 4 5 8
+ucb1_diversity,H,10,1 1 1 1 2 2 2 3 3 4 5 6
+htvs,H,10,1 1 1 1 1 1 1 1 1 2 2 2 2 3 4 4
+full,H,11,1 1 1 2 2 2 2 3 3 3 4 4 8
+deterministic,H,11,1 1 1 2 2 2 3 3 4 4 6
+random_random,H,11,1 1 1 1 1 2 2 2 2 2 3 3 8
+exp3_ucb,H,11,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 3 4 5 8
+ts_llm_parent,H,11,1 2 2 2 2 3 3 3 4 4 6
+permuted_source_feedback,H,11,1 1 1 1 2 2 2 2 3 3 3 4 5 8
+no_source_feedback,H,11,1 1 1 1 2 2 2 2 3 3 3 4 5 8
+parent_only,H,11,1 1 2 2 2 2 2 3 3 3 4 4 8
+allocation_only,H,11,1 1 1 2 2 2 3 3 4 6
+ts_ei,H,11,1 1 1 2 2 2 2 3 3 3 4 5 8 8
+ucb1_diversity,H,11,1 1 1 1 1 2 2 2 3 3 4 4 6
+htvs,H,11,1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,12,1 1 1 2 2 2 3 3 3 3 4 4 8
+deterministic,H,12,1 1 1 1 2 2 2 2 3 3 4 4 5 6
+random_random,H,12,1 1 1 1 1 2 2 2 2 2 3 3 3 4 8
+exp3_ucb,H,12,1 1 1 1 1 2 2 2 3 3 4 4 4 5 8
+ts_llm_parent,H,12,1 1 1 2 2 2 3 3 3 4 4 4 8
+permuted_source_feedback,H,12,1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 3 3 3 4 4 8
+no_source_feedback,H,12,1 1 1 1 1 2 2 2 3 3 3 3 4 8
+parent_only,H,12,1 1 1 1 2 2 2 2 3 3 3 4 4 4 8
+allocation_only,H,12,1 1 1 2 2 2 2 3 3 4 4 5 6
+ts_ei,H,12,1 1 1 2 2 2 3 3 4 4 8
+ucb1_diversity,H,12,1 1 1 1 1 2 2 2 2 3 4 4 4 5 6
+htvs,H,12,1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 4 4
+full,H,13,1 1 1 1 1 2 2 2 2 2 3 3 4 8
+deterministic,H,13,1 1 1 1 2 2 2 3 3 4 6
+random_random,H,13,1 1 1 1 1 1 1 1 2 2 2 2 3 3 3 4 8
+exp3_ucb,H,13,1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 3 4 8
+ts_llm_parent,H,13,1 1 1 1 1 1 1 2 2 2 2 2 2 3 3 3 4 8
+permuted_source_feedback,H,13,1 1 1 1 1 2 2 2 2 2 2 3 3 4 6
+no_source_feedback,H,13,1 1 1 1 1 1 2 2 2 2 2 2 3 3 4 8
+parent_only,H,13,1 1 1 1 1 2 2 2 2 2 3 3 4 8
+allocation_only,H,13,1 1 1 1 2 2 2 3 3 4 6
+ts_ei,H,13,1 1 1 1 1 1 2 2 2 2 2 2 2 3 3 4 7 8
+ucb1_diversity,H,13,1 1 1 1 1 1 1 2 2 2 3 4 6 9
+htvs,H,13,1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,14,1 1 1 2 2 2 2 2 3 3 3 4 4 4 4 6 8 9 15 16
+deterministic,H,14,1 1 1 1 2 2 2 3 4 4 6 15
+random_random,H,14,1 1 1 1 1 1 2 2 2 2 3 4 4 4 6 8 9 14
+exp3_ucb,H,14,1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 4 4 8 15
+ts_llm_parent,H,14,1 1 1 1 2 2 2 2 3 3 4 4 4 8 9 15
+permuted_source_feedback,H,14,1 1 1 1 2 2 2 2 2 3 3 4 4 4 8 15 16
+no_source_feedback,H,14,1 1 1 2 2 2 3 3 3 4 6 8 9 15
+parent_only,H,14,1 1 1 1 2 2 2 3 3 4 4 6 8 9 15
+allocation_only,H,14,1 1 1 1 2 2 2 3 4 4 6 15
+ts_ei,H,14,1 1 1 1 2 2 2 2 3 3 4 4 4 8 15
+ucb1_diversity,H,14,1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 6 15
+htvs,H,14,1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4
+full,H,15,1 1 1 1 1 1 1 1 2 2 2 3 3 3 4 8
+deterministic,H,15,1 1 2 2 2 2 3 3 3 4 6 6
+random_random,H,15,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 5 8
+exp3_ucb,H,15,1 1 1 1 1 1 2 2 2 2 3 3 3 4 6 8
+ts_llm_parent,H,15,1 1 1 1 1 2 2 2 3 3 3 4 8
+permuted_source_feedback,H,15,1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 8
+no_source_feedback,H,15,1 1 1 2 2 2 3 3 4 8
+parent_only,H,15,1 1 1 1 2 2 2 3 3 4 4 6
+allocation_only,H,15,1 1 1 1 1 1 1 2 2 2 3 3 3 4 6
+ts_ei,H,15,1 2 2 2 2 2 2 3 3 3 4 6 8
+ucb1_diversity,H,15,1 1 1 1 1 1 1 1 2 2 2 3 3 3 4 6
+htvs,H,15,1 1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,16,1 1 1 1 1 1 1 2 2 2 3 3 3 4 4 5 8
+deterministic,H,16,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 6 8
+random_random,H,16,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 3 4 4 6 8
+exp3_ucb,H,16,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 3 4 4 5 8
+ts_llm_parent,H,16,1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 3 4 4 5 8
+permuted_source_feedback,H,16,1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 3 4 4 5 8
+no_source_feedback,H,16,1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 3 4 5 8
+parent_only,H,16,1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 5 6
+allocation_only,H,16,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 6
+ts_ei,H,16,1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 3 4 4 8 8
+ucb1_diversity,H,16,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 6
+htvs,H,16,1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,17,1 1 1 1 1 2 2 2 2 3 3 3 3 4 4 8
+deterministic,H,17,1 1 1 1 1 2 2 2 2 3 3 4 4 5 6
+random_random,H,17,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 3 3 3 3 4 4 5 6
+exp3_ucb,H,17,1 1 1 1 1 1 1 2 2 2 2 3 3 3 4 4 8
+ts_llm_parent,H,17,1 1 1 1 1 1 2 2 2 2 2 3 3 3 3 3 4 8
+permuted_source_feedback,H,17,1 1 1 1 1 1 2 2 2 3 3 3 3 4 4 6
+no_source_feedback,H,17,1 2 2 2 2 3 3 3 3 4 4 8
+parent_only,H,17,1 1 1 1 1 2 2 2 2 2 3 3 3 3 4 8
+allocation_only,H,17,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 4 5 6
+ts_ei,H,17,1 1 1 1 1 1 2 2 2 2 2 3 3 3 4 8
+ucb1_diversity,H,17,1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 4 4 5 6
+htvs,H,17,1 1 1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,18,1 1 1 1 1 1 2 2 2 2 3 3 3 4 4 8 8
+deterministic,H,18,1 1 1 2 2 2 2 2 3 4 4 6
+random_random,H,18,1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 4 4 6 8
+exp3_ucb,H,18,1 1 1 1 1 1 2 2 2 2 2 3 3 4 4 7 8 8
+ts_llm_parent,H,18,1 1 1 1 2 2 2 2 2 3 3 4 4 8 8
+permuted_source_feedback,H,18,1 1 1 1 1 1 2 2 2 2 3 3 3 4 4 8 8
+no_source_feedback,H,18,1 1 1 1 1 2 2 2 2 3 3 3 4 4 4 8 8
+parent_only,H,18,1 1 1 2 2 2 2 2 3 3 4 4 8 8
+allocation_only,H,18,1 1 1 1 2 2 2 2 2 3 4 4 6
+ts_ei,H,18,1 1 2 2 2 2 2 3 3 4 4 8
+ucb1_diversity,H,18,1 1 1 1 1 1 2 2 2 2 2 3 3 4 4 6
+htvs,H,18,1 1 1 1 1 1 1 2 2 2 2 3 4 4
+full,H,19,1 1 1 2 2 2 2 2 3 3 3 4 8
+deterministic,H,19,1 1 2 2 2 3 3 4 6
+random_random,H,19,1 1 1 2 2 2 2 2 2 3 4 6 8
+exp3_ucb,H,19,1 1 1 1 1 1 1 1 2 2 2 2 3 3 3 3 4 8
+ts_llm_parent,H,19,2 2 2 2 3 3 3 4 8 9
+permuted_source_feedback,H,19,1 1 1 1 1 2 2 2 2 3 3 3 3 3 4 8
+no_source_feedback,H,19,1 1 1 1 2 2 2 2 2 3 3 3 3 4 8
+parent_only,H,19,2 2 2 2 3 3 3 4 8 8
+allocation_only,H,19,1 1 2 2 2 3 3 4 6
+ts_ei,H,19,1 1 1 2 2 2 2 2 3 3 3 4 8
+ucb1_diversity,H,19,1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 6
+htvs,H,19,1 1 1 1 1 2 2 2 2 3 4 4
+full,H,20,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 8 12
+deterministic,H,20,1 1 1 1 1 1 1 2 2 2 3 3 4 6 6
+random_random,H,20,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 4 8 9 9
+exp3_ucb,H,20,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 8 12
+ts_llm_parent,H,20,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 8 12
+permuted_source_feedback,H,20,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 8
+no_source_feedback,H,20,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 8
+parent_only,H,20,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 6 8
+allocation_only,H,20,1 1 1 1 1 1 1 1 2 2 2 3 4 4 6 6
+ts_ei,H,20,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 3 4 8 8
+ucb1_diversity,H,20,1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 6 6
+htvs,H,20,1 1 1 1 1 2 2 2 2 2 3 3 4
+full,H,21,1 1 1 1 2 2 2 3 3 4 4 6 6 12
+deterministic,H,21,1 1 2 2 2 3 3 4 6 6
+random_random,H,21,1 1 1 1 1 1 2 2 2 3 4 4 4 6 8 12
+exp3_ucb,H,21,1 1 1 1 1 2 2 2 3 4 4 4 6 8 12
+ts_llm_parent,H,21,1 2 2 2 3 3 4 6 6 12
+permuted_source_feedback,H,21,1 1 1 1 1 2 2 2 2 3 3 4 4 6 6 12
+no_source_feedback,H,21,1 1 2 2 2 3 3 4 6 8 12
+parent_only,H,21,1 1 2 2 2 3 3 4 6 8 12
+allocation_only,H,21,1 1 1 2 2 2 2 3 3 4 6 6
+ts_ei,H,21,1 1 1 2 2 2 3 3 4 8 9
+ucb1_diversity,H,21,1 1 1 1 2 2 2 3 3 4 6 6
+htvs,H,21,1 1 1 1 1 1 2 2 2 2 2 3 3 4
+full,H,22,1 1 1 2 2 2 2 3 3 4 4 4 8 11
+deterministic,H,22,1 1 1 2 2 2 3 3 4 4 6 8
+random_random,H,22,1 1 1 1 1 2 2 2 3 3 4 4 6 8
+exp3_ucb,H,22,1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 4 5 8
+ts_llm_parent,H,22,1 1 1 2 2 2 3 3 4 4 8
+permuted_source_feedback,H,22,1 1 1 1 2 2 2 3 4 4 4 8 27
+no_source_feedback,H,22,1 1 1 1 2 2 2 2 2 3 3 4 4 8 11
+parent_only,H,22,1 1 1 1 1 1 2 2 2 3 3 4 4 7 8
+allocation_only,H,22,1 1 1 1 2 2 2 3 3 4 4 5 6 8
+ts_ei,H,22,1 1 1 1 1 2 2 2 3 3 4 4 8 11
+ucb1_diversity,H,22,1 1 1 1 1 2 2 2 3 4 4 4 5 6
+htvs,H,22,1 1 1 1 1 1 1 2 2 2 2 3 4 4
+full,H,23,1 1 1 1 2 2 2 3 4 6 8
+deterministic,H,23,1 1 1 2 2 2 3 3 4 6
+random_random,H,23,1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 4 8
+exp3_ucb,H,23,1 1 1 1 1 1 1 2 2 2 2 3 4 6 8
+ts_llm_parent,H,23,1 1 1 1 2 2 2 3 4 6 8
+permuted_source_feedback,H,23,1 1 1 1 1 2 2 2 2 3 4 6 8
+no_source_feedback,H,23,1 1 2 2 2 3 5 6 8 16
+parent_only,H,23,1 1 1 2 2 2 3 4 6 8
+allocation_only,H,23,1 1 1 2 2 2 2 3 3 4 6
+ts_ei,H,23,1 1 1 2 2 2 2 3 4 6 8
+ucb1_diversity,H,23,1 1 1 1 1 1 2 2 2 2 2 3 3 4 6
+htvs,H,23,1 1 1 1 1 1 1 1 1 2 2 2 2 4 4 5
+full,H,24,1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 8
+deterministic,H,24,1 1 1 1 1 1 1 2 2 2 3 3 4 6
+random_random,H,24,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 4 4 4 8
+exp3_ucb,H,24,1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 4 4 4 8
+ts_llm_parent,H,24,1 1 1 1 1 1 2 2 2 2 2 2 3 3 4 4 6
+permuted_source_feedback,H,24,1 1 1 1 1 1 1 1 2 2 2 2 2 3 4 4 4 8
+no_source_feedback,H,24,1 1 1 1 1 1 2 2 2 2 3 3 4 4 8
+parent_only,H,24,1 1 1 1 1 1 2 2 2 2 2 2 3 3 4 4 8
+allocation_only,H,24,1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 6
+ts_ei,H,24,1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 4 4 8
+ucb1_diversity,H,24,1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 6
+htvs,H,24,1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,25,1 1 2 2 2 2 2 2 3 3 4 8
+deterministic,H,25,1 1 1 2 2 2 3 3 4 5 6
+random_random,H,25,1 1 1 1 1 1 1 1 2 2 2 2 2 2 3 3 4 6
+exp3_ucb,H,25,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 8
+ts_llm_parent,H,25,1 1 2 2 2 2 3 3 4 8
+permuted_source_feedback,H,25,1 1 2 2 2 2 2 2 3 3 4 8
+no_source_feedback,H,25,1 2 2 2 2 3 3 4 4 8
+parent_only,H,25,1 1 2 2 2 2 2 2 3 3 4 8
+allocation_only,H,25,1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 6
+ts_ei,H,25,1 1 1 1 2 2 2 2 3 3 4 4 8
+ucb1_diversity,H,25,1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 6
+htvs,H,25,1 1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,26,1 1 1 1 2 2 2 3 3 3 4 4 5 8
+deterministic,H,26,1 1 2 2 2 3 3 4 4 4 5 6
+random_random,H,26,1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 4 4 8
+exp3_ucb,H,26,1 1 1 1 1 1 2 2 2 3 3 3 4 4 4 5 8 10
+ts_llm_parent,H,26,1 1 1 2 2 2 3 3 4 4 5 8
+permuted_source_feedback,H,26,1 1 1 1 1 1 2 2 2 3 3 4 4 4 5 8
+no_source_feedback,H,26,1 1 1 2 2 2 3 3 4 4 5 8 8
+parent_only,H,26,1 1 1 1 1 2 2 2 3 4 4 5 5 8 8
+allocation_only,H,26,1 1 2 2 2 3 3 4 5 6
+ts_ei,H,26,1 1 1 2 2 2 3 3 4 4 4 8
+ucb1_diversity,H,26,1 1 1 1 1 1 2 2 2 3 3 4 5 6
+htvs,H,26,1 1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,27,1 1 1 1 2 2 2 2 2 3 3 3 4 4 8 8
+deterministic,H,27,1 1 2 2 2 3 3 4 6
+random_random,H,27,1 1 1 1 1 2 2 2 2 2 2 3 3 4 6
+exp3_ucb,H,27,1 1 1 1 1 1 2 2 2 2 3 3 4 4 8
+ts_llm_parent,H,27,1 1 1 2 2 2 2 2 2 3 3 4 4 4 6
+permuted_source_feedback,H,27,1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 3 4 4 6 8
+no_source_feedback,H,27,1 1 1 2 2 2 2 2 2 3 3 4 4 8
+parent_only,H,27,1 1 1 2 2 2 2 2 3 3 4 4 4 8 8
+allocation_only,H,27,1 1 2 2 2 3 3 4 6
+ts_ei,H,27,1 1 1 1 2 2 2 2 2 2 3 3 4 4 8
+ucb1_diversity,H,27,1 1 1 1 2 2 2 3 3 4 6
+htvs,H,27,1 1 1 1 2 2 2 2 3 4 5
+full,H,28,1 1 1 2 2 2 2 3 3 4 5 8 14
+deterministic,H,28,1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 5 6
+random_random,H,28,1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 5 6 10
+exp3_ucb,H,28,1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 5 5 8
+ts_llm_parent,H,28,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 5 6 14
+permuted_source_feedback,H,28,1 1 1 2 2 2 2 3 3 4 5 8
+no_source_feedback,H,28,1 1 2 2 2 2 3 3 4 5 8
+parent_only,H,28,1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 5 8
+allocation_only,H,28,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 5 6
+ts_ei,H,28,1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 5 8 14
+ucb1_diversity,H,28,1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 3 4 5 6
+htvs,H,28,1 1 1 1 1 1 1 2 2 2 2 2 3 3 4
+full,H,29,1 1 1 1 2 2 2 3 4 4 6 7
+deterministic,H,29,1 1 2 2 2 3 3 4 6 7
+random_random,H,29,1 1 1 1 1 1 1 1 1 2 2 2 2 3 5 8
+exp3_ucb,H,29,1 1 1 1 1 1 2 2 2 3 4 5 7 8
+ts_llm_parent,H,29,1 2 2 2 3 3 4 7 8
+permuted_source_feedback,H,29,1 1 1 1 1 2 2 2 3 4 4 7 8
+no_source_feedback,H,29,2 2 2 2 3 3 4 6 7
+parent_only,H,29,1 1 2 2 2 3 3 4 7 8
+allocation_only,H,29,1 1 2 2 2 3 3 4 6 7
+ts_ei,H,29,1 1 1 1 2 2 2 3 4 5 7 8
+ucb1_diversity,H,29,1 1 1 1 1 1 1 1 2 2 2 3 3 4 6 7
+htvs,H,29,1 1 1 1 2 2 2 2 3 3 4
+full,H,30,1 1 1 1 1 1 1 1 1 2 2 2 2 3 4 4 4 4 6 16
+deterministic,H,30,1 1 1 1 1 1 1 1 2 2 2 2 3 4 4 4 6
+random_random,H,30,1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 4 4 4 4 8 8
+exp3_ucb,H,30,1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 4 4 8 16
+ts_llm_parent,H,30,1 1 1 1 1 1 2 2 2 3 3 4 4 4 4 8 16
+permuted_source_feedback,H,30,1 1 1 1 1 1 1 2 2 2 3 4 4 4 4 4 8 16
+no_source_feedback,H,30,1 1 1 2 2 2 3 4 4 4 4 8 16
+parent_only,H,30,1 1 1 1 2 2 2 3 4 4 4 4 8 16
+allocation_only,H,30,1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 4 6
+ts_ei,H,30,1 1 1 1 1 1 1 1 2 2 2 2 2 2 3 4 4 4 4 8 16
+ucb1_diversity,H,30,1 1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 4 6
+htvs,H,30,1 1 2 2 2 2 3 4 4
+full,H,31,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 4 6 6 6 11
+deterministic,H,31,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 6
+random_random,H,31,1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 4 5 8 11
+exp3_ucb,H,31,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 4 8
+ts_llm_parent,H,31,1 1 2 2 2 2 3 3 4 4 6 8 8 11
+permuted_source_feedback,H,31,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 6 8 8
+no_source_feedback,H,31,1 1 2 2 2 2 3 3 4 4 6 8 11
+parent_only,H,31,1 1 1 1 1 1 2 2 2 2 3 3 4 4 6 8 11 12
+allocation_only,H,31,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 6
+ts_ei,H,31,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 4 8 8
+ucb1_diversity,H,31,1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 6
+htvs,H,31,1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,32,1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 3 3 4 4 4 4 8
+deterministic,H,32,1 1 1 1 1 2 2 2 2 3 4 4 4 5 6
+random_random,H,32,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 3 4 4 4 7
+exp3_ucb,H,32,1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 4 4 4 5 8
+ts_llm_parent,H,32,1 1 1 1 1 1 1 2 2 2 2 2 2 2 3 4 4 6 8
+permuted_source_feedback,H,32,1 1 1 1 1 1 2 2 2 2 2 2 3 4 4 4 8
+no_source_feedback,H,32,1 1 1 2 2 2 2 2 2 2 2 3 4 4 8
+parent_only,H,32,1 1 1 1 1 2 2 2 2 2 2 3 4 4 6
+allocation_only,H,32,1 1 1 1 1 1 1 1 2 2 2 2 3 4 4 4 4 6
+ts_ei,H,32,1 1 1 1 2 2 2 2 2 2 2 3 4 4 8
+ucb1_diversity,H,32,1 1 1 1 1 1 1 1 1 2 2 2 2 4 4 4 6 8
+htvs,H,32,1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,33,1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 5 8
+deterministic,H,33,1 1 1 1 2 2 2 3 3 4 5 6
+random_random,H,33,1 1 1 1 1 1 1 2 2 2 2 3 3 4 5 8
+exp3_ucb,H,33,1 1 1 1 1 1 1 2 2 2 2 2 2 3 3 4 5 8
+ts_llm_parent,H,33,1 1 1 1 2 2 2 2 3 3 4 8
+permuted_source_feedback,H,33,1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 5 8
+no_source_feedback,H,33,1 1 1 1 1 2 2 2 2 3 3 4 5 6 8
+parent_only,H,33,1 1 2 2 2 2 3 3 4 8
+allocation_only,H,33,1 1 1 1 2 2 2 2 3 3 4 5 6
+ts_ei,H,33,1 1 1 1 1 1 2 2 2 2 2 3 3 4 6 8
+ucb1_diversity,H,33,1 1 1 1 1 1 2 2 2 2 3 3 4 5 6
+htvs,H,33,1 1 1 1 2 2 2 2 3 3 4
+full,H,34,1 1 1 1 2 2 2 2 2 3 3 3 3 4 4 7 8
+deterministic,H,34,1 1 1 2 2 2 2 3 3 4 6 7
+random_random,H,34,1 1 1 1 1 1 1 2 2 2 2 2 2 3 3 4 6 6
+exp3_ucb,H,34,1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 8
+ts_llm_parent,H,34,1 1 1 2 2 2 2 3 3 4 4 6
+permuted_source_feedback,H,34,1 1 1 1 1 2 2 2 2 3 3 3 3 4 4 7 8
+no_source_feedback,H,34,1 1 2 2 2 2 2 3 3 3 4 4 7 8 19
+parent_only,H,34,1 1 1 2 2 2 2 3 3 3 4 4 7 8
+allocation_only,H,34,1 1 1 2 2 2 2 3 3 4 6 7
+ts_ei,H,34,1 1 2 2 2 2 2 3 3 3 4 4 8
+ucb1_diversity,H,34,1 1 1 1 1 2 2 2 2 2 3 3 4 6 7
+htvs,H,34,1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,35,1 1 2 2 2 3 3 4 8
+deterministic,H,35,1 2 2 2 3 3 4 6
+random_random,H,35,1 1 1 1 1 1 2 2 2 3 3 4 6
+exp3_ucb,H,35,1 1 1 1 2 2 2 2 3 3 4 8
+ts_llm_parent,H,35,1 1 2 2 2 3 3 4 6
+permuted_source_feedback,H,35,1 1 1 1 2 2 2 3 3 4 8
+no_source_feedback,H,35,1 1 1 2 2 2 2 3 3 4 8
+parent_only,H,35,1 1 1 2 2 2 3 3 4 8
+allocation_only,H,35,1 1 2 2 2 3 3 4 4 6
+ts_ei,H,35,1 1 2 2 2 3 3 4 4 8
+ucb1_diversity,H,35,1 1 1 1 1 1 2 2 2 3 3 4 6
+htvs,H,35,1 1 1 1 1 1 2 2 2 2 3 3 4
+full,H,36,1 1 1 1 1 1 2 2 2 2 3 3 3 4 8 16
+deterministic,H,36,1 1 2 2 2 2 3 3 3 4 6
+random_random,H,36,1 1 1 1 1 2 2 2 2 2 3 3 3 8 8
+exp3_ucb,H,36,1 1 1 1 1 1 1 1 2 2 2 2 2 3 3 4 8
+ts_llm_parent,H,36,1 1 1 2 2 2 2 3 3 3 4 4 8
+permuted_source_feedback,H,36,1 1 1 1 1 1 2 2 2 3 3 3 4 8 16
+no_source_feedback,H,36,1 1 1 1 1 2 2 2 2 3 3 3 4 8 16
+parent_only,H,36,1 1 1 2 2 2 2 3 3 3 3 4 4 8
+allocation_only,H,36,1 1 1 2 2 2 2 3 3 3 4 6 16
+ts_ei,H,36,1 1 1 1 2 2 2 2 2 3 3 4 4 8
+ucb1_diversity,H,36,1 1 1 1 2 2 2 2 3 3 3 4 6
+htvs,H,36,1 1 1 1 1 2 2 2 2 3 3 4
+full,H,37,1 1 1 1 1 2 2 2 3 3 4 4 8 23
+deterministic,H,37,1 1 1 2 2 2 2 2 3 3 4 6
+random_random,H,37,1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4 4 4 6
+exp3_ucb,H,37,1 1 1 1 1 2 2 2 2 3 3 4 8
+ts_llm_parent,H,37,1 1 1 1 1 2 2 2 3 3 4 4 8 23
+permuted_source_feedback,H,37,1 1 1 1 1 2 2 2 2 3 3 4 4 6
+no_source_feedback,H,37,1 1 1 1 1 2 2 2 3 3 4 4 5 8 20
+parent_only,H,37,1 1 1 2 2 2 3 3 4 4 8 23
+allocation_only,H,37,1 1 1 1 2 2 2 2 3 3 4 6
+ts_ei,H,37,1 1 1 2 2 2 2 2 3 3 4 6 8
+ucb1_diversity,H,37,1 1 1 1 2 2 2 2 3 3 4 6
+htvs,H,37,1 1 1 1 2 2 2 2 2 3 3 4
+full,H,38,1 1 1 1 2 2 2 2 2 3 3 3 4 4 5 8 11
+deterministic,H,38,1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 4 5 6
+random_random,H,38,1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 3 5 5 6
+exp3_ucb,H,38,1 1 1 1 1 1 1 2 2 2 2 2 3 3 3 4 4 5 5 8
+ts_llm_parent,H,38,1 1 1 1 2 2 2 2 2 3 3 3 4 4 5 8
+permuted_source_feedback,H,38,1 1 1 1 1 2 2 2 2 2 3 3 3 4 4 5 8
+no_source_feedback,H,38,1 2 2 2 2 3 3 3 4 8
+parent_only,H,38,1 1 1 1 2 2 2 2 2 3 3 3 4 4 5 8
+allocation_only,H,38,1 1 1 1 1 1 1 2 2 2 3 3 4 4 5 6
+ts_ei,H,38,1 1 1 1 2 2 2 2 2 3 3 3 4 4 5 7 8
+ucb1_diversity,H,38,1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 5 5 6
+htvs,H,38,1 1 1 1 1 2 2 2 2 3 3 4
+full,H,39,1 1 1 1 1 1 1 2 2 2 3 3 3 4 8
+deterministic,H,39,1 1 1 2 2 2 3 3 4 4 5 6
+random_random,H,39,1 1 1 1 1 1 1 1 2 2 2 3 3 3 4 8
+exp3_ucb,H,39,1 1 1 1 1 1 1 1 1 2 2 2 3 3 4 4 8 11
+ts_llm_parent,H,39,1 1 1 1 1 1 2 2 2 3 3 3 4 4 8
+permuted_source_feedback,H,39,1 1 1 1 1 1 1 1 2 2 2 3 3 4 4 8 11
+no_source_feedback,H,39,1 1 1 1 1 2 2 2 3 3 3 4 5 8
+parent_only,H,39,1 1 1 1 1 2 2 2 3 3 3 4 4 8
+allocation_only,H,39,1 1 1 2 2 2 3 3 4 4 5 6
+ts_ei,H,39,1 1 1 1 1 1 2 2 2 3 3 4 4 5 8
+ucb1_diversity,H,39,1 1 1 1 1 1 1 1 1 1 2 2 2 3 4 4 4 6
+htvs,H,39,1 1 1 1 1 1 1 1 1 1 2 2 2 2 3 3 4
+full,T,0,1 1 1 1 1 1 3 3 5 26
+deterministic,T,0,1 1 1 1 1 1 5
+random_random,T,0,1 1 1 1 1 1 1 1 5 5
+exp3_ucb,T,0,1 1 1 1 1 1 1 1 1 1 3 5 5
+ts_llm_parent,T,0,1 1 1 1 1 1 3 4 5 5 26
+permuted_source_feedback,T,0,1 1 1 1 1 1 1 1 1 3 5 12
+no_source_feedback,T,0,1 1 1 1 1 1 3 5 26
+parent_only,T,0,1 1 1 1 1 1 3 5 5
+allocation_only,T,0,1 1 1 1 1 1 5
+ts_ei,T,0,1 1 1 1 1 1 3 3 4 5 5
+ucb1_diversity,T,0,1 1 1 1 1 1 1 1 1 1 5
+htvs,T,0,1 1 1 1 1 1 1 5
+full,T,1,1 1 1 1 1 2 3 3 5 5 7 12
+deterministic,T,1,1 1 1 1 1 1 2 5 5
+random_random,T,1,1 1 1 1 1 1 1 3 5 5
+exp3_ucb,T,1,1 1 1 1 1 1 1 2 3 5 5 7
+ts_llm_parent,T,1,1 1 1 1 1 3 5 5 7 12
+permuted_source_feedback,T,1,1 1 1 1 1 1 3 5 5 7
+no_source_feedback,T,1,1 1 1 1 1 3 3 5 5 7
+parent_only,T,1,1 1 1 1 1 1 2 3 5 5 7
+allocation_only,T,1,1 1 1 1 1 2 5 5
+ts_ei,T,1,1 1 1 1 1 1 2 3 5 8 12
+ucb1_diversity,T,1,1 1 1 1 1 1 2 5 5
+htvs,T,1,1 1 1 1 1 1 1 1 5
+full,T,2,1 1 1 1 1 1 1 4 5 9 11
+deterministic,T,2,1 1 1 1 1 5
+random_random,T,2,1 1 1 1 1 1 1 1 1 5 5
+exp3_ucb,T,2,1 1 1 1 1 1 5
+ts_llm_parent,T,2,1 1 1 1 1 1 1 4 5 9
+permuted_source_feedback,T,2,1 1 1 1 1 1 1 1 5 9
+no_source_feedback,T,2,1 1 1 1 1 1 5 9 11
+parent_only,T,2,1 1 1 1 1 1 4 5 9
+allocation_only,T,2,1 1 1 1 1 5 5
+ts_ei,T,2,1 1 1 1 1 1 1 1 5 9
+ucb1_diversity,T,2,1 1 1 1 1 5
+htvs,T,2,1 1 1 1 1 1 1 1 1 1 1 1 1 5
+full,T,3,1 1 1 1 1 1 1 1 4 5 10
+deterministic,T,3,1 1 1 1 1 1 5
+random_random,T,3,1 1 1 1 1 1 1 1 1 1 1 5 8
+exp3_ucb,T,3,1 1 1 1 1 1 1 1 1 4 5
+ts_llm_parent,T,3,1 1 1 1 1 1 1 1 5
+permuted_source_feedback,T,3,1 1 1 1 1 1 1 1 1 1 4 5 5
+no_source_feedback,T,3,1 1 1 1 1 1 1 4 5
+parent_only,T,3,1 1 1 1 1 1 1 1 5
+allocation_only,T,3,1 1 1 1 1 1 1 1 5
+ts_ei,T,3,1 1 1 1 1 1 1 1 1 1 5
+ucb1_diversity,T,3,1 1 1 1 1 1 1 1 1 5 9
+htvs,T,3,1 1 1 1 1 1 1 1 5
+full,T,4,1 1 1 1 1 1 1 5
+deterministic,T,4,1 1 1 1 1 5
+random_random,T,4,1 1 1 1 1 1 1 1 2 5
+exp3_ucb,T,4,1 1 1 1 1 1 1 1 1 1 5
+ts_llm_parent,T,4,1 1 1 1 1 1 5
+permuted_source_feedback,T,4,1 1 1 1 1 1 1 1 1 1 3 5
+no_source_feedback,T,4,1 1 1 1 1 1 5
+parent_only,T,4,1 1 1 1 1 1 2 5
+allocation_only,T,4,1 1 1 1 1 5
+ts_ei,T,4,1 1 1 1 1 1 1 5
+ucb1_diversity,T,4,1 1 1 1 1 1 1 1 5
+htvs,T,4,1 1 1 1 1 1 1 5
+full,T,5,1 1 1 1 1 1 1 2 2 4 5
+deterministic,T,5,1 1 1 1 1 1 5
+random_random,T,5,1 1 1 1 1 1 1 1 4 5
+exp3_ucb,T,5,1 1 1 1 1 1 1 1 5
+ts_llm_parent,T,5,1 1 1 1 1 1 2 4 5
+permuted_source_feedback,T,5,1 1 1 1 1 1 1 1 3 3 4 5
+no_source_feedback,T,5,1 1 1 1 1 1 2 5
+parent_only,T,5,1 1 1 1 1 1 2 4 5
+allocation_only,T,5,1 1 1 1 1 1 5
+ts_ei,T,5,1 1 1 1 1 1 1 1 1 2 4 5
+ucb1_diversity,T,5,1 1 1 1 1 1 5
+htvs,T,5,1 1 1 1 1 1 1 5
+full,T,6,1 1 1 1 1 1 1 2 5 26
+deterministic,T,6,1 1 1 1 1 5
+random_random,T,6,1 1 1 1 1 1 2 5
+exp3_ucb,T,6,1 1 1 1 1 1 1 1 2 2 5
+ts_llm_parent,T,6,1 1 1 1 1 2 3 5 26
+permuted_source_feedback,T,6,1 1 1 1 1 1 1 2 5 5
+no_source_feedback,T,6,1 1 1 1 1 1 2 5 20
+parent_only,T,6,1 1 1 1 1 2 3 5 26
+allocation_only,T,6,1 1 1 1 1 1 5
+ts_ei,T,6,1 1 1 1 1 2 3 5 20
+ucb1_diversity,T,6,1 1 1 1 1 1 1 5
+htvs,T,6,1 1 1 1 1 5
+full,T,7,1 1 1 1 1 2 2 5 12
+deterministic,T,7,1 1 1 1 1 1 5
+random_random,T,7,1 1 1 1 1 2 2 5
+exp3_ucb,T,7,1 1 1 1 1 1 2 6
+ts_llm_parent,T,7,1 1 1 1 1 2 5 15
+permuted_source_feedback,T,7,1 1 1 1 1 2 3 5
+no_source_feedback,T,7,1 1 1 1 1 1 5
+parent_only,T,7,1 1 1 1 1 5 17
+allocation_only,T,7,1 1 1 1 1 1 5
+ts_ei,T,7,1 1 1 1 1 2 3 5
+ucb1_diversity,T,7,1 1 1 1 1 1 2 5
+htvs,T,7,1 1 1 1 1 1 1 1 1 1 1 5
+full,T,8,1 1 1 1 1 1 1 3 5 19
+deterministic,T,8,1 1 1 1 1 1 5
+random_random,T,8,1 1 1 1 1 1 1 1 1 1 2 2 5 19 19
+exp3_ucb,T,8,1 1 1 1 1 1 1 1 2 5
+ts_llm_parent,T,8,1 1 1 1 1 5 19
+permuted_source_feedback,T,8,1 1 1 1 1 1 2 2 3 5 19
+no_source_feedback,T,8,1 1 1 1 1 1 1 1 2 3 5 19
+parent_only,T,8,1 1 1 1 1 1 5 19
+allocation_only,T,8,1 1 1 1 1 1 5
+ts_ei,T,8,1 1 1 1 1 1 2 2 5 19
+ucb1_diversity,T,8,1 1 1 1 1 1 1 1 1 5
+htvs,T,8,1 1 1 1 1 1 1 1 5
+full,T,9,1 1 1 1 1 1 1 5 12
+deterministic,T,9,1 1 1 1 1 1 1 5
+random_random,T,9,1 1 1 1 1 1 1 1 3 5
+exp3_ucb,T,9,1 1 1 1 1 1 1 1 3 5 12
+ts_llm_parent,T,9,1 1 1 1 1 1 1 5 5 12
+permuted_source_feedback,T,9,1 1 1 1 1 1 1 1 3 5 12
+no_source_feedback,T,9,1 1 1 1 1 1 1 5 12
+parent_only,T,9,1 1 1 1 1 1 1 5 12 22
+allocation_only,T,9,1 1 1 1 1 1 1 5
+ts_ei,T,9,1 1 1 1 1 1 1 1 5 20
+ucb1_diversity,T,9,1 1 1 1 1 1 1 1 5
+htvs,T,9,1 1 1 1 1 1 1 1 1 5
+full,T,10,1 1 1 1 1 1 1 3 4 5 12 13
+deterministic,T,10,1 1 1 1 1 1 3 5 13 23
+random_random,T,10,1 1 1 1 1 1 1 1 5 13
+exp3_ucb,T,10,1 1 1 1 1 1 1 1 3 4 5
+ts_llm_parent,T,10,1 1 1 1 1 1 1 3 5 9 13
+permuted_source_feedback,T,10,1 1 1 1 1 1 1 2 4 5 13
+no_source_feedback,T,10,1 1 1 1 1 1 1 3 4 5 5 9 13
+parent_only,T,10,1 1 1 1 1 1 3 5 9 13 23
+allocation_only,T,10,1 1 1 1 1 1 3 4 5
+ts_ei,T,10,1 1 1 1 1 1 2 3 4 5 9 13 15
+ucb1_diversity,T,10,1 1 1 1 1 1 1 2 5
+htvs,T,10,1 1 1 1 1 1 1 1 1 5
+full,T,11,1 1 1 1 1 2 3 3 5
+deterministic,T,11,1 1 1 1 1 1 1 5
+random_random,T,11,1 1 1 1 1 1 1 2 2 3 5 9
+exp3_ucb,T,11,1 1 1 1 1 1 1 2 3 5
+ts_llm_parent,T,11,1 1 1 1 1 1 2 3 5 9 14
+permuted_source_feedback,T,11,1 1 1 1 1 1 1 2 3 5 9
+no_source_feedback,T,11,1 1 1 1 1 2 3 3 5 13
+parent_only,T,11,1 1 1 1 1 1 2 3 5
+allocation_only,T,11,1 1 1 1 1 1 1 5
+ts_ei,T,11,1 1 1 1 1 2 3 5 9
+ucb1_diversity,T,11,1 1 1 1 1 1 1 1 5
+htvs,T,11,1 1 1 1 1 1 1 1 1 2 5
+full,T,12,1 1 1 1 1 1 1 1 1 5 21
+deterministic,T,12,1 1 1 1 1 1 1 1 5 24
+random_random,T,12,1 1 1 1 1 1 1 1 1 1 3 5 23
+exp3_ucb,T,12,1 1 1 1 1 1 1 1 1 3 5
+ts_llm_parent,T,12,1 1 1 1 1 1 1 1 5 27
+permuted_source_feedback,T,12,1 1 1 1 1 1 1 1 1 3 5 15
+no_source_feedback,T,12,1 1 1 1 1 1 1 1 1 5 21
+parent_only,T,12,1 1 1 1 1 1 1 1 5 24
+allocation_only,T,12,1 1 1 1 1 1 1 1 5 24
+ts_ei,T,12,1 1 1 1 1 1 1 1 5 27
+ucb1_diversity,T,12,1 1 1 1 1 1 1 1 1 3 5 16
+htvs,T,12,1 1 1 1 1 1 1 1 1 1 1 1 1 5
+full,T,13,1 1 1 1 1 1 1 2 5 38
+deterministic,T,13,1 1 1 1 1 1 1 3 5 17
+random_random,T,13,1 1 1 1 1 1 1 1 1 5 25
+exp3_ucb,T,13,1 1 1 1 1 1 1 1 1 5 30
+ts_llm_parent,T,13,1 1 1 1 1 1 1 1 5 30 38
+permuted_source_feedback,T,13,1 1 1 1 1 1 1 1 1 2 5 38
+no_source_feedback,T,13,1 1 1 1 1 1 1 5 38
+parent_only,T,13,1 1 1 1 1 1 1 1 1 5 17 27 35
+allocation_only,T,13,1 1 1 1 1 1 1 4 5
+ts_ei,T,13,1 1 1 1 1 1 1 1 5 35
+ucb1_diversity,T,13,1 1 1 1 1 1 1 1 4 5
+htvs,T,13,1 1 1 1 1 1 1 5
+full,T,14,1 1 1 1 1 1 1 1 1 2 5 6 8
+deterministic,T,14,1 1 1 1 1 1 1 5 8
+random_random,T,14,1 1 1 1 1 1 1 1 1 1 1 1 5 8
+exp3_ucb,T,14,1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 5 8
+ts_llm_parent,T,14,1 1 1 1 1 5 7 8
+permuted_source_feedback,T,14,1 1 1 1 1 1 1 1 4 5 6 8
+no_source_feedback,T,14,1 1 1 1 1 1 1 1 2 5 8
+parent_only,T,14,1 1 1 1 1 1 1 1 2 5 8
+allocation_only,T,14,1 1 1 1 1 1 5 8
+ts_ei,T,14,1 1 1 1 1 1 1 2 5 8
+ucb1_diversity,T,14,1 1 1 1 1 1 1 1 1 2 5 8
+htvs,T,14,1 1 1 1 1 1 1 1 1 1 5
+full,T,15,1 1 1 1 1 1 1 3 4 5 10
+deterministic,T,15,1 1 1 1 1 1 1 1 5
+random_random,T,15,1 1 1 1 1 1 1 1 1 3 5
+exp3_ucb,T,15,1 1 1 1 1 1 1 1 1 3 4 5
+ts_llm_parent,T,15,1 1 1 1 1 1 1 1 1 3 4 5
+permuted_source_feedback,T,15,1 1 1 1 1 1 1 1 1 1 3 4 5
+no_source_feedback,T,15,1 1 1 1 1 3 4 5 5
+parent_only,T,15,1 1 1 1 1 1 1 3 4 5
+allocation_only,T,15,1 1 1 1 1 1 1 1 5
+ts_ei,T,15,1 1 1 1 1 1 3 4 5 11
+ucb1_diversity,T,15,1 1 1 1 1 1 1 1 1 5
+htvs,T,15,1 1 1 1 1 1 1 5
+full,T,16,1 1 1 1 1 1 5 7
+deterministic,T,16,1 1 1 1 1 1 4 5
+random_random,T,16,1 1 1 1 1 1 1 1 1 1 5
+exp3_ucb,T,16,1 1 1 1 1 1 5 7
+ts_llm_parent,T,16,1 1 1 1 1 1 1 1 5 7
+permuted_source_feedback,T,16,1 1 1 1 1 1 1 5
+no_source_feedback,T,16,1 1 1 1 1 5 7
+parent_only,T,16,1 1 1 1 1 1 5 7
+allocation_only,T,16,1 1 1 1 1 1 1 5
+ts_ei,T,16,1 1 1 1 1 1 5 7
+ucb1_diversity,T,16,1 1 1 1 1 1 1 5
+htvs,T,16,1 1 1 1 1 1 1 1 1 1 1 1 5
+full,T,17,1 1 1 1 1 1 1 1 4 5
+deterministic,T,17,1 1 1 1 1 1 1 1 5
+random_random,T,17,1 1 1 1 1 1 1 2 2 3 5
+exp3_ucb,T,17,1 1 1 1 1 1 1 1 2 4 5
+ts_llm_parent,T,17,1 1 1 1 1 1 1 1 4 5
+permuted_source_feedback,T,17,1 1 1 1 1 1 1 1 1 2 4 5
+no_source_feedback,T,17,1 1 1 1 1 1 1 1 4 5
+parent_only,T,17,1 1 1 1 1 1 1 1 4 5
+allocation_only,T,17,1 1 1 1 1 1 1 1 5
+ts_ei,T,17,1 1 1 1 1 1 1 4 5
+ucb1_diversity,T,17,1 1 1 1 1 1 1 1 1 2 5
+htvs,T,17,1 1 1 1 1 1 1 1 1 5
+full,T,18,1 1 1 1 1 1 3 3 5 12
+deterministic,T,18,1 1 1 1 1 1 3 5
+random_random,T,18,1 1 1 1 1 1 1 1 1 3 5 6
+exp3_ucb,T,18,1 1 1 1 1 1 1 1 1 5 6 9
+ts_llm_parent,T,18,1 1 1 1 1 1 3 5 6 9
+permuted_source_feedback,T,18,1 1 1 1 1 1 1 1 2 3 3 5 6 9
+no_source_feedback,T,18,1 1 1 1 1 5
+parent_only,T,18,1 1 1 1 1 1 3 3 5 9
+allocation_only,T,18,1 1 1 1 1 1 3 3 5 19
+ts_ei,T,18,1 1 1 1 1 1 1 3 5 6 9
+ucb1_diversity,T,18,1 1 1 1 1 1 1 1 3 3 5
+htvs,T,18,1 1 1 1 1 1 1 1 1 1 5
+full,T,19,1 1 1 1 1 1 1 5 6
+deterministic,T,19,1 1 1 1 1 1 5
+random_random,T,19,1 1 1 1 1 1 5 8
+exp3_ucb,T,19,1 1 1 1 1 1 1 1 4 5 6
+ts_llm_parent,T,19,1 1 1 1 1 1 5
+permuted_source_feedback,T,19,1 1 1 1 1 1 1 1 4 5
+no_source_feedback,T,19,1 1 1 1 1 1 1 5 6 8
+parent_only,T,19,1 1 1 1 1 1 1 5 6
+allocation_only,T,19,1 1 1 1 1 1 5
+ts_ei,T,19,1 1 1 1 1 1 1 1 5 6
+ucb1_diversity,T,19,1 1 1 1 1 1 1 5
+htvs,T,19,1 1 1 1 1 1 1 1 1 1 1 5
+full,T,20,1 1 1 1 1 1 2 3 5 31
+deterministic,T,20,1 1 1 1 1 1 1 2 3 5
+random_random,T,20,1 1 1 1 1 1 1 1 2 3 5 31
+exp3_ucb,T,20,1 1 1 1 1 1 1 1 1 5
+ts_llm_parent,T,20,1 1 1 1 1 1 2 3 4 5 10 31
+permuted_source_feedback,T,20,1 1 1 1 1 1 1 2 3 5 5 10 34
+no_source_feedback,T,20,1 1 1 1 1 2 5 31
+parent_only,T,20,1 1 1 1 1 1 1 2 5 31
+allocation_only,T,20,1 1 1 1 1 1 1 2 3 5
+ts_ei,T,20,1 1 1 1 1 2 3 4 5 5
+ucb1_diversity,T,20,1 1 1 1 1 1 1 1 3 5
+htvs,T,20,1 1 1 1 1 1 1 5
+full,T,21,1 1 1 1 1 2 3 5
+deterministic,T,21,1 1 1 1 1 3 5 5
+random_random,T,21,1 1 1 1 1 2 2 3 5
+exp3_ucb,T,21,1 1 1 1 1 1 1 2 3 5
+ts_llm_parent,T,21,1 1 1 1 1 2 3 5
+permuted_source_feedback,T,21,1 1 1 1 1 1 1 1 2 3 5
+no_source_feedback,T,21,1 1 1 1 1 2 2 3 5
+parent_only,T,21,1 1 1 1 1 2 3 5
+allocation_only,T,21,1 1 1 1 1 3 4 5
+ts_ei,T,21,1 1 1 1 1 1 1 2 5 10
+ucb1_diversity,T,21,1 1 1 1 1 1 2 2 3 5
+htvs,T,21,1 1 1 1 1 1 1 1 5
+full,T,22,1 1 1 1 1 1 1 1 1 1 2 5
+deterministic,T,22,1 1 1 1 1 1 1 1 5
+random_random,T,22,1 1 1 1 1 1 1 1 1 1 1 1 1 1 5
+exp3_ucb,T,22,1 1 1 1 1 1 1 1 1 1 1 1 2 5
+ts_llm_parent,T,22,1 1 1 1 1 1 1 2 5
+permuted_source_feedback,T,22,1 1 1 1 1 1 1 1 1 1 1 1 2 5
+no_source_feedback,T,22,1 1 1 1 1 1 1 1 2 5
+parent_only,T,22,1 1 1 1 1 1 1 1 2 5 12
+allocation_only,T,22,1 1 1 1 1 1 1 1 1 5
+ts_ei,T,22,1 1 1 1 1 1 1 1 2 5
+ucb1_diversity,T,22,1 1 1 1 1 1 1 1 1 1 1 5
+htvs,T,22,1 1 1 1 1 1 1 1 1 1 1 1 1 5
+full,T,23,1 1 1 1 1 1 1 1 1 1 2 3 3 3 5 11
+deterministic,T,23,1 1 1 1 1 1 1 1 1 3 5
+random_random,T,23,1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 5 5
+exp3_ucb,T,23,1 1 1 1 1 1 1 1 1 1 1 3 5 9
+ts_llm_parent,T,23,1 1 1 1 1 1 1 1 1 1 2 3 3 3 5 11
+permuted_source_feedback,T,23,1 1 1 1 1 1 1 1 1 1 3 5 9
+no_source_feedback,T,23,1 1 1 1 1 1 1 1 1 1 1 3 5 5 9
+parent_only,T,23,1 1 1 1 1 1 1 1 3 3 5
+allocation_only,T,23,1 1 1 1 1 1 1 1 1 1 1 3 5
+ts_ei,T,23,1 1 1 1 1 1 1 1 1 1 1 1 5 5
+ucb1_diversity,T,23,1 1 1 1 1 1 1 1 1 1 1 1 3 5 9
+htvs,T,23,1 1 1 1 1 1 1 1 1 5
+full,T,24,1 1 1 1 1 1 1 1 1 1 5 5
+deterministic,T,24,1 1 1 1 1 1 5
+random_random,T,24,1 1 1 1 1 1 1 1 2 5 5
+exp3_ucb,T,24,1 1 1 1 1 1 1 1 1 1 1 5 5
+ts_llm_parent,T,24,1 1 1 1 1 1 1 1 5 5
+permuted_source_feedback,T,24,1 1 1 1 1 1 1 1 1 1 1 5 5
+no_source_feedback,T,24,1 1 1 1 1 1 1 5 5
+parent_only,T,24,1 1 1 1 1 1 1 1 5 5
+allocation_only,T,24,1 1 1 1 1 5
+ts_ei,T,24,1 1 1 1 1 1 1 1 5 5
+ucb1_diversity,T,24,1 1 1 1 1 1 1 1 1 5
+htvs,T,24,1 1 1 1 1 1 1 1 1 5
+full,T,25,1 1 1 1 1 3 5
+deterministic,T,25,1 1 1 1 1 1 1 3 5
+random_random,T,25,1 1 1 1 1 1 3 3 5
+exp3_ucb,T,25,1 1 1 1 1 1 1 1 3 5
+ts_llm_parent,T,25,1 1 1 1 1 2 3 3 5 12
+permuted_source_feedback,T,25,1 1 1 1 1 3 5 32
+no_source_feedback,T,25,1 1 1 1 1 1 3 3 5 12
+parent_only,T,25,1 1 1 1 1 1 2 3 3 5 12
+allocation_only,T,25,1 1 1 1 1 3 5
+ts_ei,T,25,1 1 1 1 1 3 5 14
+ucb1_diversity,T,25,1 1 1 1 1 1 3 5
+htvs,T,25,1 1 1 1 1 1 1 1 5
+full,T,26,1 1 1 1 1 3 5 5
+deterministic,T,26,1 1 1 1 1 1 5
+random_random,T,26,1 1 1 1 1 1 1 1 2 5
+exp3_ucb,T,26,1 1 1 1 1 1 1 3 3 5
+ts_llm_parent,T,26,1 1 1 1 1 1 3 5 5
+permuted_source_feedback,T,26,1 1 1 1 1 1 1 2 3 3 5 5
+no_source_feedback,T,26,1 1 1 1 1 1 3 5 5 12
+parent_only,T,26,1 1 1 1 1 1 3 5 5
+allocation_only,T,26,1 1 1 1 1 1 5
+ts_ei,T,26,1 1 1 1 1 1 1 5 6
+ucb1_diversity,T,26,1 1 1 1 1 1 1 5
+htvs,T,26,1 1 1 1 1 1 1 1 1 5
+full,T,27,1 1 1 1 1 1 1 5 19
+deterministic,T,27,1 1 1 1 1 5
+random_random,T,27,1 1 1 1 1 1 1 1 5
+exp3_ucb,T,27,1 1 1 1 1 1 1 1 1 1 5
+ts_llm_parent,T,27,1 1 1 1 1 5 13
+permuted_source_feedback,T,27,1 1 1 1 1 1 5
+no_source_feedback,T,27,1 1 1 1 1 5 13
+parent_only,T,27,1 1 1 1 1 1 5 13
+allocation_only,T,27,1 1 1 1 1 5
+ts_ei,T,27,1 1 1 1 1 1 1 5 13
+ucb1_diversity,T,27,1 1 1 1 1 1 1 1 5
+htvs,T,27,1 1 1 1 1 1 1 1 1 5
+full,T,28,1 1 1 1 1 1 1 1 1 1 5 16
+deterministic,T,28,1 1 1 1 1 1 1 1 1 5 16
+random_random,T,28,1 1 1 1 1 1 1 1 1 1 1 5 16
+exp3_ucb,T,28,1 1 1 1 1 1 1 1 1 1 1 1 1 1 5 16
+ts_llm_parent,T,28,1 1 1 1 1 1 1 1 1 1 5 6 16
+permuted_source_feedback,T,28,1 1 1 1 1 1 1 1 1 1 1 1 1 5 6 16
+no_source_feedback,T,28,1 1 1 1 1 1 1 1 1 5 6 16
+parent_only,T,28,1 1 1 1 1 1 1 1 1 5 6 6 16
+allocation_only,T,28,1 1 1 1 1 1 1 1 1 5 16
+ts_ei,T,28,1 1 1 1 1 1 1 1 1 1 1 1 5 16
+ucb1_diversity,T,28,1 1 1 1 1 1 1 1 1 1 1 1 5 16
+htvs,T,28,1 1 1 1 1 1 1 5
+full,T,29,1 1 1 1 1 1 1 1 2 2 3 4 5 6 9
+deterministic,T,29,1 1 1 1 1 1 2 5 9
+random_random,T,29,1 1 1 1 1 1 1 1 1 2 5 5 6
+exp3_ucb,T,29,1 1 1 1 1 1 1 1 1 1 4 5 5
+ts_llm_parent,T,29,1 1 1 1 1 1 2 5 6
+permuted_source_feedback,T,29,1 1 1 1 1 1 1 1 1 1 2 5 5 6 13
+no_source_feedback,T,29,1 1 1 1 1 1 1 2 5 6
+parent_only,T,29,1 1 1 1 1 1 2 3 5
+allocation_only,T,29,1 1 1 1 1 1 1 1 2 5 9
+ts_ei,T,29,1 1 1 1 1 1 1 1 1 5 6 9 10 23
+ucb1_diversity,T,29,1 1 1 1 1 1 1 2 5 8
+htvs,T,29,1 1 1 1 1 1 1 1 1 1 1 1 5
+full,T,30,1 1 1 1 1 1 1 5 20
+deterministic,T,30,1 1 1 1 1 1 5
+random_random,T,30,1 1 1 1 1 1 1 1 1 1 3 5 20
+exp3_ucb,T,30,1 1 1 1 1 1 1 1 1 5
+ts_llm_parent,T,30,1 1 1 1 1 1 1 1 2 3 5 13 20
+permuted_source_feedback,T,30,1 1 1 1 1 1 1 1 1 3 5 20
+no_source_feedback,T,30,1 1 1 1 1 1 2 3 5 20
+parent_only,T,30,1 1 1 1 1 1 1 3 5 20
+allocation_only,T,30,1 1 1 1 1 1 5
+ts_ei,T,30,1 1 1 1 1 1 3 5
+ucb1_diversity,T,30,1 1 1 1 1 1 1 1 5
+htvs,T,30,1 1 1 1 1 1 5
+full,T,31,1 1 1 1 1 1 3 5 9
+deterministic,T,31,1 1 1 1 1 1 1 5
+random_random,T,31,1 1 1 1 1 1 1 1 1 1 1 1 1 5
+exp3_ucb,T,31,1 1 1 1 1 1 1 1 2 5
+ts_llm_parent,T,31,1 1 1 1 1 1 1 5 9
+permuted_source_feedback,T,31,1 1 1 1 1 5
+no_source_feedback,T,31,1 1 1 1 1 5 9
+parent_only,T,31,1 1 1 1 1 1 1 3 5 9
+allocation_only,T,31,1 1 1 1 1 1 1 5
+ts_ei,T,31,1 1 1 1 1 1 1 3 5
+ucb1_diversity,T,31,1 1 1 1 1 1 1 5
+htvs,T,31,1 1 1 1 1 1 1 5
+full,T,32,1 1 1 1 1 1 1 1 3 3 5 10
+deterministic,T,32,1 1 1 1 1 5
+random_random,T,32,1 1 1 1 1 1 1 3 5
+exp3_ucb,T,32,1 1 1 1 1 1 1 1 1 1 1 5
+ts_llm_parent,T,32,1 1 1 1 1 3 5
+permuted_source_feedback,T,32,1 1 1 1 1 1 1 1 1 3 5
+no_source_feedback,T,32,1 1 1 1 1 5
+parent_only,T,32,1 1 1 1 1 3 5
+allocation_only,T,32,1 1 1 1 1 5
+ts_ei,T,32,1 1 1 1 1 5 6
+ucb1_diversity,T,32,1 1 1 1 1 1 1 1 1 5 15
+htvs,T,32,1 1 1 1 1 1 5
+full,T,33,1 1 1 1 1 1 1 3 5 6 13
+deterministic,T,33,1 1 1 1 1 1 5
+random_random,T,33,1 1 1 1 1 1 1 1 1 3 5
+exp3_ucb,T,33,1 1 1 1 1 1 1 1 2 3 5
+ts_llm_parent,T,33,1 1 1 1 1 1 3 5 5 6 13
+permuted_source_feedback,T,33,1 1 1 1 1 1 1 1 3 3 5 6 13
+no_source_feedback,T,33,1 1 1 1 1 1 3 5 6 13
+parent_only,T,33,1 1 1 1 1 1 1 3 5 6 12
+allocation_only,T,33,1 1 1 1 1 1 5
+ts_ei,T,33,1 1 1 1 1 1 1 3 3 5
+ucb1_diversity,T,33,1 1 1 1 1 1 1 1 3 5 8
+htvs,T,33,1 1 1 1 1 1 1 1 5
+full,T,34,1 1 1 1 1 1 1 1 5 12
+deterministic,T,34,1 1 1 1 1 5 9 13
+random_random,T,34,1 1 1 1 1 1 1 1 5 6
+exp3_ucb,T,34,1 1 1 1 1 1 4 5
+ts_llm_parent,T,34,1 1 1 1 1 1 1 2 5 17
+permuted_source_feedback,T,34,1 1 1 1 1 1 1 5 9
+no_source_feedback,T,34,1 1 1 1 1 1 5 19
+parent_only,T,34,1 1 1 1 1 1 1 1 2 5 20
+allocation_only,T,34,1 1 1 1 1 1 5 6 13
+ts_ei,T,34,1 1 1 1 1 1 5 17
+ucb1_diversity,T,34,1 1 1 1 1 1 5 6 6
+htvs,T,34,1 1 1 1 1 1 5
+full,T,35,1 1 1 1 1 5
+deterministic,T,35,1 1 1 1 1 5
+random_random,T,35,1 1 1 1 1 1 1 2 5
+exp3_ucb,T,35,1 1 1 1 1 5
+ts_llm_parent,T,35,1 1 1 1 1 5
+permuted_source_feedback,T,35,1 1 1 1 1 5
+no_source_feedback,T,35,1 1 1 1 1 4 5
+parent_only,T,35,1 1 1 1 1 4 5
+allocation_only,T,35,1 1 1 1 1 5
+ts_ei,T,35,1 1 1 1 1 5
+ucb1_diversity,T,35,1 1 1 1 1 4 5
+htvs,T,35,1 1 1 1 1 1 1 1 1 1 1 1 5
+full,T,36,1 1 1 1 1 1 1 1 1 1 2 2 3 5 6 12 33
+deterministic,T,36,1 1 1 1 1 1 1 2 5 12
+random_random,T,36,1 1 1 1 1 1 1 1 1 2 3 5
+exp3_ucb,T,36,1 1 1 1 1 1 1 1 1 1 3 3 5
+ts_llm_parent,T,36,1 1 1 1 1 1 1 2 5 12 33
+permuted_source_feedback,T,36,1 1 1 1 1 1 1 1 1 2 2 3 3 5 6 8 12 33
+no_source_feedback,T,36,1 1 1 1 1 1 1 2 5 25
+parent_only,T,36,1 1 1 1 1 1 1 2 2 5 12 33
+allocation_only,T,36,1 1 1 1 1 1 1 1 2 3 5 12
+ts_ei,T,36,1 1 1 1 1 1 1 2 2 5 12 33
+ucb1_diversity,T,36,1 1 1 1 1 1 1 1 2 3 5 12
+htvs,T,36,1 1 1 1 1 1 1 1 2 5
+full,T,37,1 1 1 1 1 1 1 3 5 6
+deterministic,T,37,1 1 1 1 1 1 1 1 5
+random_random,T,37,1 1 1 1 1 1 1 1 1 1 3 5
+exp3_ucb,T,37,1 1 1 1 1 1 1 2 3 5
+ts_llm_parent,T,37,1 1 1 1 1 3 5 6 27
+permuted_source_feedback,T,37,1 1 1 1 1 1 1 1 1 3 3 5
+no_source_feedback,T,37,1 1 1 1 1 1 3 5
+parent_only,T,37,1 1 1 1 1 1 1 3 5 6
+allocation_only,T,37,1 1 1 1 1 1 1 5
+ts_ei,T,37,1 1 1 1 1 1 1 3 5
+ucb1_diversity,T,37,1 1 1 1 1 1 1 2 5
+htvs,T,37,1 1 1 1 1 1 1 1 1 1 5
+full,T,38,1 1 1 1 1 1 1 1 3 5 7 34
+deterministic,T,38,1 1 1 1 1 1 1 5
+random_random,T,38,1 1 1 1 1 1 1 1 1 1 3 5 11 14
+exp3_ucb,T,38,1 1 1 1 1 1 1 4 5
+ts_llm_parent,T,38,1 1 1 1 1 1 3 5 36
+permuted_source_feedback,T,38,1 1 1 1 1 1 1 1 1 3 5 11 36
+no_source_feedback,T,38,1 1 1 1 1 1 1 1 3 5 11 36
+parent_only,T,38,1 1 1 1 1 1 1 3 5 7 34
+allocation_only,T,38,1 1 1 1 1 1 1 5
+ts_ei,T,38,1 1 1 1 1 1 1 1 2 5 31
+ucb1_diversity,T,38,1 1 1 1 1 1 1 1 5
+htvs,T,38,1 1 1 1 1 1 1 1 1 1 1 2 5
+full,T,39,1 1 1 1 1 1 1 3 5 12
+deterministic,T,39,1 1 1 1 1 1 1 3 5
+random_random,T,39,1 1 1 1 1 1 1 1 1 1 1 3 5
+exp3_ucb,T,39,1 1 1 1 1 1 1 1 1 1 3 5
+ts_llm_parent,T,39,1 1 1 1 1 1 1 3 5 12
+permuted_source_feedback,T,39,1 1 1 1 1 1 1 1 1 3 5 12
+no_source_feedback,T,39,1 1 1 1 1 1 1 3 5 12
+parent_only,T,39,1 1 1 1 1 1 1 1 3 5 12
+allocation_only,T,39,1 1 1 1 1 1 1 1 3 5
+ts_ei,T,39,1 1 1 1 1 1 1 3 5 14
+ucb1_diversity,T,39,1 1 1 1 1 1 1 1 3 5
+htvs,T,39,1 1 1 1 1 1 1 1 1 1 1 1 1 5

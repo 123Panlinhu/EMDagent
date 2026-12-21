@@ -1,0 +1,881 @@
+task,policy,seed_index,difference
+H,HTVS,0,33
+H,HTVS,1,17
+H,HTVS,2,36
+H,HTVS,3,14
+H,HTVS,4,28
+H,HTVS,5,12
+H,HTVS,6,17
+H,HTVS,7,2
+H,HTVS,8,32
+H,HTVS,9,21
+H,HTVS,10,15
+H,HTVS,11,12
+H,HTVS,12,7
+H,HTVS,13,4
+H,HTVS,14,64
+H,HTVS,15,10
+H,HTVS,16,16
+H,HTVS,17,15
+H,HTVS,18,21
+H,HTVS,19,10
+H,HTVS,20,28
+H,HTVS,21,22
+H,HTVS,22,22
+H,HTVS,23,1
+H,HTVS,24,10
+H,HTVS,25,7
+H,HTVS,26,15
+H,HTVS,27,23
+H,HTVS,28,21
+H,HTVS,29,12
+H,HTVS,30,37
+H,HTVS,31,54
+H,HTVS,32,23
+H,HTVS,33,17
+H,HTVS,34,21
+H,HTVS,35,2
+H,HTVS,36,28
+H,HTVS,37,32
+H,HTVS,38,32
+H,HTVS,39,6
+H,Fixed rules,0,10
+H,Fixed rules,1,15
+H,Fixed rules,2,10
+H,Fixed rules,3,-11
+H,Fixed rules,4,21
+H,Fixed rules,5,-3
+H,Fixed rules,6,15
+H,Fixed rules,7,-6
+H,Fixed rules,8,25
+H,Fixed rules,9,1
+H,Fixed rules,10,12
+H,Fixed rules,11,7
+H,Fixed rules,12,0
+H,Fixed rules,13,7
+H,Fixed rules,14,50
+H,Fixed rules,15,0
+H,Fixed rules,16,-1
+H,Fixed rules,17,3
+H,Fixed rules,18,17
+H,Fixed rules,19,10
+H,Fixed rules,20,18
+H,Fixed rules,21,18
+H,Fixed rules,22,11
+H,Fixed rules,23,6
+H,Fixed rules,24,10
+H,Fixed rules,25,2
+H,Fixed rules,26,3
+H,Fixed rules,27,23
+H,Fixed rules,28,8
+H,Fixed rules,29,3
+H,Fixed rules,30,21
+H,Fixed rules,31,44
+H,Fixed rules,32,13
+H,Fixed rules,33,8
+H,Fixed rules,34,15
+H,Fixed rules,35,3
+H,Fixed rules,36,22
+H,Fixed rules,37,27
+H,Fixed rules,38,15
+H,Fixed rules,39,0
+H,Allocation only,0,12
+H,Allocation only,1,10
+H,Allocation only,2,9
+H,Allocation only,3,-8
+H,Allocation only,4,17
+H,Allocation only,5,-3
+H,Allocation only,6,13
+H,Allocation only,7,-2
+H,Allocation only,8,23
+H,Allocation only,9,-4
+H,Allocation only,10,13
+H,Allocation only,11,11
+H,Allocation only,12,1
+H,Allocation only,13,7
+H,Allocation only,14,50
+H,Allocation only,15,3
+H,Allocation only,16,7
+H,Allocation only,17,-8
+H,Allocation only,18,16
+H,Allocation only,19,10
+H,Allocation only,20,16
+H,Allocation only,21,15
+H,Allocation only,22,5
+H,Allocation only,23,4
+H,Allocation only,24,4
+H,Allocation only,25,-1
+H,Allocation only,26,11
+H,Allocation only,27,23
+H,Allocation only,28,5
+H,Allocation only,29,3
+H,Allocation only,30,22
+H,Allocation only,31,44
+H,Allocation only,32,11
+H,Allocation only,33,6
+H,Allocation only,34,15
+H,Allocation only,35,-2
+H,Allocation only,36,5
+H,Allocation only,37,28
+H,Allocation only,38,17
+H,Allocation only,39,0
+H,Parent only,0,17
+H,Parent only,1,3
+H,Parent only,2,5
+H,Parent only,3,-4
+H,Parent only,4,8
+H,Parent only,5,-2
+H,Parent only,6,3
+H,Parent only,7,-6
+H,Parent only,8,8
+H,Parent only,9,2
+H,Parent only,10,4
+H,Parent only,11,-1
+H,Parent only,12,-4
+H,Parent only,13,0
+H,Parent only,14,30
+H,Parent only,15,5
+H,Parent only,16,-1
+H,Parent only,17,2
+H,Parent only,18,4
+H,Parent only,19,-3
+H,Parent only,20,8
+H,Parent only,21,4
+H,Parent only,22,7
+H,Parent only,23,1
+H,Parent only,24,-1
+H,Parent only,25,0
+H,Parent only,26,-8
+H,Parent only,27,0
+H,Parent only,28,2
+H,Parent only,29,1
+H,Parent only,30,5
+H,Parent only,31,13
+H,Parent only,32,18
+H,Parent only,33,11
+H,Parent only,34,6
+H,Parent only,35,-1
+H,Parent only,36,12
+H,Parent only,37,2
+H,Parent only,38,11
+H,Parent only,39,-2
+H,Feedback removed,0,24
+H,Feedback removed,1,8
+H,Feedback removed,2,7
+H,Feedback removed,3,2
+H,Feedback removed,4,7
+H,Feedback removed,5,-17
+H,Feedback removed,6,4
+H,Feedback removed,7,1
+H,Feedback removed,8,10
+H,Feedback removed,9,3
+H,Feedback removed,10,3
+H,Feedback removed,11,-2
+H,Feedback removed,12,2
+H,Feedback removed,13,-3
+H,Feedback removed,14,32
+H,Feedback removed,15,8
+H,Feedback removed,16,-2
+H,Feedback removed,17,4
+H,Feedback removed,18,-3
+H,Feedback removed,19,-4
+H,Feedback removed,20,12
+H,Feedback removed,21,4
+H,Feedback removed,22,1
+H,Feedback removed,23,-15
+H,Feedback removed,24,3
+H,Feedback removed,25,1
+H,Feedback removed,26,-4
+H,Feedback removed,27,10
+H,Feedback removed,28,15
+H,Feedback removed,29,3
+H,Feedback removed,30,6
+H,Feedback removed,31,29
+H,Feedback removed,32,14
+H,Feedback removed,33,-3
+H,Feedback removed,34,-14
+H,Feedback removed,35,-3
+H,Feedback removed,36,1
+H,Feedback removed,37,-2
+H,Feedback removed,38,25
+H,Feedback removed,39,-3
+H,Feedback swapped,0,-2
+H,Feedback swapped,1,2
+H,Feedback swapped,2,2
+H,Feedback swapped,3,-4
+H,Feedback swapped,4,6
+H,Feedback swapped,5,-1
+H,Feedback swapped,6,1
+H,Feedback swapped,7,-7
+H,Feedback swapped,8,7
+H,Feedback swapped,9,0
+H,Feedback swapped,10,-2
+H,Feedback swapped,11,-2
+H,Feedback swapped,12,-18
+H,Feedback swapped,13,0
+H,Feedback swapped,14,21
+H,Feedback swapped,15,-1
+H,Feedback swapped,16,-3
+H,Feedback swapped,17,3
+H,Feedback swapped,18,0
+H,Feedback swapped,19,-6
+H,Feedback swapped,20,9
+H,Feedback swapped,21,-3
+H,Feedback swapped,22,-12
+H,Feedback swapped,23,-3
+H,Feedback swapped,24,-2
+H,Feedback swapped,25,0
+H,Feedback swapped,26,-3
+H,Feedback swapped,27,-2
+H,Feedback swapped,28,14
+H,Feedback swapped,29,-3
+H,Feedback swapped,30,-2
+H,Feedback swapped,31,8
+H,Feedback swapped,32,11
+H,Feedback swapped,33,0
+H,Feedback swapped,34,1
+H,Feedback swapped,35,-2
+H,Feedback swapped,36,2
+H,Feedback swapped,37,23
+H,Feedback swapped,38,10
+H,Feedback swapped,39,-13
+H,Random,0,19
+H,Random,1,0
+H,Random,2,7
+H,Random,3,-4
+H,Random,4,10
+H,Random,5,-2
+H,Random,6,7
+H,Random,7,-8
+H,Random,8,11
+H,Random,9,-21
+H,Random,10,3
+H,Random,11,7
+H,Random,12,1
+H,Random,13,-4
+H,Random,14,26
+H,Random,15,-6
+H,Random,16,-10
+H,Random,17,-14
+H,Random,18,2
+H,Random,19,-2
+H,Random,20,0
+H,Random,21,-5
+H,Random,22,9
+H,Random,23,-5
+H,Random,24,-6
+H,Random,25,-4
+H,Random,26,-2
+H,Random,27,14
+H,Random,28,1
+H,Random,29,1
+H,Random,30,5
+H,Random,31,17
+H,Random,32,8
+H,Random,33,1
+H,Random,34,8
+H,Random,35,-2
+H,Random,36,11
+H,Random,37,14
+H,Random,38,13
+H,Random,39,-1
+H,EXP3/UCB,0,13
+H,EXP3/UCB,1,-1
+H,EXP3/UCB,2,14
+H,EXP3/UCB,3,-6
+H,EXP3/UCB,4,12
+H,EXP3/UCB,5,-8
+H,EXP3/UCB,6,-5
+H,EXP3/UCB,7,-13
+H,EXP3/UCB,8,5
+H,EXP3/UCB,9,-2
+H,EXP3/UCB,10,-7
+H,EXP3/UCB,11,-10
+H,EXP3/UCB,12,-5
+H,EXP3/UCB,13,-6
+H,EXP3/UCB,14,36
+H,EXP3/UCB,15,-6
+H,EXP3/UCB,16,-10
+H,EXP3/UCB,17,1
+H,EXP3/UCB,18,-6
+H,EXP3/UCB,19,-6
+H,EXP3/UCB,20,-4
+H,EXP3/UCB,21,-4
+H,EXP3/UCB,22,5
+H,EXP3/UCB,23,-5
+H,EXP3/UCB,24,-3
+H,EXP3/UCB,25,-8
+H,EXP3/UCB,26,-16
+H,EXP3/UCB,27,11
+H,EXP3/UCB,28,-3
+H,EXP3/UCB,29,-5
+H,EXP3/UCB,30,0
+H,EXP3/UCB,31,17
+H,EXP3/UCB,32,1
+H,EXP3/UCB,33,-3
+H,EXP3/UCB,34,12
+H,EXP3/UCB,35,-4
+H,EXP3/UCB,36,15
+H,EXP3/UCB,37,25
+H,EXP3/UCB,38,3
+H,EXP3/UCB,39,-14
+H,TS/EI,0,3
+H,TS/EI,1,0
+H,TS/EI,2,4
+H,TS/EI,3,0
+H,TS/EI,4,11
+H,TS/EI,5,-6
+H,TS/EI,6,-1
+H,TS/EI,7,-11
+H,TS/EI,8,2
+H,TS/EI,9,-6
+H,TS/EI,10,2
+H,TS/EI,11,-9
+H,TS/EI,12,6
+H,TS/EI,13,-12
+H,TS/EI,14,39
+H,TS/EI,15,-5
+H,TS/EI,16,-13
+H,TS/EI,17,4
+H,TS/EI,18,13
+H,TS/EI,19,0
+H,TS/EI,20,0
+H,TS/EI,21,12
+H,TS/EI,22,4
+H,TS/EI,23,-1
+H,TS/EI,24,-4
+H,TS/EI,25,-2
+H,TS/EI,26,5
+H,TS/EI,27,9
+H,TS/EI,28,-8
+H,TS/EI,29,-3
+H,TS/EI,30,-5
+H,TS/EI,31,20
+H,TS/EI,32,15
+H,TS/EI,33,-1
+H,TS/EI,34,12
+H,TS/EI,35,-4
+H,TS/EI,36,15
+H,TS/EI,37,19
+H,TS/EI,38,4
+H,TS/EI,39,-5
+H,TS/LLM,0,7
+H,TS/LLM,1,4
+H,TS/LLM,2,3
+H,TS/LLM,3,1
+H,TS/LLM,4,-1
+H,TS/LLM,5,-3
+H,TS/LLM,6,6
+H,TS/LLM,7,-3
+H,TS/LLM,8,6
+H,TS/LLM,9,-9
+H,TS/LLM,10,5
+H,TS/LLM,11,4
+H,TS/LLM,12,-1
+H,TS/LLM,13,-7
+H,TS/LLM,14,30
+H,TS/LLM,15,3
+H,TS/LLM,16,-4
+H,TS/LLM,17,-2
+H,TS/LLM,18,3
+H,TS/LLM,19,-4
+H,TS/LLM,20,2
+H,TS/LLM,21,7
+H,TS/LLM,22,17
+H,TS/LLM,23,0
+H,TS/LLM,24,1
+H,TS/LLM,25,4
+H,TS/LLM,26,4
+H,TS/LLM,27,8
+H,TS/LLM,28,-9
+H,TS/LLM,29,2
+H,TS/LLM,30,0
+H,TS/LLM,31,21
+H,TS/LLM,32,6
+H,TS/LLM,33,9
+H,TS/LLM,34,18
+H,TS/LLM,35,2
+H,TS/LLM,36,15
+H,TS/LLM,37,0
+H,TS/LLM,38,11
+H,TS/LLM,39,-3
+H,UCB1/diversity,0,12
+H,UCB1/diversity,1,7
+H,UCB1/diversity,2,8
+H,UCB1/diversity,3,4
+H,UCB1/diversity,4,19
+H,UCB1/diversity,5,-6
+H,UCB1/diversity,6,4
+H,UCB1/diversity,7,-17
+H,UCB1/diversity,8,22
+H,UCB1/diversity,9,-3
+H,UCB1/diversity,10,12
+H,UCB1/diversity,11,5
+H,UCB1/diversity,12,-2
+H,UCB1/diversity,13,-2
+H,UCB1/diversity,14,45
+H,UCB1/diversity,15,2
+H,UCB1/diversity,16,4
+H,UCB1/diversity,17,-11
+H,UCB1/diversity,18,11
+H,UCB1/diversity,19,3
+H,UCB1/diversity,20,13
+H,UCB1/diversity,21,16
+H,UCB1/diversity,22,11
+H,UCB1/diversity,23,-1
+H,UCB1/diversity,24,7
+H,UCB1/diversity,25,-1
+H,UCB1/diversity,26,7
+H,UCB1/diversity,27,21
+H,UCB1/diversity,28,1
+H,UCB1/diversity,29,-3
+H,UCB1/diversity,30,21
+H,UCB1/diversity,31,39
+H,UCB1/diversity,32,9
+H,UCB1/diversity,33,4
+H,UCB1/diversity,34,11
+H,UCB1/diversity,35,-2
+H,UCB1/diversity,36,20
+H,UCB1/diversity,37,28
+H,UCB1/diversity,38,13
+H,UCB1/diversity,39,-3
+T,HTVS,0,31
+T,HTVS,1,29
+T,HTVS,2,18
+T,HTVS,3,14
+T,HTVS,4,0
+T,HTVS,5,8
+T,HTVS,6,30
+T,HTVS,7,10
+T,HTVS,8,21
+T,HTVS,9,10
+T,HTVS,10,30
+T,HTVS,11,2
+T,HTVS,12,17
+T,HTVS,13,40
+T,HTVS,14,15
+T,HTVS,15,17
+T,HTVS,16,1
+T,HTVS,17,3
+T,HTVS,18,14
+T,HTVS,19,2
+T,HTVS,20,35
+T,HTVS,21,2
+T,HTVS,22,-1
+T,HTVS,23,23
+T,HTVS,24,6
+T,HTVS,25,0
+T,HTVS,26,4
+T,HTVS,27,17
+T,HTVS,28,19
+T,HTVS,29,22
+T,HTVS,30,21
+T,HTVS,31,11
+T,HTVS,32,18
+T,HTVS,33,21
+T,HTVS,34,14
+T,HTVS,35,-7
+T,HTVS,36,58
+T,HTVS,37,6
+T,HTVS,38,39
+T,HTVS,39,9
+T,Fixed rules,0,32
+T,Fixed rules,1,24
+T,Fixed rules,2,26
+T,Fixed rules,3,16
+T,Fixed rules,4,2
+T,Fixed rules,5,9
+T,Fixed rules,6,30
+T,Fixed rules,7,15
+T,Fixed rules,8,23
+T,Fixed rules,9,12
+T,Fixed rules,10,-6
+T,Fixed rules,11,6
+T,Fixed rules,12,-2
+T,Fixed rules,13,20
+T,Fixed rules,14,10
+T,Fixed rules,15,16
+T,Fixed rules,16,3
+T,Fixed rules,17,4
+T,Fixed rules,18,15
+T,Fixed rules,19,7
+T,Fixed rules,20,30
+T,Fixed rules,21,-3
+T,Fixed rules,22,4
+T,Fixed rules,23,20
+T,Fixed rules,24,9
+T,Fixed rules,25,-2
+T,Fixed rules,26,7
+T,Fixed rules,27,21
+T,Fixed rules,28,1
+T,Fixed rules,29,17
+T,Fixed rules,30,21
+T,Fixed rules,31,11
+T,Fixed rules,32,19
+T,Fixed rules,33,23
+T,Fixed rules,34,-7
+T,Fixed rules,35,0
+T,Fixed rules,36,47
+T,Fixed rules,37,8
+T,Fixed rules,38,45
+T,Fixed rules,39,12
+T,Allocation only,0,32
+T,Allocation only,1,25
+T,Allocation only,2,21
+T,Allocation only,3,14
+T,Allocation only,4,2
+T,Allocation only,5,9
+T,Allocation only,6,29
+T,Allocation only,7,15
+T,Allocation only,8,23
+T,Allocation only,9,12
+T,Allocation only,10,26
+T,Allocation only,11,6
+T,Allocation only,12,-2
+T,Allocation only,13,36
+T,Allocation only,14,11
+T,Allocation only,15,16
+T,Allocation only,16,6
+T,Allocation only,17,4
+T,Allocation only,18,-7
+T,Allocation only,19,7
+T,Allocation only,20,30
+T,Allocation only,21,-2
+T,Allocation only,22,3
+T,Allocation only,23,18
+T,Allocation only,24,10
+T,Allocation only,25,0
+T,Allocation only,26,7
+T,Allocation only,27,21
+T,Allocation only,28,1
+T,Allocation only,29,15
+T,Allocation only,30,21
+T,Allocation only,31,11
+T,Allocation only,32,19
+T,Allocation only,33,23
+T,Allocation only,34,-5
+T,Allocation only,35,0
+T,Allocation only,36,43
+T,Allocation only,37,9
+T,Allocation only,38,45
+T,Allocation only,39,11
+T,Parent only,0,24
+T,Parent only,1,14
+T,Parent only,2,12
+T,Parent only,3,14
+T,Parent only,4,-1
+T,Parent only,5,3
+T,Parent only,6,-1
+T,Parent only,7,-1
+T,Parent only,8,4
+T,Parent only,9,-22
+T,Parent only,10,-15
+T,Parent only,11,2
+T,Parent only,12,-2
+T,Parent only,13,-41
+T,Parent only,14,7
+T,Parent only,15,10
+T,Parent only,16,0
+T,Parent only,17,0
+T,Parent only,18,3
+T,Parent only,19,0
+T,Parent only,20,2
+T,Parent only,21,0
+T,Parent only,22,-10
+T,Parent only,23,18
+T,Parent only,24,2
+T,Parent only,25,-18
+T,Parent only,26,-1
+T,Parent only,27,7
+T,Parent only,28,-11
+T,Parent only,29,23
+T,Parent only,30,-3
+T,Parent only,31,-1
+T,Parent only,32,16
+T,Parent only,33,1
+T,Parent only,34,-10
+T,Parent only,35,-4
+T,Parent only,36,12
+T,Parent only,37,0
+T,Parent only,38,1
+T,Parent only,39,-1
+T,Feedback removed,0,3
+T,Feedback removed,1,14
+T,Feedback removed,2,5
+T,Feedback removed,3,11
+T,Feedback removed,4,1
+T,Feedback removed,5,7
+T,Feedback removed,6,7
+T,Feedback removed,7,15
+T,Feedback removed,8,-3
+T,Feedback removed,9,0
+T,Feedback removed,10,-2
+T,Feedback removed,11,-13
+T,Feedback removed,12,0
+T,Feedback removed,13,2
+T,Feedback removed,14,7
+T,Feedback removed,15,7
+T,Feedback removed,16,1
+T,Feedback removed,17,0
+T,Feedback removed,18,19
+T,Feedback removed,19,-8
+T,Feedback removed,20,4
+T,Feedback removed,21,-2
+T,Feedback removed,22,2
+T,Feedback removed,23,4
+T,Feedback removed,24,3
+T,Feedback removed,25,-16
+T,Feedback removed,26,-13
+T,Feedback removed,27,8
+T,Feedback removed,28,-5
+T,Feedback removed,29,19
+T,Feedback removed,30,-4
+T,Feedback removed,31,4
+T,Feedback removed,32,19
+T,Feedback removed,33,1
+T,Feedback removed,34,-5
+T,Feedback removed,35,-4
+T,Feedback removed,36,34
+T,Feedback removed,37,7
+T,Feedback removed,38,-6
+T,Feedback removed,39,0
+T,Feedback swapped,0,14
+T,Feedback swapped,1,16
+T,Feedback swapped,2,14
+T,Feedback swapped,3,3
+T,Feedback swapped,4,-6
+T,Feedback swapped,5,-3
+T,Feedback swapped,6,21
+T,Feedback swapped,7,11
+T,Feedback swapped,8,-3
+T,Feedback swapped,9,-4
+T,Feedback swapped,10,13
+T,Feedback swapped,11,-8
+T,Feedback swapped,12,3
+T,Feedback swapped,13,-2
+T,Feedback swapped,14,-1
+T,Feedback swapped,15,7
+T,Feedback swapped,16,6
+T,Feedback swapped,17,-3
+T,Feedback swapped,18,-7
+T,Feedback swapped,19,1
+T,Feedback swapped,20,-19
+T,Feedback swapped,21,-3
+T,Feedback swapped,22,-2
+T,Feedback swapped,23,10
+T,Feedback swapped,24,-1
+T,Feedback swapped,25,-32
+T,Feedback swapped,26,-7
+T,Feedback swapped,27,20
+T,Feedback swapped,28,-9
+T,Feedback swapped,29,-2
+T,Feedback swapped,30,-5
+T,Feedback swapped,31,13
+T,Feedback swapped,32,12
+T,Feedback swapped,33,-4
+T,Feedback swapped,34,4
+T,Feedback swapped,35,0
+T,Feedback swapped,36,-10
+T,Feedback swapped,37,1
+T,Feedback swapped,38,-7
+T,Feedback swapped,39,-2
+T,Random,0,25
+T,Random,1,22
+T,Random,2,17
+T,Random,3,3
+T,Random,4,-3
+T,Random,5,3
+T,Random,6,27
+T,Random,7,12
+T,Random,8,-23
+T,Random,9,8
+T,Random,10,18
+T,Random,11,-10
+T,Random,12,-6
+T,Random,13,13
+T,Random,14,5
+T,Random,15,12
+T,Random,16,3
+T,Random,17,-2
+T,Random,18,6
+T,Random,19,-1
+T,Random,20,-2
+T,Random,21,-2
+T,Random,22,-2
+T,Random,23,11
+T,Random,24,0
+T,Random,25,-4
+T,Random,26,3
+T,Random,27,18
+T,Random,28,-1
+T,Random,29,12
+T,Random,30,-6
+T,Random,31,5
+T,Random,32,14
+T,Random,33,17
+T,Random,34,6
+T,Random,35,-4
+T,Random,36,54
+T,Random,37,3
+T,Random,38,14
+T,Random,39,8
+T,EXP3/UCB,0,20
+T,EXP3/UCB,1,13
+T,EXP3/UCB,2,25
+T,EXP3/UCB,3,9
+T,EXP3/UCB,4,-3
+T,EXP3/UCB,5,7
+T,EXP3/UCB,6,23
+T,EXP3/UCB,7,12
+T,EXP3/UCB,8,19
+T,EXP3/UCB,9,-4
+T,EXP3/UCB,10,24
+T,EXP3/UCB,11,1
+T,EXP3/UCB,12,18
+T,EXP3/UCB,13,8
+T,EXP3/UCB,14,-2
+T,EXP3/UCB,15,8
+T,EXP3/UCB,16,0
+T,EXP3/UCB,17,-2
+T,EXP3/UCB,18,0
+T,EXP3/UCB,19,-5
+T,EXP3/UCB,20,33
+T,EXP3/UCB,21,-2
+T,EXP3/UCB,22,-2
+T,EXP3/UCB,23,9
+T,EXP3/UCB,24,-1
+T,EXP3/UCB,25,-3
+T,EXP3/UCB,26,0
+T,EXP3/UCB,27,16
+T,EXP3/UCB,28,-4
+T,EXP3/UCB,29,15
+T,EXP3/UCB,30,18
+T,EXP3/UCB,31,8
+T,EXP3/UCB,32,13
+T,EXP3/UCB,33,16
+T,EXP3/UCB,34,10
+T,EXP3/UCB,35,0
+T,EXP3/UCB,36,52
+T,EXP3/UCB,37,4
+T,EXP3/UCB,38,41
+T,EXP3/UCB,39,9
+T,TS/EI,0,17
+T,TS/EI,1,6
+T,TS/EI,2,14
+T,TS/EI,3,12
+T,TS/EI,4,0
+T,TS/EI,5,0
+T,TS/EI,6,5
+T,TS/EI,7,11
+T,TS/EI,8,0
+T,TS/EI,9,-9
+T,TS/EI,10,-13
+T,TS/EI,11,-6
+T,TS/EI,12,-5
+T,TS/EI,13,4
+T,TS/EI,14,8
+T,TS/EI,15,0
+T,TS/EI,16,0
+T,TS/EI,17,1
+T,TS/EI,18,-1
+T,TS/EI,19,-1
+T,TS/EI,20,23
+T,TS/EI,21,-9
+T,TS/EI,22,2
+T,TS/EI,23,15
+T,TS/EI,24,2
+T,TS/EI,25,-14
+T,TS/EI,26,0
+T,TS/EI,27,6
+T,TS/EI,28,-2
+T,TS/EI,29,-23
+T,TS/EI,30,18
+T,TS/EI,31,8
+T,TS/EI,32,13
+T,TS/EI,33,16
+T,TS/EI,34,-3
+T,TS/EI,35,0
+T,TS/EI,36,12
+T,TS/EI,37,6
+T,TS/EI,38,11
+T,TS/EI,39,-2
+T,TS/LLM,0,-6
+T,TS/LLM,1,5
+T,TS/LLM,2,11
+T,TS/LLM,3,14
+T,TS/LLM,4,1
+T,TS/LLM,5,3
+T,TS/LLM,6,-1
+T,TS/LLM,7,-1
+T,TS/LLM,8,5
+T,TS/LLM,9,-5
+T,TS/LLM,10,7
+T,TS/LLM,11,-21
+T,TS/LLM,12,-5
+T,TS/LLM,13,-29
+T,TS/LLM,14,5
+T,TS/LLM,15,8
+T,TS/LLM,16,-2
+T,TS/LLM,17,0
+T,TS/LLM,18,0
+T,TS/LLM,19,7
+T,TS/LLM,20,-14
+T,TS/LLM,21,0
+T,TS/LLM,22,3
+T,TS/LLM,23,0
+T,TS/LLM,24,2
+T,TS/LLM,25,-17
+T,TS/LLM,26,-1
+T,TS/LLM,27,8
+T,TS/LLM,28,-6
+T,TS/LLM,29,20
+T,TS/LLM,30,-19
+T,TS/LLM,31,2
+T,TS/LLM,32,16
+T,TS/LLM,33,-4
+T,TS/LLM,34,-6
+T,TS/LLM,35,0
+T,TS/LLM,36,14
+T,TS/LLM,37,-25
+T,TS/LLM,38,7
+T,TS/LLM,39,0
+T,UCB1/diversity,0,28
+T,UCB1/diversity,1,24
+T,UCB1/diversity,2,26
+T,UCB1/diversity,3,4
+T,UCB1/diversity,4,-1
+T,UCB1/diversity,5,9
+T,UCB1/diversity,6,28
+T,UCB1/diversity,7,13
+T,UCB1/diversity,8,20
+T,UCB1/diversity,9,11
+T,UCB1/diversity,10,30
+T,UCB1/diversity,11,5
+T,UCB1/diversity,12,2
+T,UCB1/diversity,13,35
+T,UCB1/diversity,14,6
+T,UCB1/diversity,15,15
+T,UCB1/diversity,16,6
+T,UCB1/diversity,17,1
+T,UCB1/diversity,18,10
+T,UCB1/diversity,19,6
+T,UCB1/diversity,20,31
+T,UCB1/diversity,21,-3
+T,UCB1/diversity,22,1
+T,UCB1/diversity,23,8
+T,UCB1/diversity,24,6
+T,UCB1/diversity,25,-1
+T,UCB1/diversity,26,6
+T,UCB1/diversity,27,18
+T,UCB1/diversity,28,-2
+T,UCB1/diversity,29,17
+T,UCB1/diversity,30,19
+T,UCB1/diversity,31,11
+T,UCB1/diversity,32,0
+T,UCB1/diversity,33,10
+T,UCB1/diversity,34,2
+T,UCB1/diversity,35,-4
+T,UCB1/diversity,36,43
+T,UCB1/diversity,37,7
+T,UCB1/diversity,38,44
+T,UCB1/diversity,39,11
