@@ -1,0 +1,9 @@
+name: emdagent-source-data
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13.9
+  - numpy=2.3.5
+  - matplotlib-base=3.10.6
+variables:
+  MPLBACKEND: Agg

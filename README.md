@@ -6,6 +6,17 @@ This repository accompanies the EMDagent 2.6.16.post1 study. It lets readers che
 
 [Main figure index](main_figures/index.csv) · [Supplementary index](source_index.csv) · [Analysis methods](ANALYSIS.md) · [Supplementary figures and tables](supplementary_outputs.zip)
 
+## Candidate data and prediction summaries
+
+| File | What it contains |
+| --- | --- |
+| [Qualified candidates](qualified_candidates.csv) | 4,246 coded records before grouping. Filter on `retained = 1` for the final subset. |
+| [Final candidates](final_candidates.csv) | 2,914 representatives, comprising 1,775 in H and 1,139 in T. |
+| [Property distributions](property_distributions.csv) | Counts, means, sample standard deviations and percentiles by task and selection stage. H has no archived decomposition temperatures. |
+| [Prediction validation](prediction_validation.csv) | Test scores for seven properties, three splits and two model configurations in the separate predictor study. |
+
+Read the [data dictionary](data_dictionary.md) for units, missing values and links to Fig. 4. The tables provide anonymous membership and aggregate properties. Molecular strings and individual prediction vectors are excluded.
+
 ## Find a result
 
 | Manuscript item | Available material | View a redraw |
@@ -21,7 +32,7 @@ Paths in both indexes start at the repository root. A vertical bar separates mul
 
 ## Run the checks
 
-Use a fresh Python 3.13 environment. The reference run used Python 3.13.9, NumPy 2.3.5 and Matplotlib 3.10.6. Run the commands below from the repository root. After installation, the checks and plots run offline without a GPU, model files or API credentials.
+Use a fresh Python 3.13 environment. The reference run used Python 3.13.9, NumPy 2.3.5 and Matplotlib 3.10.6. For Conda, use [environment.yml](environment.yml) and the [setup instructions](data_dictionary.md#verify-the-release). For pip, run the commands below from the repository root. After installation, the checks and plots run offline without a GPU, model files or API credentials.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -31,7 +42,7 @@ python reproduce.py
 
 - `verify.py` checks the [file digests](MANIFEST.sha256), both indexes, study counts, selected records and four scaffold-level interval analyses. A successful run ends with `All checks passed.` Use normal Python mode with assertions enabled.
 - `reproduce.py` uses a temporary directory to recompute 15 benchmark tables and seven long-run tables. It compares the outputs with the archived CSVs, leaving the originals unchanged.
-- `python verify_selection.py` runs a smaller check using only the Python standard library. It covers planning totals, representative selection, case pairing and aggregate counts for the historical collection.
+- `python verify_selection.py` uses only the Python standard library. It checks candidate membership, property counts, predictor splits, planning totals, representative selection, case pairing and aggregate counts for the historical collection.
 
 ## Redraw the figures
 
@@ -48,7 +59,7 @@ The main redraws use the numerical sources and retain the panel labels. Layouts,
 
 The repository includes 960 matched runs across 12 policies, 40 seed indices and two tasks, together with counts for 2,640 accepted plans. The two extended searches each returned one million proposals over 100 rounds. The [retention table](long_runs/retention.csv) distinguishes requests, returns and unique molecules.
 
-The long-run data include 300 coded candidate records across 56 shared scaffolds and 112 selected representatives. The six case pairs are separate from the historical collection of 1,551 molecules. Only anonymous orbital coordinates and summary statistics are supplied for the historical collection. Molecular structures, raw search archives, spatial fields, raw quantum chemistry logs and the training datasets are excluded. See [analysis notes](ANALYSIS.md) for definitions and [upstream checksums](input_checksums.csv) for provenance.
+Among the 4,246 coded candidates, 300 belong to 56 scaffolds retained by both tasks. These include 112 selected representatives. The six case pairs are separate from the historical collection of 1,551 molecules. Only anonymous orbital coordinates and summary statistics are supplied for the historical collection. Molecular structures, raw search archives, spatial fields, raw quantum chemistry logs and the training datasets are excluded. See [analysis notes](ANALYSIS.md) for definitions and [upstream checksums](input_checksums.csv) for provenance.
 
 ## Code availability
 

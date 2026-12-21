@@ -1,0 +1,13 @@
+task,population,property,unit,n_total,n_available,n_missing,status,mean,sample_sd,p05,p25,median,p75,p95
+H,qualified,density,g/cm^3,2753,2753,0,observed,1.931311297,0.0248291123,1.91,1.91,1.93,1.94,1.97
+H,qualified,detonation_velocity,m/s,2753,2753,0,observed,9279.577512,191.1122805,9028.69,9127.23,9246.85,9405.4,9628.292
+H,qualified,decomposition_temperature,degC,2753,0,2753,not_recorded,,,,,,,
+H,final,density,g/cm^3,1775,1775,0,observed,1.933205634,0.02711057095,1.91,1.91,1.93,1.94,1.98
+H,final,detonation_velocity,m/s,1775,1775,0,observed,9287.329127,196.816266,9028.642,9132.63,9256.78,9413.625,9642.001
+H,final,decomposition_temperature,degC,1775,0,1775,not_recorded,,,,,,,
+T,qualified,density,g/cm^3,1493,1493,0,observed,1.844588078,0.03526680828,1.81,1.82,1.84,1.86,1.91
+T,qualified,detonation_velocity,m/s,1493,1493,0,observed,8095.191996,300.980733,7546.512,7937.72,8128.43,8284.64,8522.4
+T,qualified,decomposition_temperature,degC,1493,1493,0,observed,318.2121433,17.06388428,301.302,306.1,313.51,324.99,349.902
+T,final,density,g/cm^3,1139,1139,0,observed,1.841720808,0.03050580078,1.81,1.82,1.83,1.86,1.9
+T,final,detonation_velocity,m/s,1139,1139,0,observed,8129.187621,271.4549839,7665.64,7974.265,8146.02,8299.215,8544.853
+T,final,decomposition_temperature,degC,1139,1139,0,observed,318.5106321,16.14368085,301.39,306.555,314.04,325.36,349.979

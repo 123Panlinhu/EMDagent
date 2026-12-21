@@ -5,6 +5,8 @@ from collections import defaultdict, Counter
 from itertools import product
 from statistics import median
 import csv
+import math
+import re
 
 if not __debug__:
     raise RuntimeError("Run Python without -O or -OO so that checks are enabled.")
@@ -37,6 +39,96 @@ print('Verified 2,640 plans and 3,535 model turns across 11 iterative policies.'
 sc = read('long_runs/representative_pairs.csv')
 cand = read('long_runs/representative_candidates.csv')
 assert len(sc)==56 and len(cand)==300
+
+def check_candidate_tables():
+    qualified = read('qualified_candidates.csv')
+    final = read('final_candidates.csv')
+    assert len(qualified) == 4246 and len(final) == 2914
+    assert len(set(q['candidate_code'] for q in qualified)) == len(qualified)
+    assert final == [q for q in qualified if q['retained'] == '1']
+    by_group = defaultdict(list)
+    by_task = defaultdict(set)
+    for q in qualified:
+        task, group = q['task'], q['group_id']
+        assert task in ('H','T') and q['retained'] in ('0','1')
+        assert re.fullmatch(r'C[0-9]{4}', q['candidate_code'])
+        assert re.fullmatch(r'G[0-9]{4}', group)
+        assert q['group_type'] in ('cyclic','acyclic')
+        assert 1 <= int(q['first_seen_round']) <= 100
+        by_group[task, group].append(q)
+        by_task[task].add(group)
+    assert len(by_group) == len(final)
+    for rows in by_group.values():
+        assert sum(int(q['retained']) for q in rows) == 1
+        assert all(int(q['qualified_in_group']) == len(rows) for q in rows)
+        assert len({q['group_type'] for q in rows}) == 1
+        if rows[0]['group_type'] == 'acyclic':
+            assert len(rows) == 1
+    shared = by_task['H'] & by_task['T']
+    assert len(shared) == 56 and len(by_task['H'] | by_task['T']) == 2858
+    indexed = {}
+    for q in qualified:
+        if q['group_id'] in shared:
+            assert q['group_type'] == 'cyclic'
+            key = (q['task'], q['fig4_candidate_id'])
+            assert key not in indexed
+            indexed[key] = (q['fig4_size_rank'], q['retained'])
+        else:
+            assert not q['fig4_candidate_id'] and not q['fig4_size_rank']
+    assert indexed == {(r['task'],r['candidate_id']):(r['size_rank'],r['retained']) for r in cand}
+    ranks = {g:{r['fig4_size_rank'] for t in 'HT' for r in by_group[t,g]} for g in shared}
+    assert all(len(v) == 1 for v in ranks.values())
+    assert set.union(*ranks.values()) == {str(i) for i in range(1,57)}
+    sizes = Counter((r['task'],pop) for pop,rows in [('qualified',qualified),('final',final)] for r in rows)
+    for r in read('long_runs/retention.csv'):
+        t = r['task']
+        assert sizes[t,'qualified'] == int(r['qualifying_records'])
+        assert sizes[t,'final'] == int(r['retained_groups'])
+        for kind in ('cyclic','acyclic'):
+            assert sum(q['task']==t and q['group_type']==kind for q in final) == int(r['retained_'+kind])
+    table = read('property_distributions.csv')
+    units = {'density':'g/cm^3','detonation_velocity':'m/s','decomposition_temperature':'degC'}
+    assert len(table) == 12
+    assert {(r['task'],r['population'],r['property']) for r in table} == set(product('HT',('qualified','final'),units))
+    for r in table:
+        n = sizes[r['task'],r['population']]
+        assert r['unit'] == units[r['property']] and int(r['n_total']) == n
+        assert int(r['n_available']) + int(r['n_missing']) == n
+        stats = [r[col] for col in ('mean','sample_sd','p05','p25','median','p75','p95')]
+        if r['task'] == 'H' and r['property'] == 'decomposition_temperature':
+            assert r['status']=='not_recorded' and int(r['n_missing'])==n and not any(stats)
+        else:
+            assert r['status']=='observed' and int(r['n_available'])==n
+            values = list(map(float,stats))
+            assert all(map(math.isfinite,values)) and values[1] >= 0
+            assert values[2:] == sorted(values[2:])
+    print('Verified 4,246 qualifying rows, 2,914 representatives, 300 Fig. 4 links and 12 distribution rows.')
+
+def check_predictor_splits():
+    rows = read('prediction_validation.csv')
+    results = {(r['endpoint'],r['split'],r['arm']):r for r in rows}
+    changes = read('predictors/paired_changes.csv')
+    assert len(results) == len(rows) == 42 and len(changes) == 21
+    assert {r['split'] for r in rows} == {'7','42','66'}
+    assert len({r['endpoint'] for r in rows}) == 7
+    assert len({(r['endpoint'],r['split']) for r in changes}) == 21
+    for change in changes:
+        name, seed = change['endpoint'], change['split']
+        full, reduced = (results[name,seed,a] for a in ('full','estate_only'))
+        assert full['error_unit'] == reduced['error_unit'] and full['endpoint_code'] == reduced['endpoint_code']
+        for r, n in [(full,99),(reduced,70)]:
+            assert int(r['n_features']) == n
+            assert all(r[k] == change[k] for k in ('n_train','n_test'))
+            assert all(math.isfinite(float(r[k])) for k in ('cv_r2','test_r2','test_mae','test_rmse'))
+            assert float(r['test_rmse']) >= float(r['test_mae']) > 0
+        mae_delta = 100 * (float(reduced['test_mae']) / float(full['test_mae']) - 1)
+        r2_loss = float(full['test_r2']) - float(reduced['test_r2'])
+        assert math.isclose(mae_delta,float(change['mae_change_pct']),abs_tol=1e-10)
+        assert math.isclose(r2_loss,float(change['r2_loss']),abs_tol=1e-10)
+    print('Verified 42 predictor fits against 21 paired comparisons.')
+
+check_candidate_tables()
+check_predictor_splits()
 assert [int(x['size_rank']) for x in sorted(sc,key=lambda r:tuple(int(r[k]) for k in
     ['scaffold_heavy_atoms','scaffold_rings','scaffold_string_rank']))]==list(range(1,57))
 assert sorted(int(r['scaffold_string_rank']) for r in sc)==list(range(1,57))
