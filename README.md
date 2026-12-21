@@ -10,12 +10,13 @@ This repository accompanies the EMDagent 2.6.16.post1 study. It lets readers che
 
 | File | What it contains |
 | --- | --- |
-| [Qualified candidates](qualified_candidates.csv) | 4,246 coded records before grouping. Filter on `retained = 1` for the final subset. |
-| [Final candidates](final_candidates.csv) | 2,914 representatives, comprising 1,775 in H and 1,139 in T. |
+| [Qualified candidates](qualified_candidates.csv) | 4,246 molecules with canonical SMILES, predicted properties, 90% prediction intervals and selection status. Filter on `retained = 1` for the final subset. |
+| [Final candidates](final_candidates.csv) | The same columns for 2,914 representatives, comprising 1,775 in H and 1,139 in T. |
+| [Complete prediction records](qualified_prediction_details.jsonl) | Original archived prediction objects, applicability information and screening margins for all 4,246 candidates. |
 | [Property distributions](property_distributions.csv) | Counts, means, sample standard deviations and percentiles by task and selection stage. H has no archived decomposition temperatures. |
 | [Prediction validation](prediction_validation.csv) | Test scores for seven properties, three splits and two model configurations in the separate predictor study. |
 
-Read the [data dictionary](data_dictionary.md) for units, missing values and links to Fig. 4. The tables provide anonymous membership and aggregate properties. Molecular strings and individual prediction vectors are excluded.
+Read the [data dictionary](data_dictionary.md) for units, missing values and links to Fig. 4. Both candidate tables provide SMILES and predictions for individual molecules.
 
 ## Find a result
 
@@ -42,7 +43,7 @@ python reproduce.py
 
 - `verify.py` checks the [file digests](MANIFEST.sha256), both indexes, study counts, selected records and four scaffold-level interval analyses. A successful run ends with `All checks passed.` Use normal Python mode with assertions enabled.
 - `reproduce.py` uses a temporary directory to recompute 15 benchmark tables and seven long-run tables. It compares the outputs with the archived CSVs, leaving the originals unchanged.
-- `python verify_selection.py` uses only the Python standard library. It checks candidate membership, property counts, predictor splits, planning totals, representative selection, case pairing and aggregate counts for the historical collection.
+- `python verify_selection.py` uses only the Python standard library. It checks all SMILES identifiers and predictions against the full archived records, recalculates the property distributions, and checks candidate selection, predictor splits, planning totals, case pairing and historical aggregate counts.
 
 ## Redraw the figures
 
@@ -59,7 +60,7 @@ The main redraws use the numerical sources and retain the panel labels. Layouts,
 
 The repository includes 960 matched runs across 12 policies, 40 seed indices and two tasks, together with counts for 2,640 accepted plans. The two extended searches each returned one million proposals over 100 rounds. The [retention table](long_runs/retention.csv) distinguishes requests, returns and unique molecules.
 
-Among the 4,246 coded candidates, 300 belong to 56 scaffolds retained by both tasks. These include 112 selected representatives. The six case pairs are separate from the historical collection of 1,551 molecules. Only anonymous orbital coordinates and summary statistics are supplied for the historical collection. Molecular structures, raw search archives, spatial fields, raw quantum chemistry logs and the training datasets are excluded. See [analysis notes](ANALYSIS.md) for definitions and [upstream checksums](input_checksums.csv) for provenance.
+The release contains SMILES and archived per-molecule predictions for all 4,246 qualifying records and their 2,914 selected representatives. Of the qualifying candidates, 300 belong to 56 scaffolds retained by both tasks. These include 112 selected representatives. The six case pairs are separate from the historical collection of 1,551 molecules. Only anonymous orbital coordinates and summary statistics are supplied for the historical collection. Full search archives, spatial fields, raw quantum chemistry logs and the training datasets are excluded. See [analysis notes](ANALYSIS.md) for definitions and [upstream checksums](input_checksums.csv) for provenance.
 
 ## Code availability
 

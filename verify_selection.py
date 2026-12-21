@@ -5,8 +5,11 @@ from collections import defaultdict, Counter
 from itertools import product
 from statistics import median
 import csv
+import hashlib
+import json
 import math
 import re
+import statistics
 
 if not __debug__:
     raise RuntimeError("Run Python without -O or -OO so that checks are enabled.")
@@ -127,8 +130,78 @@ def check_predictor_splits():
         assert math.isclose(r2_loss,float(change['r2_loss']),abs_tol=1e-10)
     print('Verified 42 predictor fits against 21 paired comparisons.')
 
+def check_full_predictions():
+    qualified = read('qualified_candidates.csv')
+    final = read('final_candidates.csv')
+    with (root/'qualified_prediction_details.jsonl').open(encoding='utf-8') as f:
+        details = [json.loads(line) for line in f]
+    assert len(details) == len(qualified) == 4246
+    property_keys = {
+        'density': ('density_g_cm3','density_lower90_g_cm3','density_upper90_g_cm3'),
+        'detonation_velocity': ('detonation_velocity_m_s','detonation_velocity_lower90_m_s','detonation_velocity_upper90_m_s'),
+    }
+    for row, detail in zip(qualified, details):
+        assert all(row[k] == detail[k] for k in ('task','candidate_code','candidate_id','canonical_smiles','group_id'))
+        assert int(row['retained']) == detail['retained']
+        assert hashlib.sha256(row['canonical_smiles'].encode()).hexdigest()[:16] == row['candidate_id']
+        assert row['fig4_candidate_id'] in ('',row['candidate_id'])
+        if row['group_type'] == 'cyclic':
+            assert row['murcko_scaffold_smiles']
+        else:
+            assert not row['murcko_scaffold_smiles']
+        performance = detail['performance_prediction']
+        assert performance['canonical_smiles'] == row['canonical_smiles']
+        assert performance['status'] == 'OK'
+        assert row['predictor'] == performance['song_provenance']['predictor']
+        for name, (point, low, high) in property_keys.items():
+            item = performance['energetic_properties'][name]
+            scope = item['applicability']
+            assert float(row[point]) == item['prediction']
+            assert float(row[low]) == item['lower_90'] and float(row[high]) == item['upper_90']
+            assert float(row[name+'_applicability_distance']) == scope['distance']
+            assert row[name+'_applicability_label'] == scope['label']
+            assert row[name+'_delivery_decision'] == scope['delivery_decision']
+        thermal = detail['thermal_prediction']
+        if row['task'] == 'H':
+            assert thermal is None
+            assert not any(row[k] for k in row if k.startswith('decomposition_'))
+        else:
+            assert thermal is not None
+            scope = thermal['applicability']
+            assert float(row['decomposition_temperature_degC']) == thermal['decomposition_temperature_degC']
+            assert float(row['decomposition_lower90_degC']) == thermal['decomposition_lower90_degC']
+            assert float(row['decomposition_upper90_degC']) == thermal['decomposition_upper90_degC']
+            assert float(row['decomposition_applicability_distance']) == scope['distance']
+            assert row['decomposition_applicability_label'] == scope['label']
+            assert row['decomposition_delivery_decision'] == scope['delivery_decision']
+        assert float(row['minimum_standardised_margin']) == detail['task_evidence']['minimum_normalized_margin']
+    assert [r for r in qualified if r['retained']=='1'] == final
+    values_by = {
+        'density':'density_g_cm3',
+        'detonation_velocity':'detonation_velocity_m_s',
+        'decomposition_temperature':'decomposition_temperature_degC',
+    }
+    for summary in read('property_distributions.csv'):
+        rows = (qualified if summary['population']=='qualified' else final)
+        values = sorted(float(r[values_by[summary['property']]])
+                        for r in rows if r['task']==summary['task'] and r[values_by[summary['property']]])
+        assert len(values) == int(summary['n_available'])
+        if not values:
+            continue
+        def percentile(fraction):
+            position = fraction*(len(values)-1)
+            lower = int(position)
+            return values[lower]+(position-lower)*(values[min(lower+1,len(values)-1)]-values[lower])
+        expected = [statistics.mean(values),statistics.stdev(values),
+                    *[percentile(p) for p in (.05,.25,.5,.75,.95)]]
+        actual = [float(summary[k]) for k in ('mean','sample_sd','p05','p25','median','p75','p95')]
+        assert all(math.isclose(a,b,rel_tol=1e-8,abs_tol=1e-7)
+                   for a,b in zip(expected,actual))
+    print('Verified every published SMILES and prediction against the archived detail records and summary values.')
+
 check_candidate_tables()
 check_predictor_splits()
+check_full_predictions()
 assert [int(x['size_rank']) for x in sorted(sc,key=lambda r:tuple(int(r[k]) for k in
     ['scaffold_heavy_atoms','scaffold_rings','scaffold_string_rank']))]==list(range(1,57))
 assert sorted(int(r['scaffold_string_rank']) for r in sc)==list(range(1,57))

@@ -1,6 +1,6 @@
 # How to read the candidate and prediction tables
 
-The four CSV files at the repository root cover the two 100-round searches and a separate predictor comparison. All files use UTF-8, a header row, commas and a decimal point. A blank field means that a measurement or a link is unavailable. A numeric zero is a value.
+The four CSV files at the repository root cover the two 100-round searches and a separate predictor comparison. All files use UTF-8, a header row, commas and a decimal point. A blank field means that a measurement or a link is unavailable. A numeric zero is a value. The [JSONL file](qualified_prediction_details.jsonl) has one full archived prediction record per line, in the same order as the qualifying CSV.
 
 ## Follow a candidate through selection
 
@@ -25,8 +25,16 @@ Each task retains one representative per group. The two tasks share 56 cyclic gr
 | `retained` | 1 for the archived final representative, 0 for other qualifying members. |
 | `fig4_candidate_id` | Existing text identifier in [representative_candidates.csv](long_runs/representative_candidates.csv) for the 300 members of the shared groups. Preserve leading zeros. Blank elsewhere. |
 | `fig4_size_rank` | Group index 1–56 in [representative_pairs.csv](long_runs/representative_pairs.csv). Only populated for those same 300 members. |
+| `candidate_id` | First 16 hexadecimal characters of SHA-256 of the canonical isomeric SMILES. It connects the new tables to the original 300 candidate records. |
+| `canonical_smiles` | The molecule's canonical isomeric SMILES in the archived search result. |
+| `murcko_scaffold_smiles` | Canonical cyclic Murcko scaffold SMILES. Blank for an acyclic candidate. |
+| `density_g_cm3`, `detonation_velocity_m_s`, `decomposition_temperature_degC` | Archived point predictions. Each row is one candidate, not an experiment. T records have all three values. The H search did not archive decomposition temperature. |
+| `*_lower90_*`, `*_upper90_*` | Archived lower and upper 90% prediction bounds, in the same units as the point estimate. They are model outputs, not experimental uncertainty. |
+| `*_applicability_distance`, `*_applicability_label`, `*_delivery_decision` | Model applicability information stored with each prediction. The complete nested records are in the JSONL file. |
+| `minimum_standardised_margin` | Smaller normalised margin above the task's density and velocity or density and decomposition thresholds. |
+| `predictor` | Predictor name recorded in the archived property output. |
 
-The archives used seed 2900000000 (seed index 0) and study version 2.6.16.post1+long100-10k-returned. We checked the archive, summary and final-list digests for both tasks against [input_checksums.csv](input_checksums.csv). We reconstructed pre-group membership with the frozen study evaluator and checked each group size and selected member against the archived final lists. The release provides coded membership and aggregate predictions. It omits molecular strings, individual prediction vectors and the private evaluator.
+The archives used seed 2900000000 (seed index 0) and study version 2.6.16.post1+long100-10k-returned. We checked the archive, summary and final-list digests for both tasks against [input_checksums.csv](input_checksums.csv). We reconstructed pre-group membership with the frozen study evaluator and checked each group size and selected member against the archived final lists. The CSVs and JSONL now provide molecular strings and individual predictions. The JSONL preserves each archived `performance_prediction`, `thermal_prediction` and `task_evidence` object. H thermal objects are null because that task did not save them. The evaluator and full search archives are outside this release.
 
 ## Read the property distributions
 
@@ -41,7 +49,7 @@ The archives used seed 2900000000 (seed index 0) and study version 2.6.16.post1+
 | `mean`, `sample_sd` | Arithmetic mean and sample standard deviation using the available values. The variance denominator is the available count minus one. |
 | `p05`, `p25`, `median`, `p75`, `p95` | 5th, 25th, 50th, 75th and 95th percentiles. We linearly interpolate between sorted observations at zero-based position (n − 1) × probability. |
 
-Summary values use up to ten significant digits. The public files allow checks of population sizes and percentile ordering. Recalculating the actual percentiles requires the underlying predictions.
+Summary values use up to ten significant digits. The individual predictions in the candidate CSVs allow readers to recalculate every statistic in this table.
 
 ## Interpret the predictor comparison
 
@@ -71,4 +79,4 @@ python verify.py
 python reproduce.py
 ```
 
-The checks compare the two candidate tables, group sizes, the 300 published records and their 112 final representatives. They also reconcile distribution counts and all 21 paired changes in predictor performance. See [ANALYSIS.md](ANALYSIS.md) for details of the original analyses.
+The checks compare the two candidate tables, all 4,246 complete prediction records, group sizes, the 300 Fig. 4 records and their 112 final representatives. They recalculate the property distributions and reconcile all 21 paired changes in predictor performance. See [ANALYSIS.md](ANALYSIS.md) for details of the original analyses.
