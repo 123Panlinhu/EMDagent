@@ -1,0 +1,4 @@
+property,property_code,unit,nominal_coverage,calibration_n,calibration_rank,half_width,validation_n,covered_n,observed_coverage
+Density,DENSITY,g/cm^3,0.9,146,133,0.09000000000000008,147,134,0.9115646258503401
+Detonation velocity,DV,m/s,0.9,102,93,603.3899999999994,102,96,0.9411764705882353
+Decomposition temperature,DECOMPOSITION,degC,0.9,100,91,70.72999999999999,101,90,0.8910891089108911
