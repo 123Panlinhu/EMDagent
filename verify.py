@@ -96,15 +96,17 @@ for subset,keep,name,count in [
   assert np.allclose(stat(ans[r['metric']]),[float(r[k])for k in ['estimate','lower_95','upper_95']],atol=1e-8,rtol=0)
  print(subset,'verified')
 index=read('source_index.csv')
-assert len(index)==44 and len(set(r['exhibit'] for r in index))==44
-with ZipFile(root/'supplementary_outputs.zip') as outputs:
- assert outputs.testzip() is None and len(outputs.namelist())==85
+assert len(index)==48 and len(set(r['exhibit'] for r in index))==48
+with ZipFile(root/'supplementary_outputs.zip') as outputs, ZipFile(root/'supplementary_svg.zip') as vectors:
+ assert vectors.testzip() is None and len(vectors.namelist())==31
+ assert outputs.testzip() is None and len(outputs.namelist())==63
  for r in index:
   for colname in ['source_files','display_values']:
    for path in r[colname].split(' | '):
     if path: assert (root/path).is_file() or path in outputs.namelist(),path
- for n in range(1,29):
-  for ext in ['pdf','svg']: assert outputs.getinfo('figures/FigS%02d.'%n+ext).file_size>1000
+ for n in range(1,32):
+  for ext,archive in [('pdf',outputs),('svg',vectors)]:
+   assert archive.getinfo('figures/FigS%02d.'%n+ext).file_size>1000
 digests=read('transfer/agent_match.csv')
 assert len(digests)==3 and len({r['sha256'] for r in digests})==1
 assert digests[0]['sha256']==next(x['sha256'] for x in read('transfer/checkpoints.csv')if x['route']=='two_transfer')
@@ -129,7 +131,7 @@ members=[(int(r['H_records']),int(r['T_records']))for r in rows]
 assert len(members)==56 and [sum(t) for t in zip(*members)]==[173,127]
 assert [sum(((x>1),(y>1))==k for x,y in members)for k in [(0,0),(1,0),(0,1),(1,1)]]==[19,15,5,17]
 assert get('long_runs/shared_summary.json')['shared']['delta']==dict(positive=56,zero=0,negative=0,median=0.11,q1=0.09,q3=0.13)
-print('Shared families, table and figure sources and all 56 vector files verified.')
+print('Shared families, table and figure sources and all 31 PDFs and 31 SVGs verified.')
 
 
 # Molecular composition and the family comparison for Supplementary Fig. 8.
@@ -379,4 +381,138 @@ for label,metric in [('gap','gap'),('midpoint','mid')]:
   # Left and right sums bound the full-range mean on the archived grid.
   assert np.sum(1-cdf[1:])*.01<=mean<=np.sum(1-cdf[:-1])*.01
 print('Checked the main figure index, 1,551 orbital points and four 511-point curves.')
+# Confirm the labels, archived maps and candidate identities in Supplementary Figs. 29–31.
+panels = get('quantum/ppt_maps/layout.json')
+entries = read('quantum/ppt_maps/media_index.csv')
+media = {row['file'] for row in entries}
+assert len(media) == len(entries) == 26
+for row in entries:
+ path = root/'quantum/ppt_maps'/row['file']
+ assert hashlib.sha256(path.read_bytes()).hexdigest() == row['sha256'], path
+def by_pair(name):
+ records = read(name)
+ lookup = {(r['pair'], r['task']):r for r in records}
+ assert len(lookup) == len(records) == 12
+ return lookup
+links = by_pair('quantum/six_pair_link.csv')
+measurements = by_pair('quantum/pair_values.csv')
+structures = by_pair('quantum/six_pair_structures.csv')
+candidates = read('final_candidates.csv')
+ranking = {r['size_rank']:r for r in read('long_runs/representative_pairs.csv')}
+assert len({r['candidate_id'] for r in structures.values()}) == 12
+for i,rank in enumerate([1,11,21,31,41,56],1):
+ pair = str(i)
+ for task in 'HT':
+  r = structures[pair,task]
+  assert r['label'] == task+pair and r['size_rank'] == str(rank)
+  assert r['drawing'] == 'quantum/structures/'+r['label']+'.svg' and (root/r['drawing']).is_file()
+  link = links[pair,task]
+  assert r['size_rank'] == link['size_rank']
+  assert r['candidate_id'] == link['candidate_id'] == ranking[str(rank)][task+'_id']
+  assert ranking[str(rank)]['figure5_pair'] == pair
+  matched, = [p for p in candidates if p['candidate_id']==r['candidate_id'] and p['task']==task]
+  assert matched['retained'] == '1' and matched['fig4_size_rank']==r['size_rank']
+  for field in ['candidate_code','canonical_smiles','group_id','murcko_scaffold_smiles']:
+   assert r[field] == matched[field], (r['label'],field)
+  vals = measurements[pair,task]
+  labels = {'esp':f"{float(vals['ESP_min_kcal_mol']):.1f} to {float(vals['ESP_max_kcal_mol']):+.1f}",
+            'nics':f"{float(vals['mean_NICS_1zz_ppm']):.2f}"}
+  for kind,expected in labels.items():
+   key = f'{i:02d}'+task
+   cell = panels[kind][key]
+   assert cell['image'] == key+kind+'.png' and cell['image'] in media
+   assert cell['label'] == expected.replace('-','−'), (key,kind,cell['label'],expected)
+ for field in ['group_id','murcko_scaffold_smiles']:
+  assert structures[pair,'H'][field] == structures[pair,'T'][field]
+print('Checked 12 candidate structures and the source files and labels for 24 maps.')
+
+
+# Supplementary Table 17 and the optimized geometries for the six pairs.
+def check_prediction_and_geometry_tables():
+ from collections import Counter
+ import math
+ subsets = {'Qualifying':read('qualified_candidates.csv'), 'Selected':read('final_candidates.csv')}
+ traits = {'DENSITY':('density','density_g_cm3','g cm⁻³'),
+           'DV':('detonation_velocity','detonation_velocity_m_s','m s⁻¹'),
+           'DECOMPOSITION':('decomposition','decomposition_temperature_degC','°C')}
+ counts = read('predictors/applicability_counts.csv')
+ shown = read('display_values/table17a.csv')
+ assert len(counts)==len(shown)==8
+ expected={(setname,task,key) for setname in subsets for task in 'HT'
+           for key in ('DENSITY','DV' if task=='H' else 'DECOMPOSITION')}
+ for r,printed in zip(counts,shown):
+  group,task,key=r['population'],r['task'],r['property_code']
+  expected.remove((group,task,key))
+  subset=[s for s in subsets[group] if s['task']==task]
+  n=len(subset)
+  assert n==int(r['n'])
+  field=traits[key][0]
+  for col,labels in [('applicability_label',['reliable','borderline','extrapolated']),
+                     ('delivery_decision',['reliable_prediction','degraded_warning','reject_delivery'])]:
+   found=Counter(s[field+'_'+col] for s in subset)
+   assert set(found)<=set(labels)
+   assert all(found[label]==int(r[label]) for label in labels)
+  reliable=int(r['reliable'])
+  assert list(printed.values())==[group,task,r['property'],f'{n:,}',f'{reliable:,} ({100*reliable/n:.1f}%)',r['borderline'],r['extrapolated']]
+ assert not expected
+ intervals=read('predictors/interval_coverage.csv')
+ display=read('display_values/table17b.csv')
+ assert len(display)==len(intervals)==3
+ assert {r['property_code'] for r in intervals}==set(traits)
+ for r,printed in zip(intervals,display):
+  prop,point,unit=traits[r['property_code']]
+  total,covered=int(r['validation_n']),int(r['covered_n'])
+  level=float(r['nominal_coverage'])
+  assert level==.9 and math.ceil((int(r['calibration_n'])+1)*level)==int(r['calibration_rank'])
+  assert 0<=covered<=total and abs(covered/total-float(r['observed_coverage']))<1e-12
+  hw=float(r['half_width'])
+  for side,sign in [('lower',-1),('upper',1)]:
+   col=next(k for k in subsets['Qualifying'][0] if k.startswith(prop+'_'+side+'90'))
+   for s in subsets['Qualifying']:
+    if s[point]:
+     assert abs(float(s[col])-float(s[point])-sign*hw)<1e-8
+    else: assert r['property_code']=='DECOMPOSITION' and s['task']=='H' and not s[col]
+  assert list(printed.values())==[r['property'],r['calibration_n'],f"{hw:.2f} {unit.replace(' ',' ')}",f'{covered}/{total}',f'{100*covered/total:.1f}%']
+ xyz=by_pair('quantum/xyz_index.csv')
+ assert set(xyz)==set(links)
+ assert {r['file'] for r in xyz.values()}=={f"quantum/xyz/{r['label']}.xyz" for r in structures.values()}
+ for pair,r in xyz.items():
+  assert all(r[key]==structures[pair][key] for key in ('label','candidate_id','candidate_code'))
+  assert r['output_sha256']==links[pair]['output_sha256'] and r['unit']=='angstrom'
+  assert r['file']==f"quantum/xyz/{r['label']}.xyz"
+  raw=(root/r['file']).read_bytes()
+  assert hashlib.sha256(raw).hexdigest()==r['xyz_sha256']
+  lines=raw.decode('ascii').splitlines()
+  assert int(lines[0])==int(r['atoms'])==len(lines)-2
+  assert lines[1].split()[:4]==[r[s] for s in ('label','candidate_code','candidate_id','formula')]
+  assert 'charge='+r['charge'] in lines[1] and 'multiplicity='+r['multiplicity'] in lines[1]
+  elements=Counter()
+  for line in lines[2:]:
+   atom,*coords=line.split()
+   assert atom in {'C','H','N','O'} and len(coords)==3 and all(math.isfinite(float(x)) for x in coords)
+   elements[atom]+=1
+  assert ''.join(el+(str(n) if n>1 else '') for el,n in sorted(elements.items()))==r['formula']
+ print('Checked Supplementary Table 17 against the candidate records and coverage totals, and validated all 12 XYZ files.')
+check_prediction_and_geometry_tables()
+
+
+# Compare the complete printed version of Supplementary Table 5 with the source counts.
+coverage_rows=read('display_values/search_coverage.csv')
+task_counts={r['task']:r for r in read('long_runs/retention.csv')}
+archive_counts={r['set']:r for r in read('long_runs/summary.csv')}
+measures=['requests','returns','valid_unique','generated_scaffolds','exact_matches','matched_scaffolds',
+          'ref_cyclic_on_matched_scaffolds','absent_scaffolds','qualifying_records','retained_cyclic','retained_acyclic']
+assert len(coverage_rows)==len(measures)
+for printed,field in zip(coverage_rows,measures):
+ for key,col in [('H','Task H'),('T','Task T'),('HT','Pooled')]:
+  if key=='HT' and field=='retained_cyclic':
+   count=sum(int(task_counts[task][field]) for task in 'HT')-len(read('long_runs/shared_counts.csv'))
+  elif field in archive_counts[key]:
+   count=int(archive_counts[key][field])
+  elif key!='HT':
+   count=int(task_counts[key][field])
+  else:
+   count=None
+  assert printed[col]==('—' if count is None else f'{count:,}'), (field,key)
+print('Verified all 11 rows of Supplementary Table 5.')
 print('All checks passed.')

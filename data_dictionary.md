@@ -36,6 +36,31 @@ Each task retains one representative per group. The two tasks share 56 cyclic gr
 
 The archives used seed 2900000000 (seed index 0) and study version 2.6.16.post1+long100-10k-returned. We checked the archive, summary and final-list digests for both tasks against [input_checksums.csv](input_checksums.csv). We reconstructed pre-group membership with the frozen study evaluator and checked each group size and selected member against the archived final lists. The CSVs and JSONL now provide molecular strings and individual predictions. The JSONL preserves each archived `performance_prediction`, `thermal_prediction` and `task_evidence` object. H thermal objects are null because that task did not save them. The evaluator and full search archives are outside this release.
 
+## Locate a structure in Supplementary Figs. 29–31
+
+The [structure key](quantum/six_pair_structures.csv) has one row per molecule. The two members of each pair share a scaffold. For example, `H1` is the H member of pair 1. It has candidate code `C2898`.
+
+| Column | Meaning |
+| --- | --- |
+| `pair`, `task` | Together they identify the row in [Supplementary Table 15 source data](quantum/pair_values.csv) and in [the calculation index](quantum/six_pair_link.csv). |
+| `label` | Task followed by pair number, as in Fig. 31. |
+| `size_rank` | Scaffold rank among the 56 shared scaffolds in [the pair table](long_runs/representative_pairs.csv). |
+| `candidate_code`, `candidate_id` | Code printed below the drawing and identifier used to join the record to [final_candidates.csv](final_candidates.csv) with `task`. |
+| `group_id`, `canonical_smiles`, `murcko_scaffold_smiles` | Group identifier, molecule and scaffold from the selected candidate row. |
+| `drawing` | Relative path to the archived SVG drawing. |
+
+### Read the XYZ files
+
+The [geometry index](quantum/xyz_index.csv) uses the same pair, task, label, candidate code and candidate ID as the structure key. Each relative path in `file` identifies one XYZ file. Its first line gives the atom count, the second gives identifying information, and each remaining line gives an element and three Cartesian coordinates in ångströms. All 12 files contain a single frame.
+
+| Field | Meaning |
+| --- | --- |
+| `formula`, `atoms` | Molecular formula and atom count including explicit hydrogens. |
+| `charge`, `multiplicity` | Total charge in elementary charge units and spin multiplicity. |
+| `xyz_sha256` | Digest of the supplied XYZ file. |
+| `output_sha256`, `checkpoint_sha256`, `nics_input_sha256` | Digests of the source optimization output, checkpoint and NICS input. The log digest matches the calculation index. |
+| `max_distance_difference_A` | Largest absolute difference in interatomic distances between the optimization log and checkpoint geometry, in ångströms, from the NICS preparation record. |
+
 ## Read the property distributions
 
 [property_distributions.csv](property_distributions.csv) contains one row per task, population and predicted property. These are computational predictions. Experimental measurements would be needed to establish performance.
@@ -68,9 +93,15 @@ Summary values use up to ten significant digits. The individual predictions in t
 
 These metrics describe random splits of the historical property datasets. They do not measure accuracy on the generated candidates or on an independent scaffold split. No experimental validation of those candidates or candidate-specific applicability limit follows from this comparison.
 
+## Read Supplementary Table 17
+
+In [part a](predictors/applicability_counts.csv), `n` counts records in a population for one task and one property. The labels `reliable` (in domain), `borderline` and `extrapolated` sum to n. A separate set of counts, `reliable_prediction`, `degraded_warning` and `reject_delivery`, also sums to n. These flags describe how the model would report the prediction. A flag alone does not determine whether a record passed the study screen. For decomposition temperature, in-domain predictions carry a warning, while borderline and extrapolated predictions carry the rejection flag. The H search did not archive temperature predictions.
+
+In [part b](predictors/interval_coverage.csv), `calibration_n` and `validation_n` count distinct subsets of historical test records. `calibration_rank` indexes the ordered absolute calibration errors. Add and subtract `half_width` from the predicted value in the indicated unit to obtain the interval limits. `observed_coverage` is `covered_n` divided by `validation_n`. It is a fraction, displayed as a percentage in the SI. The target `nominal_coverage` was 0.90. No measured properties of generated candidates enter these counts.
+
 ## Verify the release
 
-Run the following commands from the repository root. [environment.yml](environment.yml) specifies the Python, NumPy and Matplotlib versions for public analysis and plotting. The environment covers the public checks and redraws only.
+Run the following commands from the repository root. [environment.yml](environment.yml) specifies the Python, NumPy, Matplotlib and fontTools versions for public analysis and plotting. The environment covers the public checks and redraws only.
 
 ```sh
 conda env create -f environment.yml

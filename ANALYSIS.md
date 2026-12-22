@@ -1,6 +1,6 @@
 # Analysis notes for EMDagent
 
-The 28 supplementary figures and 16 tables accompany EMDagent v2.6.16.post1. Start with source_index.csv. Its paths are relative to this directory, with multiple files separated by a vertical bar. Inside supplementary_outputs.zip, the display_values folder preserves the rounded values of the tabulated results, including results now shown graphically. Use the full-precision data in the source directories for calculations. The figures directory in the same ZIP contains PDF and editable SVG versions numbered FigS01 through FigS28.
+The 31 supplementary figures and 17 tables accompany EMDagent v2.6.16.post1. Start with source_index.csv. Its paths are relative to this directory, with multiple files separated by a vertical bar. Inside supplementary_outputs.zip, the display_values folder preserves the rounded values of the tabulated results, including results now shown graphically. Use the full-precision data in the source directories for calculations. The figures directory in the same ZIP contains PDFs numbered FigS01 through FigS31. The corresponding SVG versions are in supplementary_svg.zip. The SVG files for Figs. 29 and 30 contain embedded raster maps.
 
 ## Transfer learning
 
@@ -18,7 +18,7 @@ Run python verify.py in the repository root using the environment in requirement
 
 Run python reproduce.py to check the 22 derived tables in a temporary directory. For a manual rebuild of the matched-run results, use a working copy of the benchmark folder and run python reanalyse.py, python audit.py and python decision.py in that order from that directory. The results were checked with Python 3.12.16 and NumPy 2.3.5. The input counts, group sizes, library memberships and resource windows come from the original matched-run analysis. Each row in counts.csv is one task, seed and policy. Each group contributes the smaller of its size and the cap in the sensitivity analysis. In group_sizes.csv, the number of integers gives the number of groups and their sum gives the qualified count. A blank list corresponds to zero groups. In the benchmark, HT denotes the sum of the two task counts within a seed. The seed is the unit for matched comparisons. The first round is shared across iterative policies.
 
-To regenerate the long-run summary CSVs from the archived counts, use python tables.py in a copy of long_runs. This starts after structure parsing, fingerprint calculation, nearest-neighbour matching and fixed-size sampling expectations. It does not recompute individual structures. Running python draw_figures.py from this package writes all 28 figures to the redrawn directory. The plot script uses NumPy and Matplotlib. Supplementary Figs. 1, 2, 6, 8 and 13–28 used Matplotlib 3.11.2. The other plots used Matplotlib 3.10.6. Font substitution may affect spacing.
+To regenerate the long-run summary CSVs from the archived counts, use python tables.py in a copy of long_runs. This starts after structure parsing, fingerprint calculation, nearest-neighbour matching and fixed-size sampling expectations. It does not recompute individual structures. Running python draw_figures.py from this package writes all 31 figures to the redrawn directory. The archived figures were drawn with NumPy 2.3.5 and Matplotlib 3.10.6. Figure 31 also uses fontTools 4.60.1. Font substitution may affect spacing.
 
 ## Extended runs and Fig. 4
 
@@ -72,15 +72,15 @@ The pair_values.csv file contains molecule-level quantities for the six case pai
 
 The 1,551-molecule archive is separate. Recurring scaffolds use the same definitions as in Supplementary Tables 4 and 7. In size_bands.csv the size is measured before matching. All curves in Fig. 27a follow decreasing original family size with ties kept in the order of family_profiles.csv. For Fig. 28 we linked the 1,551 unique molecules by log digest, classified molecules by ring count and occurrence of the scaffold in that archive, and used NumPy linear quantiles at percentiles 5 through 95. The three populations are disjoint. Percentiles describe molecule distributions, with no family weighting. The class summaries cover all four descriptors. For Fig. 5e, main_figures/fig5e_orbitals.csv also provides the two anonymous orbital coordinates per observation.
 
-Use python verify.py for all 44 exhibits. Use python draw_figures.py 1 2 6 8 13 14 15 17 18 21 22 23 24 25 26 27 28 to rebuild the revised and added figures.
+Use python verify.py for all 48 exhibits. Use python draw_figures.py to redraw all 31 supplementary figures.
 
 ## File integrity and boundaries
 
-input_checksums.csv lists fingerprints of the upstream source files, including external archives and runs that are not redistributed. MANIFEST.sha256 checks the files included here. Verification and plotting use only the data supplied here. The archive provides aggregate data, coded candidate records, run summaries and the 12 case-pair records. It contains no individual structures, calculation logs or model weights.
+input_checksums.csv lists fingerprints of the upstream source files, including external archives and runs that are not redistributed. MANIFEST.sha256 checks the files included here. Verification and plotting use only the data supplied here. The archive provides aggregate data, coded candidate records, run summaries and the 12 case-pair records. The candidate tables include SMILES. The archive excludes raw calculation logs and model weights.
 
 ## Checks for the main text and Figs. 3–5
 
-Run python verify_selection.py in the extracted directory. This check uses only the Python standard library. The existing verify.py also runs these checks. The archive contains coded candidate records and aggregate counts. It does not contain molecular structures, complete individual calculation records, prompts or provider credentials.
+Run python verify_selection.py in the extracted directory. This check uses only the Python standard library. The existing verify.py also runs these checks. The archive contains coded candidate records and aggregate counts. It excludes complete calculation logs, prompts and provider credentials.
 
 ### Planning records for the matched experiments
 
@@ -112,8 +112,29 @@ The index in [main_figures/index.csv](main_figures/index.csv) covers every main 
 
 Figure 4 summarises two single trajectories. The H search made 1,289,985 requests and T made 1,198,660. Each returned 1,000,000 proposals. One T record did not parse. These one-off trajectories do not supply replicate-level uncertainty. Panel 4e includes all retained cyclic scaffolds. Panel 4f restricts the population to the 33,101 scaffolds encountered by both tasks.
 
-The two files added for Fig. 5e and 5g preserve the chart values from the Figure 5 source presentation identified in input_checksums.csv by SHA-256 starting with 81a587e9945b. The scatter data contain only the population and two energies, sorted within population. All 1,551 pairs of coordinates agree with the linked archive to within 1e-10 eV. The release omits molecular identities, scaffold strings and mappings between individual points and families. Figure 5a and 5b show spatial information. The released extrema and ring averages cannot regenerate these maps.
+The two files added for Fig. 5e and 5g preserve the chart values from the Figure 5 source presentation identified in input_checksums.csv by SHA-256 starting with 81a587e9945b. The scatter data contain only the population and two energies, sorted within population. All 1,551 pairs of coordinates agree with the linked archive to within 1e-10 eV. For this historical set, the release omits molecular identities, scaffold strings and mappings between individual points and families. Figure 5a and 5b show spatial information. Supplementary Figs. 29 and 30 include the rendered maps. The released extrema and ring averages alone cannot regenerate the underlying spatial fields.
 
 For Fig. 5g, the four series report cumulative percentages on a grid from 0 to 5.10 eV at intervals of 0.01 eV. Average within each scaffold or scaffold pair before giving each eligible scaffold or scaffold pair equal weight. For the redraw, show the original range up to 3 eV and use the full means in quantum/comparisons.csv. For each pair, take the orbital differences first. If dH and dL denote the differences in HOMO and LUMO energy, use abs(dL − dH) for the gap difference and abs((dL + dH) / 2) for the midpoint difference. An independent calculation from the linked archive reproduced all 2,044 cumulative percentages to within 1e-8 percentage points, including the zero bin. Computing gaps or midpoints before subtracting can change exact ties at zero because of floating-point rounding. The release preserves the original chart values.
 
 For Fig. 5f and 5h, bootstrap intervals use the archived scaffold-level arrays and 10,000 draws with seed 20261216. A tie in either orbital counts in the denominator only. The anonymised arrays support the interval analyses without disclosing individual structures.
+
+
+## Supplementary Figs. 29–31
+
+The [map index](quantum/ppt_maps/media_index.csv) lists the 24 images and two colour keys from slides 6 and 7 of the Fig. 5 presentation. The drawing script places the original images in pair order, using the dimensions and labels in [layout.json](quantum/ppt_maps/layout.json). The verification script checks each label against [the recorded values](quantum/pair_values.csv). It does not recompute spatial fields.
+
+For [the structure key](quantum/six_pair_structures.csv), each task and candidate identifier selects one row in final_candidates.csv. Pair numbers and size ranks follow quantum/six_pair_link.csv. Both members of a pair have the same cyclic Murcko scaffold. RDKit 2026.09.2 placed each member on the same two-dimensional scaffold template with a common bond length within each pair. Shading marks the scaffold bonds. These drawings show connectivity. The separately archived XYZ files contain the optimized three-dimensional geometries.
+
+### Optimized coordinates of the six pairs
+
+The [XYZ index](quantum/xyz_index.csv) joins Supplementary Fig. 31 and Supplementary Table 15 by pair and task. We extracted the real-atom lines from the archived Gaussian inputs for the NICS calculations. The input preparation script took the optimized coordinates from the checkpoint files and converted them from bohr to ångströms. We preserved the atom order and all nine decimal places, including hydrogens, and omitted every Bq probe. T2 and T6 use the corrected checkpoints.
+
+For each structure, we matched the calculation log digest to quantum/six_pair_link.csv and the input digest to the NICS manifest. We checked atom identities and positions against the archived figure coordinates and elemental counts against the selected SMILES. The archived maximum difference between interatomic distances in the checkpoint and the final optimization log is reported in ångströms. These files describe the same 12 geometries used for the calculations. We performed no new optimization.
+
+## Applicability and interval coverage (Supplementary Table 17)
+
+For each task, [part a](predictors/applicability_counts.csv) counts the two properties used in screening. Both tasks use density. H uses detonation velocity and T uses decomposition temperature. The qualifying counts include the selected representatives. The domain label compares the mean distance to the five nearest training records in scaled descriptor space with the 95th and 99th percentiles of the corresponding training means, with each training record excluded from its own neighbour list. The tabulation uses archived labels. The separate reporting flags do not define qualification.
+
+[Part b](predictors/interval_coverage.csv) concerns the fitted prediction models used for screening. It is separate from the 42 refits in prediction_validation.csv. For each property, the archived 20% test split (seed 66) was divided into calibration and validation subsets using seed 20260827. For n calibration records, the half-width is the absolute calibration error at ascending rank ceil(0.90 × (n + 1)), using one-based ranks. A validation observation is covered when its absolute prediction error is at most the half-width. The released aggregate counts allow verification of the reported coverage fractions. Individual historical residuals and fitting data are excluded. The calibration metadata and residual table are identified in input_checksums.csv.
+
+The checks recompute the counts in part a, check the interval widths against the archived candidate tables, recalculate coverage from validation counts and compare both panels with the displayed values. The interval coverage estimates refer only to historical validation data.

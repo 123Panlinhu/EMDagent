@@ -1,3 +1,4 @@
 # Reference environment for the public analysis and redraw scripts, Python 3.13.
 numpy==2.3.5
 matplotlib==3.10.6
+fonttools==4.60.1
