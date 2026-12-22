@@ -1,0 +1,13 @@
+pair,task,label,size_rank,candidate_code,candidate_id,group_id,canonical_smiles,murcko_scaffold_smiles,drawing
+1,H,H1,1,C2898,b141b5c0757a05cb,G0611,O=[N+]([O-])Nn1c([N+](=O)[O-])c(NNC(O)(O)N([N+](=O)[O-])[N+](=O)[O-])c([N+](=O)[O-])c1[N+](=O)[O-],c1cc[nH]c1,quantum/structures/H1.svg
+1,T,T1,1,C2338,8ee8380bb83e4142,G0611,NC(=O)n1c(N)c([N+](=O)[O-])c(N)c1[N+](=O)[O-],c1cc[nH]c1,quantum/structures/T1.svg
+2,H,H2,11,C3530,d3c3c2ce70785cc5,G2230,Nc1c([N+](=O)[O-])nc2[nH]c(NN([N+](=O)[O-])[N+](=O)[O-])nn12,c1cn2nc[nH]c2n1,quantum/structures/H2.svg
+2,T,T2,11,C1752,6c9e960041f92c8b,G2230,Nc1nn2c(N)c([N+](=O)[O-])nc2[nH]1,c1cn2nc[nH]c2n1,quantum/structures/T2.svg
+3,H,H3,21,C4028,f262947a7e64b2c1,G2496,O=[N+]([O-])c1nc2c([N+](=O)[O-])c([N+](=O)[O-])c([N+](=O)[O-])c([N+](=O)[O-])n2n1,c1ccn2ncnc2c1,quantum/structures/H3.svg
+3,T,T3,21,C1038,3e854c66bfe5d421,G2496,Nc1nc2c([N+](=O)[O-])c(N)c([N+](=O)[O-])c(N)n2n1,c1ccn2ncnc2c1,quantum/structures/T3.svg
+4,H,H4,31,C0999,3c5a6ade558864e0,G1802,O=[N+]([O-])Nc1c([N+](=O)[O-])c([N+](=O)[O-])nc2c([N+](=O)[O-])nnn12,c1cnc2cnnn2c1,quantum/structures/H4.svg
+4,T,T4,31,C1766,6d6ec60cfcd5d1da,G1802,Nc1nc2c([N+](=O)[O-])nnn2c(N)c1N,c1cnc2cnnn2c1,quantum/structures/T4.svg
+5,H,H5,41,C1703,6987f761afde3863,G1178,O=[N+]([O-])Nc1c([N+](=O)[O-])cnc2nnc(N([N+](=O)[O-])[N+](=O)[O-])nc12,c1cnc2nncnc2c1,quantum/structures/H5.svg
+5,T,T5,41,C2137,83bfc25cfd5a1eff,G1178,Nc1nnc2nc([N+](=O)[O-])c(N)c([N+](=O)[O-])c2n1,c1cnc2nncnc2c1,quantum/structures/T5.svg
+6,H,H6,56,C1031,3e1045cd1ef24b18,G0949,O=[N+]([O-])c1nn(-c2nnc3c([N+](=O)[O-])c([N+](=O)[O-])nn3n2)nc1[N+](=O)[O-],c1cnn(-c2nnc3ccnn3n2)n1,quantum/structures/H6.svg
+6,T,T6,56,C0747,2ec2a135c048c7d7,G0949,Nc1nn(-c2nnc3c(N)c(N)nn3n2)nc1[N+](=O)[O-],c1cnn(-c2nnc3ccnn3n2)n1,quantum/structures/T6.svg
