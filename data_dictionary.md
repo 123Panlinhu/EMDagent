@@ -2,6 +2,25 @@
 
 The four CSV files at the repository root cover the two 100-round searches and a separate predictor comparison. All files use UTF-8, a header row, commas and a decimal point. A blank field means that a measurement or a link is unavailable. A numeric zero is a value. The [JSONL file](qualified_prediction_details.jsonl) has one full archived prediction record per line, in the same order as the qualifying CSV.
 
+## Fig. 2a: the 80 matched benchmark runs
+
+[fig2a_qualified_records.csv](benchmark/fig2a_qualified_records.csv) contains the 2,998 qualified records from the `full` policy: 1,805 H and 1,193 T. Each of 40 seed indices has one H run and one T run. The primary key is `(task, seed_index, candidate_id)`. Canonical SMILES are distinct within a run, but a molecule can recur in another run. Accordingly, 2,998 is the sum of the 80 run counts. It is not a count of globally distinct SMILES.
+
+The `uniqueness_unit` field identifies a cyclic Murcko scaffold, or an individual acyclic molecule. Count its distinct values **within each run**, then add those 80 counts to obtain the 1,071 groups in Fig. 2a (652 H and 419 T). Do not deduplicate across seeds. [counts.csv](benchmark/counts.csv) stores these run-level totals as `qualified` and `grouped` for `arm = full`.
+
+| Column or file | Meaning |
+| --- | --- |
+| `task`, `seed_index`, `master_seed` | H or T; paired seed index 0–39; and the archived numerical seed. |
+| `candidate_id`, `canonical_smiles` | Archived candidate identifier and its canonical SMILES. |
+| `sources`, `first_round` | Generator source labels and first observed round, numbered 0–3. These are descriptive fields, not a disclosure of the generator. |
+| `murcko_scaffold`, `uniqueness_unit` | Structural grouping labels. An acyclic unit begins `ACYCLIC:`. |
+| `density_*`, `detonation_velocity_*`, `decomposition_*` | Point predictions, archived 90% lower and upper bounds, and applicability distance, label and delivery decision. Units are in the column names: g/cm³, m/s and °C. Decomposition is blank for H because that task did not archive it. |
+| `reference_max_tanimoto`, `sa_score`, `sa_score_ems_percentile`, `bertz_complexity`, `bertz_complexity_ems_percentile` | Archived structure and synthesis proxy descriptors. They do not establish experimental synthesizability. |
+| [Prediction details](benchmark/fig2a_prediction_details.jsonl) | One line per CSV row, in the same order. It retains the complete archived property prediction objects, uncertainty bounds, applicability decisions, task threshold evidence and final screening evidence. It omits proposal and agent decision logs. |
+| [Source checksums](benchmark/fig2a_source_checksums.csv) | One row per run with the SHA-256 hashes of its cluster `final/archive.jsonl` and `final/summary.json`, and the exact counts used here. The full cluster archives are not included. |
+
+These rows were reconstructed with the frozen post1 evaluator. A record had to pass its task's strict predicted-property thresholds, have no hard structure rejection, and fall within the EMS reference synthesis proxy range. A structure marked for review could still qualify if it had no hard rejection. The frozen evaluator then grouped qualifying molecules; the 2,998 count is **before** choosing one representative per group. `benchmark/verify_fig2a.py` checks every published row and both totals against the archived summaries. The separate Fig. 4 data below come from two 100-round searches and contain 2,914 selected representatives; those are not the Fig. 2a records. All values here are predictions, not experimental measurements.
+
 ## Follow a candidate through selection
 
 Start with [qualified_candidates.csv](qualified_candidates.csv). Each row describes one qualifying candidate in one task before grouping. Filter to `retained = 1` to reproduce [final_candidates.csv](final_candidates.csv) exactly. **The two files overlap.** Count rows in the first file or its filtered subset, never the sum of both files.
