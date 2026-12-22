@@ -1,4 +1,4 @@
-﻿panel,description,source_files,method,redraw_script
+panel,description,source_files,method,redraw_script
 1a,Iterative workflow,benchmark/counts.csv | benchmark/decision_rounds.csv,"Schematic. The budget per run is four rounds of 1,024 requests. The iterative policies share the first round for each task and seed.",
 1b,Iterative and single-pass comparison,benchmark/workload.csv,Schematic. Only iterative runs have decisions between rounds.,
 1c,Generation and screening tools,transfer/agent_match.csv | predictors/group_summary.csv,Illustration. These summaries document model provenance and descriptor groups. No source data for the drawings.,
@@ -30,8 +30,8 @@
 4f,Selection among scaffolds encountered in both runs,long_runs/shared_summary.json,Restrict to shared.rings and cross-tabulate retention in H and T. The single-task fraction uses shared.union as the denominator.,main_figures/plot_long_runs.py
 4g,Qualified molecules on jointly retained scaffolds,long_runs/shared_counts.csv,Order by decreasing combined count and then decreasing H count. Show H above zero and T below zero as absolute counts.,main_figures/plot_long_runs.py
 4h,Predicted density differences for the selected pairs,long_runs/representative_pairs.csv | long_runs/representative_candidates.csv,Stack one dot per scaffold at the H minus T difference in g/cm³. Use the candidate flagged retained in each task and the archived precision of 0.01 g/cm³. The middle half spans the 25th to 75th percentile.,main_figures/plot_long_runs.py
-5a,Electrostatic potential for pair 4,quantum/pair_values.csv,Summary only. The extrema are supplied in kcal/mol. The spatial field and structural rendering are excluded.,
-5b,Ring shielding for pair 4,quantum/pair_values.csv,Summary only. Ring-centre means are supplied in ppm. The plane grid and structural rendering are excluded.,
+5a,Electrostatic potential for pair 4,quantum/pair_values.csv | quantum/ppt_maps/04Hesp.png | quantum/ppt_maps/04Tesp.png | quantum/ppt_maps/potential.png | quantum/ppt_maps/media_index.csv,Extrema in kcal/mol. The rendered pair 4 surfaces appear in Supplementary Fig. 29. The raw spatial field is excluded.,
+5b,Ring shielding for pair 4,quantum/pair_values.csv | quantum/ppt_maps/04Hnics.png | quantum/ppt_maps/04Tnics.png | quantum/ppt_maps/nicsbar.png | quantum/ppt_maps/media_index.csv,Ring-centre means in ppm. The rendered pair 4 maps appear in Supplementary Fig. 30. The raw plane grid is excluded.,
 5c,Signed differences in the six pairs,quantum/pair_differences.csv | quantum/pair_values.csv,Subtract T from H. Divide each row by its largest absolute value for colour only. Labels use the original units.,main_figures/plot_quantum.py
 5d,Frontier orbital energies for the six pairs,quantum/pair_values.csv | quantum/six_pair_link.csv,Plot both endpoints in eV for each task. The link table maps the six pairs to the selected records.,main_figures/plot_quantum.py
 5e,Orbital energies in the historical collection,main_figures/fig5e_orbitals.csv | quantum/descriptor_summary.csv,"Plot the 1,551 anonymous coordinates by population. Recurring includes 1,062 molecules and other includes 489.",main_figures/plot_quantum.py
