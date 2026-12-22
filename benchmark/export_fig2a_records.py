@@ -1,7 +1,8 @@
 """Export the 80 full-arm runs behind Fig. 2a from archived post1 results.
 
 Usage on the cluster:
-  python export_fig2a_records.py --root /path/to/ncs_post1_gates_20261207/runs --out /tmp/fig2a
+  python export_fig2a_records.py --root /path/to/ncs_post1_gates_20261207/runs \
+      --source /path/to/ncs_gates_frozen_source_20261207 --out /tmp/fig2a
 
 This script reads only the full-arm final archives. It omits the agent's
 proposal and rule logs from the public release.
