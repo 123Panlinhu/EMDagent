@@ -4,7 +4,7 @@ panel,description,source_files,method,redraw_script
 1c,Generation and screening tools,transfer/agent_match.csv | predictors/group_summary.csv,Illustration. These summaries document model provenance and descriptor groups. No source data for the drawings.,
 1d,Planning and execution,benchmark/decision_rounds.csv,Schematic. The records describe accepted plans and model turns.,
 1e,Matched request budgets,benchmark/counts.csv,"Schematic. Each run has 4,096 requested proposals. The return count can be lower.",
-2a,Combined records and structural groups,benchmark/counts.csv | benchmark/policy_totals.csv,Sum each workflow across 40 seeds and both tasks. Groups are counted within each run.,main_figures/plot_benchmark.py
+2a,Combined records and structural groups,benchmark/counts.csv | benchmark/policy_totals.csv | benchmark/fig2a_qualified_records.csv,Sum each workflow across 40 seeds and both tasks. The full-arm molecular table contains the 2998 qualified records. Groups are counted within each run.,main_figures/plot_benchmark.py
 2b,Composition of qualified records,benchmark/counts.csv | benchmark/policy_totals.csv,Count one record per group and subtract this count from the records for each task and workflow.,main_figures/plot_benchmark.py
 2c,Seeds meeting each threshold,benchmark/counts.csv,Sum H and T for each seed and count totals at or above each threshold from 0 to 130 in steps of five.,main_figures/plot_benchmark.py
 2d,Returns and yields by task,benchmark/counts.csv | benchmark/policy_totals.csv,Divide pooled record and group counts by pooled returns and multiply by 1000.,main_figures/plot_benchmark.py
