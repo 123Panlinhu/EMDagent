@@ -1,0 +1,12 @@
+candidate_code,task,reference_id,stmg_split,retained,family_size,source_doi,si_ref
+C0527,H,155,Test,No,68,10.1039/C7NJ00695K,4
+C2274,H,244,Test,No,68,10.1039/C7NJ01917C,5
+C1257,H,1951,Training,No,77,10.1021/acs.joc.4c00590,6
+C3794,H,1950,Training,No,77,10.1021/acs.joc.4c00590,6
+C1342,H,500,Test,Yes,1,10.1002/ejic.201402960,7
+C1650,H,251,Validation,No,23,10.1039/C6TA01501H,8
+C0836,T,908,Validation,Yes,11,10.1002/jhet.5570330357,9
+C1045,T,1695,Training,No,2,10.1021/acs.cgd.3c00888,10
+C0341,T,1565,Test,No,10,10.1016/j.cej.2022.136539,11
+C2599,T,228,Training,No,13,10.1039/C6TA07740D,12
+C2015,T,1519,Training,Yes,14,10.1039/D2TA01146H,13

@@ -1,0 +1,12 @@
+candidate_code,task,first_generator,initial_parent_match,initial_scaffold_match,stmg_target_split,density_model_fit
+C0527,H,STMG,,H,Test,Yes
+C2274,H,Rule,,H,Test,Yes
+C1257,H,STMG,,,Training,No
+C3794,H,STMG,,,Training,No
+C1342,H,STMG,,,Test,Yes
+C1650,H,STMG,H,H,Validation,Yes
+C0836,T,STMG,,,Validation,Yes
+C1045,T,STMG,T,T,Training,No
+C0341,T,STMG,,T,Test,Yes
+C2599,T,STMG,,T,Training,Yes
+C2015,T,Rule,,T,Training,Yes

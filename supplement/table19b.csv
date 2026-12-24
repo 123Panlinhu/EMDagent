@@ -1,0 +1,6 @@
+candidate_code,density_predicted_g_cm3,density_listed_g_cm3,velocity_predicted_m_s,velocity_calculated_m_s,decomposition_predicted_degC,dsc_onset_degC
+C4132,1.91,1.957,9068.55,9316,,295
+C0250,1.92,"1.98, 2.067",9034.9,8861,,
+C1130,1.91,,9181.59,,,
+C2453,2.03,,9322.15,,,
+C1089,1.83,1.78,8089.83,7789,307.94,406

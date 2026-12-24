@@ -1,0 +1,12 @@
+candidate_code,predicted_g_cm3,reported_g_cm3,temperature_K,evidence,source,si_ref
+C0527,1.91,1.956,173,Single crystal,COD 7056071,
+C2274,1.94,,,Hydrated crystal excluded,COD 7056409,
+C1257,1.93,1.964,296,Single crystal,Zhang et al.,14
+C3794,1.93,2.030,170,Single crystal,"Ding et al., Table S2",6
+C1342,1.91,2.007,100 or 173,Single crystal,Fischer et al.,18
+C1650,1.92,,,Compound assignment uncertain,Zhao et al.,8
+C0836,1.83,1.819,293,Single crystal,"TP 8261, p. 13",15
+C1045,1.85,,,Numerical value unverified,"Xu et al., methods",10
+C0341,1.84,1.905,,Method unconfirmed,"Sun et al., isomer 3a",11
+C2599,1.89,1.9157 / 1.9163,,"Particle means, two batches",Density distributions,19
+C2015,1.87,1.816,,Single crystal,CN116789669A,17
