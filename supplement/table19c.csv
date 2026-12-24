@@ -1,0 +1,21 @@
+candidate_code,task,first_round,retained,exact_reference_match,standard_key_in_reference,identity_anchor_among_20,literature_match
+C0051,H,16,0,0,1,C0527,in reference
+C0250,H,7,1,0,0,C0250,direct
+C0341,T,36,0,1,1,C0341,in reference
+C0527,H,9,0,1,1,C0527,in reference
+C0719,T,1,1,0,1,C0719,in reference
+C0836,T,6,1,1,1,C0836,in reference
+C1045,T,13,0,1,1,C1045,in reference
+C1089,T,85,1,0,0,C1089,tautomer
+C1130,H,3,0,0,0,C1130,direct
+C1257,H,18,0,1,1,C1257,in reference
+C1342,H,10,1,1,1,C1342,in reference
+C1591,H,15,0,0,1,C0527,in reference
+C1650,H,6,0,1,1,C1650,in reference
+C2015,T,1,1,1,1,C2015,in reference
+C2274,H,8,0,1,1,C2274,in reference
+C2453,H,70,1,0,0,C2453,direct
+C2599,T,13,0,1,1,C2599,in reference
+C3794,H,35,0,1,1,C3794,in reference
+C4121,H,7,1,0,1,C4121,in reference
+C4132,H,91,1,0,0,C4132,direct

@@ -1,0 +1,6 @@
+decision_changed,other_decision,breadth_change_with_95ci,depth_change_with_95ci
+Parent selection,Fixed allocation,1.69 (1.19 to 2.19),0.59 (0.31 to 0.86)
+Allocation,Fixed-rule selection,0.38 (0.01 to 0.74),-0.08 (-0.22 to 0.06)
+Parent selection,LLM allocation,2.56 (1.81 to 3.31),0.56 (0.32 to 0.80)
+Allocation,LLM selection,1.25 (0.52 to 1.98),-0.10 (-0.29 to 0.09)
+Interaction,Both decisions,0.88 (0.15 to 1.60),-0.02 (-0.21 to 0.16)

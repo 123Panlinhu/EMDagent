@@ -1,0 +1,7 @@
+search,task,records,distinct_smiles,standard_keys
+EMDagent benchmark,H,1805,854,852
+EMDagent benchmark,T,1193,800,800
+EMDagent benchmark,Both,2998,1654,1652
+Extended search,H,2753,2753,2728
+Extended search,T,1493,1493,1488
+Extended search,Both,4246,4246,4216

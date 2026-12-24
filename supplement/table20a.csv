@@ -1,0 +1,5 @@
+task,comparator,EMDagent_percent,comparator_percent,difference_pp_with_95ci
+H,Fixed rules,68.88,74.65,-5.77 (-10.03 to -1.51)
+H,HTVS,68.88,55.11,13.78 (8.26 to 19.29)
+T,Fixed rules,31.06,19.55,11.51 (7.44 to 15.59)
+T,HTVS,31.06,11.13,19.93 (16.10 to 23.76)
