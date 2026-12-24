@@ -96,7 +96,9 @@ for subset,keep,name,count in [
   assert np.allclose(stat(ans[r['metric']]),[float(r[k])for k in ['estimate','lower_95','upper_95']],atol=1e-8,rtol=0)
  print(subset,'verified')
 index=read('source_index.csv')
-assert len(index)==48 and len(set(r['exhibit'] for r in index))==48
+expected_exhibits = {f'Supplementary Fig. {i}' for i in range(1, 33)}
+expected_exhibits.update(f'Supplementary Table {i}' for i in range(1, 22))
+assert len(index) == 53 and {r['exhibit'] for r in index} == expected_exhibits
 with ZipFile(root/'supplementary_outputs.zip') as outputs, ZipFile(root/'supplementary_svg.zip') as vectors:
  assert vectors.testzip() is None and len(vectors.namelist())==31
  assert outputs.testzip() is None and len(outputs.namelist())==63
@@ -358,6 +360,8 @@ runpy.run_path(str(root / 'verify_selection.py'))
 main_index = read('main_figures/index.csv')
 assert [r['panel'] for r in main_index] == [f'{i}{c}' for i,n in enumerate([5,8,10,8,8],1) for c in 'abcdefghij'[:n]]
 for entry in main_index:
+ if entry['redraw_script']:
+  assert (root / entry['redraw_script']).is_file()
  for path in entry['source_files'].split(' | '):
   if path:
    assert (root / path).is_file(),path
@@ -515,4 +519,8 @@ for printed,field in zip(coverage_rows,measures):
    count=None
   assert printed[col]==('—' if count is None else f'{count:,}'), (field,key)
 print('Verified all 11 rows of Supplementary Table 5.')
+import subprocess
+import sys
+subprocess.run([sys.executable, '-B', str(root / 'paper_analysis.py')], check=True)
+print('Verified the indexes for 39 main panels, 32 supplementary figures and 21 tables.')
 print('All checks passed.')

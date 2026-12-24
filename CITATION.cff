@@ -21,6 +21,5 @@ authors:
     given-names: "Siwei"
   - family-names: "Zhang"
     given-names: "Qinghua"
-date-released: 2026-12-22
-commit: "b028a780808fce4cca8c855afcfb07500ee68622"
-url: "https://github.com/123Panlinhu/EMDagent-Source-Data"
+url: "https://github.com/123Panlinhu/EMDagent"
+repository-code: "https://github.com/123Panlinhu/EMDagent"

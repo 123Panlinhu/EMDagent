@@ -2,13 +2,31 @@
 
 **An AI agent increases candidate yield and scaffold coverage in energetic molecule design**
 
-This repository accompanies the EMDagent 2.6.16.post1 study. It lets readers check the published statistics, trace each figure and table to its inputs, and redraw the statistical panels on a CPU. The study reports computational screening results. The counts do not establish experimental performance or safety.
+This repository contains the results and analysis scripts for the EMDagent 2.6.16.post1 study. The two searches used predicted properties for screening. The literature comparison distinguishes measured properties, published calculations and values with unverified provenance.
 
-[Main figure index](main_figures/index.csv) · [Supplementary index](source_index.csv) · [Analysis methods](ANALYSIS.md) · [Supplementary PDFs and tables](supplementary_outputs.zip) · [SVGs](supplementary_svg.zip)
+[Main figures](main_figures/index.csv) · [Supplementary figures and tables](source_index.csv) · [Analysis methods](ANALYSIS.md) · [Data dictionary](data_dictionary.md)
+
+## Trace a result
+
+| Result | Inputs and calculations | View the result |
+| --- | --- | --- |
+| Fig. 1. Search design | [Decision rounds](benchmark/decision_rounds.csv) and [request counts](benchmark/counts.csv) | Schematic in the paper |
+| Fig. 2. Yield, breadth and depth | [960 runs](analysis/run_statistics.csv), [paired changes](analysis/paired_changes.csv), [matched wins](analysis/matched_wins.csv) and [77 threshold comparisons](analysis/thresholds_77.csv) | [Fig. 2a–h](main_figures/Fig2.pdf) |
+| Fig. 3. Parent selection and allocation | [Conditional changes](analysis/decisions.csv), [per-seed effects](analysis/seed_effects.csv), [means and intervals](analysis/effect_summary.csv) and [policy means](analysis/policy_means.csv) | [Fig. 3a–j](main_figures/Fig3.pdf) |
+| Fig. 4. Two extended searches | [Eight 25-round intervals](analysis/long_blocks.csv), [literature sources](supplement/five_sources.csv), [shared counts](long_runs/shared_counts.csv) and [representative pairs](long_runs/representative_pairs.csv) | [Fig. 4a–h](main_figures/Fig4.pdf) |
+| Fig. 5. Electronic properties | [Six pairs](quantum/pair_values.csv), [orbital coordinates](main_figures/fig5e_orbitals.csv), [distributions](main_figures/fig5g_distributions.csv) and [scaffold comparisons](quantum/comparisons.csv) | [Fig. 5c–h](main_figures/Fig5.pdf) and [maps for a,b](quantum/ppt_maps/) |
+| Supplementary Figs. 1–31 and Tables 1–17 | [Source index](source_index.csv) | [PDFs and tables](supplementary_outputs.zip) and [SVGs](supplementary_svg.zip) |
+| Supplementary Fig. 32 and Tables 18–21 | [Tables and field definitions](supplement/README.md) and [C1130 family history](analysis/family_history.csv) | [Fig. 32a–d](supplement/FigS32a-d.png) and [Fig. 32e](supplement/FigS32e.png) |
+
+The current indexes cover 39 main panels, 32 supplementary figures and 21 supplementary tables. Paths are relative to the repository root. A vertical bar separates files. The paths starting with `figures/` or `display_values/` in the supplementary index refer to entries in `supplementary_outputs.zip`. Supplementary Fig. 32 and Tables 18–21 are stored separately in [supplement/](supplement/).
+
+### Two experiments and three counting rules
+
+- In the benchmark, each of 12 policies ran with 40 matched seeds in H and T. The 80 EMDagent runs produced 2,998 qualifying records, counting a molecule once per run. Acyclic records each form a group in Fig. 2a,b. The scaffold analyses in Fig. 2c–h exclude them.
+- In Fig. 2h, each point counts the mean number of cyclic scaffolds per run with at least the indicated number of qualifying members. At three members, the means were 4.56 for EMDagent, 3.30 for fixed rules and 2.00 for HTVS. The plotted curves show three policies. The [full comparison](analysis/thresholds_77.csv) covers the 11 alternatives at seven thresholds.
+- The extended searches in Fig. 4 yielded 4,246 qualifying records and 2,914 representatives. A retrospective review identified 20 records matching previously reported compounds. They map to 18 standard InChIKeys. The reference collection contains 13 of these identities. The other five were absent from the reference collection and the archived datasets examined. See the [identity grouping](supplement/table19c.csv), [comparison with reported values](supplement/table19d.csv) and [scope of the checks](supplement/README.md).
 
 ## Candidate data and prediction summaries
-
-**Fig. 2a uses a different experiment from Fig. 4.** Its EMDagent bar contains 2,998 qualified molecule records from 80 matched `full` runs: 1,805 for H and 1,193 for T. The same runs contain 1,071 structural groups when groups are counted separately within each run (652 H, 419 T). A molecule can occur in more than one run, so 2,998 is a sum of run-level records, not a count of distinct molecules across all runs. The 2,914 representatives below come from two separate 100-round searches in Fig. 4 and must not be used to reconstruct Fig. 2a.
 
 | File | What it contains |
 | --- | --- |
@@ -23,24 +41,9 @@ This repository accompanies the EMDagent 2.6.16.post1 study. It lets readers che
 
 Read the [data dictionary](data_dictionary.md) for units, missing values and the two experiment definitions. These are computational predictions, not measured properties.
 
-## Find a result
-
-| Manuscript item | Available material | View a redraw |
-| --- | --- | --- |
-| Fig. 1 | Workflow schematic. The [index](main_figures/index.csv) identifies the budget and decision records. | Schematic in the manuscript |
-| Fig. 2 | [Matched runs](benchmark/counts.csv), [the 2,998 full-arm molecular records](benchmark/fig2a_qualified_records.csv) and [paired differences](benchmark/paired.csv) | [Fig. 2a–h](main_figures/Fig2.pdf) |
-| Fig. 3 | [Decision contrasts](benchmark/factorial.csv), [policy totals](benchmark/policy_totals.csv) and [plan counts](benchmark/decision_rounds.csv) | [Fig. 3a–j](main_figures/Fig3.pdf) |
-| Fig. 4 | [Round totals](long_runs/by_round.csv), [candidate scores](long_runs/representative_candidates.csv) and [selected pairs](long_runs/representative_pairs.csv) | [Fig. 4a–h](main_figures/Fig4.pdf) |
-| Fig. 5 | [Six pairs](quantum/pair_values.csv), [structure key](quantum/six_pair_structures.csv), [orbital coordinates](main_figures/fig5e_orbitals.csv), [distributions](main_figures/fig5g_distributions.csv) and [scaffold comparisons](quantum/comparisons.csv) | [Fig. 5c–h](main_figures/Fig5.pdf) |
-| Supplementary Figs. 1–31 and Tables 1–17 | [Index of all 48 items](source_index.csv), including [transfer](transfer/) and [predictor](predictors/) analyses | [PDFs and tabulated values](supplementary_outputs.zip) · [SVGs](supplementary_svg.zip) |
-
-Paths in both indexes start at the repository root. A vertical bar separates multiple files. The `figures/` and `display_values/` paths are inside `supplementary_outputs.zip`. The corresponding SVG files are in `supplementary_svg.zip`. The verification script reads both archives directly. For calculations, use the source tables in the repository. The display tables preserve the rounded values in the supplement.
-
-Supplementary Table 17 reports [model applicability in the extended searches](predictors/applicability_counts.csv) and [prediction interval coverage on historical data](predictors/interval_coverage.csv). Coverage on historical records does not establish accuracy for the generated molecules.
-
 ## Run the checks
 
-Use a fresh Python 3.13 environment. The reference run used Python 3.13.9, NumPy 2.3.5, Matplotlib 3.10.6 and fontTools 4.60.1. For Conda, use [environment.yml](environment.yml) and the [setup instructions](data_dictionary.md#verify-the-release). For pip, run the commands below from the repository root. After installation, the checks and plots run offline without a GPU, model files or API credentials.
+Run from the repository root with Python 3.13. The [reference packages](requirements.txt) are NumPy 2.3.5, Matplotlib 3.10.6 and fontTools 4.60.1. A [Conda environment](environment.yml) is also available. The checks run offline after setup.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -49,21 +52,22 @@ python benchmark/verify_fig2a.py
 python reproduce.py
 ```
 
-- `verify.py` checks the [file digests](MANIFEST.sha256), both indexes, study counts, selected records and four scaffold-level interval analyses. A successful run ends with `All checks passed.` Use normal Python mode with assertions enabled.
-- `benchmark/verify_fig2a.py` checks every Fig. 2a CSV row against its prediction detail, then reconciles all 80 runs with `benchmark/counts.csv` and the source checksums table.
-- `reproduce.py` uses a temporary directory to recompute 15 benchmark tables and seven long-run tables. It compares the outputs with the archived CSVs, leaving the originals unchanged.
-- `python verify_selection.py` uses only the Python standard library. It checks all SMILES identifiers and predictions against the full archived records, recalculates the property distributions, and checks candidate selection, predictor splits, planning totals, case pairing and historical aggregate counts.
+- [verify.py](verify.py) checks the manifest, indexes, study counts, prediction records and scaffold analyses. It runs [paper_analysis.py](paper_analysis.py) to compare the 12 current [analysis tables](analysis/) with calculations from the archived records. Run with assertions enabled.
+- [verify_fig2a.py](benchmark/verify_fig2a.py) compares all 2,998 full-policy benchmark rows with their prediction records and reconciles the 80 run totals.
+- [reproduce.py](reproduce.py) rebuilds the original 15 benchmark and seven extended-search tables in a temporary directory and compares them with the supplied tables.
+- Use `python paper_analysis.py --output redrawn/tables` to write separate copies of the 12 additional tables. The default command checks the existing files in place without rewriting them.
+- For the optional identity audit, install RDKit 2026.09.2 and NumPy in a separate Python 3.13 environment, then run `python check_identities.py`. It computes standard keys from the archived structures. The seven collection membership checks use supplied evidence because the underlying reference and model datasets are outside this release.
 
-## Redraw the figures
+## View or redraw figures
 
 ```sh
 python draw_main.py
 python draw_figures.py
 ```
 
-The first command writes four PDFs and four PNGs to `redrawn/main/`. The second writes 31 supplementary figures in PDF, SVG and PNG to `redrawn/`. To redraw selected supplementary panels, pass their figure numbers, for example `python draw_figures.py 8 15`. Repeating a drawing command replaces the earlier plots in its output directory.
+The PDFs for Figs. 2–4 in [main_figures/](main_figures/) preserve the manuscript artwork. The first command uses the analysis tables to render statistical panels for Figs. 2–4 and 5c–h as PDF and PNG files in `redrawn/main/`. The redraws use the same panel definitions with simplified layouts. In Fig. 4e,f the redraw shows the numerical comparisons. The archived PDF includes the molecular drawings.
 
-The main redraws use the numerical sources and retain the panel labels. Layouts, colours and some visual encodings differ from the manuscript. Figure 3e displays the observations and medians. Figure 1 is schematic. The pair 4 maps in Fig. 5a,b can be viewed alongside the other five pairs in Supplementary Figs. 29 and 30. The archive supplies the rendered images and summary measurements. It excludes the underlying spatial grids.
+The second command redraws Supplementary Figs. 1–31 in PDF, SVG and PNG and copies both original image files for Supplementary Fig. 32 to `redrawn/`. To select specific figures, use `python draw_figures.py 8 15 32`. Repeating a command replaces earlier output files with the same names.
 
 ## Follow the six pairs
 
@@ -87,4 +91,4 @@ For questions about additional material or access conditions, contact the corres
 
 ## Software note
 
-The new statistical redraws used the scientific visualisation guidance from Kassis, T., Agarwal, V., He, Y., Patel, D. & Brueckner, A. M. (2026). [Scientific Agent Skills](https://doi.org/10.48550/arXiv.2609.00065).
+The original statistical redraws used the scientific visualisation guidance from Kassis, T., Agarwal, V., He, Y., Patel, D. & Brueckner, A. M. (2026). [Scientific Agent Skills](https://doi.org/10.48550/arXiv.2609.00065).

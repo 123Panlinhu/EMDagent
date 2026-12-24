@@ -118,6 +118,12 @@ In [part a](predictors/applicability_counts.csv), `n` counts records in a popula
 
 In [part b](predictors/interval_coverage.csv), `calibration_n` and `validation_n` count distinct subsets of historical test records. `calibration_rank` indexes the ordered absolute calibration errors. Add and subtract `half_width` from the predicted value in the indicated unit to obtain the interval limits. `observed_coverage` is `covered_n` divided by `validation_n`. It is a fraction, displayed as a percentage in the SI. The target `nominal_coverage` was 0.90. No measured properties of generated candidates enter these counts.
 
+## Current main figures and supplementary results
+
+[Analysis methods](ANALYSIS.md) defines the units of the 12 derived CSV files in [analysis/](analysis/). A policy is identified by `arm`. The value `full` denotes EMDagent. In the benchmark `HT` refers to both tasks. For breadth, depth and threshold means, it averages the two runs within each seed. For the Fig. 3e–g count contrasts, `H_plus_T` adds the two runs within each seed.
+
+[Supplementary data](supplement/README.md) explains the 20 retrospective matches, including evidence flags and the 18 distinct standard keys. Join records using the candidate code, never a table row number. The tables document the comparison with the reference collection. They do not include the complete reference or training collections.
+
 ## Verify the release
 
 Run the following commands from the repository root. [environment.yml](environment.yml) specifies the Python, NumPy, Matplotlib and fontTools versions for public analysis and plotting. The environment covers the public checks and redraws only.

@@ -1,4 +1,4 @@
-"""Reproduce the 31 SI figures from the accompanying EMDagent Source Data.
+"""Redraw SI figures 1–31 and copy the two original image files for Fig. 32.
 Run python draw_figures.py for all figures or python draw_figures.py 1 15 29 30 31 for a subset.
 Figures 29 and 30 use the unmodified image layers and colour keys from slides 6 and 7.
 Figure 31 uses the archived RDKit SVGs of the same 12 molecules.
@@ -724,8 +724,15 @@ def f31():
 
 
 
+def f32():
+    """Copy both panels of the archived artwork without rerunning any model."""
+    import shutil
+    for name in ("FigS32a-d.png", "FigS32e.png"):
+        shutil.copyfile(src/"supplement"/name, out/name)
+
+
 if __name__=='__main__':
-    for i in (opts.figures or list(range(1,32))):
+    for i in (opts.figures or list(range(1,33))):
         globals()['f'+str(i)]()
         print('Done',i,flush=True)
 

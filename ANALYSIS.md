@@ -1,6 +1,40 @@
 # Analysis notes for EMDagent
 
-The 31 supplementary figures and 17 tables accompany EMDagent v2.6.16.post1. Start with source_index.csv. Its paths are relative to this directory, with multiple files separated by a vertical bar. Inside supplementary_outputs.zip, the display_values folder preserves the rounded values of the tabulated results, including results now shown graphically. Use the full-precision data in the source directories for calculations. The figures directory in the same ZIP contains PDFs numbered FigS01 through FigS31. The corresponding SVG versions are in supplementary_svg.zip. The SVG files for Figs. 29 and 30 contain embedded raster maps.
+The source index covers all 32 supplementary figures and 21 tables. For archived Figs. 1–31 and Tables 1–17, use supplementary_outputs.zip and supplementary_svg.zip. For Fig. 32 and Tables 18–21, see [supplement/](supplement/). The [panel index](main_figures/index.csv) maps Figs. 1–5 to the underlying data. Use source tables for calculations and display tables for the rounded values.
+
+## Reproducing the revised analyses
+
+[paper_analysis.py](paper_analysis.py) reads the archived run summaries and extended-search records. It recomputes the 12 CSVs in [analysis/](analysis/). Each file uses a header row and full policy identifiers. The display names are in [policy_means.csv](analysis/policy_means.csv).
+
+### Figure 2 and Supplementary Table 20
+
+The benchmark joins `benchmark/counts.csv`, `benchmark/group_sizes.csv` and `benchmark/library_by_seed.csv` on policy, task and seed index. For each acyclic record remove one singleton from that run's group sizes. The remaining sizes describe cyclic families. Breadth counts families. Depth divides qualifying cyclic molecules by breadth within each run. A family contributes once at threshold k if its size reaches k. Average within-run measurements over runs. The files preserve both the original group counts and the cyclic measures.
+
+| File in analysis/ | Unit and calculation |
+| --- | --- |
+| run_statistics.csv | One row per policy, task and seed. The 960 rows include the threshold counts from two to eight. |
+| policy_means.csv | One row per policy and task or per policy pooled over both tasks. HT means include 80 runs. |
+| run_means_ci.csv | Task means with pointwise intervals for records, breadth and depth. |
+| paired_changes.csv | EMDagent minus each comparator. HT averages H and T within seed. Breadth and depth share a 22-contrast correction. Equal-count coverage has its own 11-contrast correction. Both corrections are computed separately for H, T and HT. |
+| matched_wins.csv | Count strict increases in breadth, depth and both. The combined denominator is 80 matched runs. |
+| thresholds_77.csv | The 11 alternatives crossed with seven minimum family sizes. For each of the 40 seeds, average the two task differences before calculating the simultaneous interval. |
+| multi_member_share.csv | Per-run percentage of cyclic families with two or more members. Changes use percentage points. The two comparators and two tasks form a family of four contrasts. |
+
+For equal-count coverage, each matched run contributes a sample of size m, the smaller of the two qualifying cyclic molecule counts. For a pool of size n, the chance that a family of size s is represented is one minus the ratio of the binomial coefficients C(n−s, m) and C(n, m). Sum over families for the expected scaffold count.
+
+The resampling unit is the seed. Keep both tasks and all policies paired. The pointwise intervals use the 2.5th and 97.5th percentiles of 10,000 paired resamples generated with NumPy seed 20261213. Simultaneous intervals use 50,000 draws. For each draw, divide each absolute change from its original mean by its original paired standard error. Take the largest standardised change across the contrast family. The 95th percentile of those maxima multiplies the original standard error to give each half-width. The 77 contrasts in Fig. 2h use multinomial counts with seed 20261223 and critical value 3.122499. The other simultaneous families in this script use index draws with seed 20261216.
+
+### Figure 3
+
+[decisions.csv](analysis/decisions.csv) reports the change on switching each decision to the model with the other decision fixed. The interaction compares the allocation effect under model-selected parents with its value under rule-selected parents. Figures 3c,d use within-seed task means and one correction across ten contrasts.
+
+For Figs. 3e–g, add H and T within each seed. The main effect of each decision averages its effects over both settings of the other decision. Their difference equals the parent-only result minus the allocation-only result. Panel e counts records. Panel f counts scaffolds with at least three qualifying members. Panel g compares intact feedback with each variant. [seed_effects.csv](analysis/seed_effects.csv) gives all 40 paired changes per effect. [effect_summary.csv](analysis/effect_summary.csv) includes the mean, pointwise interval and sign counts. The displayed means use decimal rounding with ties rounded up.
+
+### Figure 4 and Supplementary Fig. 32
+
+[long_blocks.csv](analysis/long_blocks.csv) divides each trajectory into four consecutive blocks. In each block count one member for each newly qualifying scaffold. Additional members either join families that first qualified in that block or join older families. The first valid appearances in the archived logs can precede the first qualifying appearances. [family_history.csv](analysis/family_history.csv) records the cumulative counts for the family shown in Supplementary Fig. 32d.
+
+Use the [supplement guide](supplement/README.md) for the two literature panels, the identity grouping and the prediction interval checks. The checks work on archived records. They do not retrain models, rerun searches or establish synthesis of the remaining candidates.
 
 ## Transfer learning
 
@@ -18,7 +52,7 @@ Run python verify.py in the repository root using the environment in requirement
 
 Run python reproduce.py to check the 22 derived tables in a temporary directory. For a manual rebuild of the matched-run results, use a working copy of the benchmark folder and run python reanalyse.py, python audit.py and python decision.py in that order from that directory. The results were checked with Python 3.12.16 and NumPy 2.3.5. The input counts, group sizes, library memberships and resource windows come from the original matched-run analysis. Each row in counts.csv is one task, seed and policy. Each group contributes the smaller of its size and the cap in the sensitivity analysis. In group_sizes.csv, the number of integers gives the number of groups and their sum gives the qualified count. A blank list corresponds to zero groups. In the benchmark, HT denotes the sum of the two task counts within a seed. The seed is the unit for matched comparisons. The first round is shared across iterative policies.
 
-To regenerate the long-run summary CSVs from the archived counts, use python tables.py in a copy of long_runs. This starts after structure parsing, fingerprint calculation, nearest-neighbour matching and fixed-size sampling expectations. It does not recompute individual structures. Running python draw_figures.py from this package writes all 31 figures to the redrawn directory. The archived figures were drawn with NumPy 2.3.5 and Matplotlib 3.10.6. Figure 31 also uses fontTools 4.60.1. Font substitution may affect spacing.
+To regenerate the long-run summary CSVs from the archived counts, use python tables.py in a copy of long_runs. This starts after structure parsing, fingerprint calculation, nearest-neighbour matching and fixed-size sampling expectations. It does not recompute individual structures. Running python draw_figures.py from this package redraws Figs. 1–31 and copies the original images for Fig. 32 to the redrawn directory. The archived figures were drawn with NumPy 2.3.5 and Matplotlib 3.10.6. Figure 31 also uses fontTools 4.60.1. Font substitution may affect spacing.
 
 ## Extended runs and Fig. 4
 
@@ -72,7 +106,7 @@ The pair_values.csv file contains molecule-level quantities for the six case pai
 
 The 1,551-molecule archive is separate. Recurring scaffolds use the same definitions as in Supplementary Tables 4 and 7. In size_bands.csv the size is measured before matching. All curves in Fig. 27a follow decreasing original family size with ties kept in the order of family_profiles.csv. For Fig. 28 we linked the 1,551 unique molecules by log digest, classified molecules by ring count and occurrence of the scaffold in that archive, and used NumPy linear quantiles at percentiles 5 through 95. The three populations are disjoint. Percentiles describe molecule distributions, with no family weighting. The class summaries cover all four descriptors. For Fig. 5e, main_figures/fig5e_orbitals.csv also provides the two anonymous orbital coordinates per observation.
 
-Use python verify.py for all 48 exhibits. Use python draw_figures.py to redraw all 31 supplementary figures.
+Run `python verify.py` to check the 53 supplementary entries. Run `python draw_figures.py` to redraw Figs. 1–31 and copy the supplied Fig. 32 images.
 
 ## File integrity and boundaries
 
@@ -108,9 +142,9 @@ Among 14,208 pairs on 224 recurring scaffolds, 1,639 pairs on 104 scaffolds met 
 
 ## Main figure data and precision
 
-The index in [main_figures/index.csv](main_figures/index.csv) covers every main panel. Task H denotes high energy density and T denotes heat resistance. Figure 1 illustrates the workflow. Figures 2 and 3 use 40 matched seed indices per policy and task. Error bars on the redraws use 10,000 matched-seed draws with seed 20261213. The heatmap numbers the seeds 1 through 40. The input files number them 0 through 39. Plotting offsets separate identical observations. Figure 3e shows individual observations and medians instead of a smoothed density.
+The [main figure index](main_figures/index.csv) covers every main panel. Task H denotes high energy density and T denotes heat resistance. Figure 1 illustrates the workflow. Figures 2 and 3 use 40 matched random seeds for both tasks. See the resampling details above for the pointwise and simultaneous intervals.
 
-Figure 4 summarises two single trajectories. The H search made 1,289,985 requests and T made 1,198,660. Each returned 1,000,000 proposals. One T record did not parse. These one-off trajectories do not supply replicate-level uncertainty. Panel 4e includes all retained cyclic scaffolds. Panel 4f restricts the population to the 33,101 scaffolds encountered by both tasks.
+Figure 4 summarises two single trajectories. The H search made 1,289,985 requests and T made 1,198,660. Each returned 1,000,000 proposals. One T record did not parse. These one-off trajectories do not supply replicate-level uncertainty. Panels 4e,f compare archive predictions with measurements of crystal density and reported calculations of velocity. Supplementary Fig. 32a,b summarises the scaffold sets and retention among the 33,101 scaffolds encountered in both searches.
 
 The two files added for Fig. 5e and 5g preserve the chart values from the Figure 5 source presentation identified in input_checksums.csv by SHA-256 starting with 81a587e9945b. The scatter data contain only the population and two energies, sorted within population. All 1,551 pairs of coordinates agree with the linked archive to within 1e-10 eV. For this historical set, the release omits molecular identities, scaffold strings and mappings between individual points and families. Figure 5a and 5b show spatial information. Supplementary Figs. 29 and 30 include the rendered maps. The released extrema and ring averages alone cannot regenerate the underlying spatial fields.
 
