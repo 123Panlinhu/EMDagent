@@ -1,0 +1,9 @@
+metric,effect,mean,lower95,upper95,positive,zero,negative
+records,Parents,22.225,17.475,27.1253125,40,0,0
+records,Allocation,2.7,-0.4503125,5.7,25,2,13
+records,Difference,19.525,14.175,25.325,36,0,4
+records,Removed,7.175,2.6,11.675,28,0,12
+records,Swapped,1.45,-2.4,5.175,18,2,20
+families_ge_3,Parents,2.2375,1.725,2.7625,38,2,0
+families_ge_3,Allocation,0.2875,0,0.5875,21,8,11
+families_ge_3,Difference,1.95,1.45,2.475,30,9,1

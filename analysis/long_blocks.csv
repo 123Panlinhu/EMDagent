@@ -1,0 +1,9 @@
+task,first,last,first_qualifying,extra_same_block,extra_earlier_blocks,earlier_families_growing,cyclic_total,first_valid
+H,1,25,544,299,0,0,843,1013
+H,26,50,423,21,177,79,621,281
+H,51,75,365,10,223,111,598,203
+H,76,100,379,9,239,122,627,214
+T,1,25,359,138,0,0,497,517
+T,26,50,295,8,62,34,365,255
+T,51,75,229,2,67,42,298,186
+T,76,100,256,2,75,50,333,181
