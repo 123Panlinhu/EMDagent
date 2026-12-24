@@ -1,258 +1,249 @@
-"""Numerical redraws of Figures 2 and 3 using the archived matched runs.
-
-Each of the 40 matched seeds contributes a row to every task and policy.
-All pointwise intervals use the same 10,000 draws as benchmark/reanalyse.py.
-Display offsets separate overlapping points and never change a measured value.
-"""
-
+"""Numerical redraws of the revised Figures 2 and 3 from checked CSVs."""
 import csv
 from decimal import Decimal, ROUND_HALF_UP
+from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.colors import BoundaryNorm, ListedColormap
-from matplotlib.patches import Patch
 import numpy as np
 
-
-BLUE, ORANGE, GREEN = "#15658A", "#C15B20", "#168075"
-INK, GREY, GRID = "#203342", "#536470", "#DCE4E9"
-TASKS = (("H", BLUE, "o"), ("T", ORANGE, "s"))
-BASE = ("htvs", "deterministic", "full")
-BASE_LABELS = ("HTVS", "Fixed rules", "EMDagent")
-DECISIONS = ("deterministic", "allocation_only", "parent_only", "full")
-DECISION_LABELS = ("Fixed rules", "Allocation only", "Parent only", "EMDagent")
-FEEDBACK = ("full", "no_source_feedback", "permuted_source_feedback")
-BOOT = np.random.default_rng(20261213).integers(0, 40, (10000, 40))
-
-
-def read_counts(root):
-    with (root / "benchmark/counts.csv").open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
-    values = {(r["arm"], r["task"], int(r["seed_index"])):
-              [int(r[k]) for k in ("qualified", "grouped", "returns")] for r in rows}
-    if len(rows) != 960 or len(values) != 960:
-        raise ValueError("Expected 960 distinct policy, task and seed combinations.")
-
-    def get(arm, task, column=0):
-        # For HT, add H and T at the same seed before taking differences or means.
-        return np.array([sum(values[arm, t, i][column] for t in task) for i in range(40)])
-
-    return get
+INK, PALE, BLUE, RED, GREY = "#18232a", "#e8f0f5", "#307e9d", "#cf5948", "#a7b6bf"
+H, T, GOLD, DARK = "#1b7287", "#b15867", "#d38e21", "#4b7381"
+BASE = ["htvs", "deterministic", "full"]
+TASKS = ["H", "T"]
+STYLE = {"font.family": "DejaVu Sans", "font.size": 9, "axes.titlesize": 11,
+         "axes.titleweight": "bold", "axes.spines.top": False, "axes.spines.right": False,
+         "axes.edgecolor": "#849aa4", "text.color": INK, "axes.labelcolor": INK,
+         "xtick.color": INK, "ytick.color": INK, "legend.frameon": False,
+         "legend.fontsize": 8, "pdf.fonttype": 42}
 
 
-def interval(x):
-    lower, upper = np.quantile(x[BOOT].mean(axis=1), [.025, .975])
-    return x.mean(), lower, upper
+def printed(x):
+    """Use the two-decimal, half-up convention of the source panels."""
+    return str(Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
-def number(value):
-    return str(Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+def read(root, file):
+    with (root / file).open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
 
 
-def panel(ax, label, title, grid="y"):
-    ax.set_title(f"{label}    {title}", loc="left", pad=10, weight="bold", color=INK)
-    ax.set_axisbelow(True)
-    if grid:
-        ax.grid(axis=grid, color=GRID, linewidth=.65)
+def save(fig, folder, number):
+    for ext in ["pdf", "png"]:
+        fig.savefig(Path(folder) / f"Fig{number}.{ext}", dpi=175, facecolor="white")
+    plt.close(fig)
 
 
-def forest(ax, samples, labels, series, xlabel, zero=True):
-    if zero:
-        ax.axvline(0, color=GREY, lw=1, ls="--")
-    y = np.arange(len(labels))
-    for j, (name, color, marker) in enumerate(series):
-        mean, lo, hi = np.array([interval(x) for x in samples[j]]).T
-        ax.errorbar(mean, y + (j - .5) * .32, xerr=[mean-lo, hi-mean], fmt=marker,
-                    color=color, capsize=3, ms=5, lw=1.5, label=name)
-    ax.set_yticks(y, labels)
-    ax.set_ylim(len(labels) - .55, -1.12)
-    ax.set_xlabel(xlabel)
-    ax.legend(loc="upper center", ncol=2)
+def panels(titles, height):
+    fig, axes = plt.subplots(len(titles)//2, 2, figsize=(11.6, height))
+    fig.subplots_adjust(left=.116, right=.966, bottom=.05, top=.958, wspace=.46, hspace=.69)
+    for i, (ax, title) in enumerate(zip(axes.flat, titles)):
+        ax.set_title(f"({chr(97+i)})   {title}", loc="left", pad=10)
+        ax.set_axisbelow(True)
+        ax.tick_params(length=2.6)
+    return fig, axes.flat
 
 
-def figure2(get):
-    fig, axes = plt.subplots(4, 2, figsize=(10.8, 11.8), layout="constrained")
-    fig.suptitle("Figure 2    Yield and structural coverage", x=.02,
-                 ha="left", fontsize=15, weight="bold")
-    a, b, c, d, e, f, g, h = axes.flat
-    panel(a, "a", "Combined totals for H and T")
-    pos = np.arange(3)
-    for j, (key, color) in enumerate([("Qualified records", GREY), ("Structural groups", BLUE)]):
-        totals = [get(arm, "HT", j).sum() for arm in BASE]
-        bars = a.bar(pos + (j - .5) * .39, totals, .39, color=color, label=key)
-        a.bar_label(bars, labels=[f"{v:,}" for v in totals], padding=2, fontsize=8)
-    a.set_xticks(pos, BASE_LABELS)
-    a.set(ylabel="Count across 80 runs", ylim=(0, 3900))
-    a.legend(ncol=2, loc="upper center")
+def table(ax, header, rows, widths, colour=None, height=.86):
+    ax.axis("off")
+    cells = ax.table(cellText=rows, colLabels=header, colWidths=widths, cellLoc="center",
+                     bbox=(0, (1-height)/2, 1, height))
+    cells.auto_set_font_size(False)
+    cells.set_fontsize(8.4)
+    for (i, j), item in cells.get_celld().items():
+        item.set_edgecolor("white")
+        if i == 0:
+            item.set(facecolor=DARK)
+            item.set_text_props(color="white", weight="bold")
+        else:
+            item.set_facecolor(PALE if i % 2 else "#f5f8fa")
+            if colour and j > 0:
+                item.set_text_props(color=colour[j-1])
 
-    panel(b, "b", "Composition of qualified records")
-    x = np.array([0, 1, 2, 3.6, 4.6, 5.6])
-    records, groups = [np.array([get(arm, task, j).sum() for task in "HT" for arm in BASE])
-                       for j in [0, 1]]
-    b.bar(x, groups, color=BLUE, label="One per group")
-    top = b.bar(x, records - groups, bottom=groups, color=ORANGE, label="Additional members")
-    b.bar_label(top, labels=[f"{v:,}" for v in records], padding=2, fontsize=8)
-    grouped_labels = ["HTVS", "Fixed\nTask H", "Agent", "HTVS", "Fixed\nTask T", "Agent"]
-    b.set_xticks(x, grouped_labels)
-    b.set(ylabel="Records across 40 runs", ylim=(0, 2350))
-    b.legend(ncol=2, loc="upper center")
 
-    panel(c, "c", "Seeds reaching each yield threshold")
-    thresholds = np.arange(0, 131, 5)
-    for arm, name, color, mark in zip(BASE, BASE_LABELS, (GREY, BLUE, GREEN), ("D", "s", "o")):
-        counts = (get(arm, "HT")[:, None] >= thresholds).sum(axis=0)
-        c.plot(thresholds, counts, marker=mark, ms=3.5, label=name, color=color)
-    c.set(xlabel="Minimum records per seed (H + T)", ylabel="Seeds", ylim=(-2, 51))
-    c.set_yticks(range(0, 41, 10))
-    c.legend(ncol=3, loc="upper center")
+def labels(ax, bars, fmt=",.0f"):
+    ax.bar_label(bars, labels=[format(b.get_height(), fmt) for b in bars], padding=2, fontsize=8)
 
-    panel(d, "d", "Returns and yields per 1,000 returns", grid=None)
-    d.axis("off")
-    rows = []
-    for task in "HT":
-        for arm, label in zip(BASE, BASE_LABELS):
-            n = get(arm, task, 2).sum()
-            rows.append([task, label, f"{n:,}"] + [number(1000 * get(arm, task, j).sum()/n)
-                                                  for j in (0, 1)])
-    table = d.table(cellText=rows, colLabels=["Task", "Workflow", "Returns", "Records", "Groups"],
-                    bbox=[0, 0, 1, 1], colWidths=[.12, .28, .22, .20, .18], cellLoc="center")
-    table.auto_set_font_size(False)
-    table.set_fontsize(9)
-    for (i, j), cell in table.get_celld().items():
-        cell.set_edgecolor("white")
-        cell.set_facecolor(BLUE if i == 0 else "#E4EFF4" if i < 4 else "#F8EDE7")
-        cell.set_text_props(color="white" if i == 0 else INK, weight="bold" if not i else "normal")
 
-    panel(e, "e", "Qualified records per run")
-    offsets = np.random.default_rng(42).uniform(-.27, .27, 40)
-    for j, (arm, color, mark) in enumerate(zip(BASE, (GREY, BLUE, GREEN), ("D", "s", "o"))):
-        for k, task in enumerate("HT"):
-            ix = x[j + 3*k]
-            scores = get(arm, task)
-            m, lo, hi = interval(scores)
-            e.bar(ix, m, color=color, alpha=.24)
-            e.scatter(ix+offsets, scores, s=9, color=color, marker=mark, alpha=.72)
-            e.errorbar(ix, m, yerr=[[m-lo], [hi-m]], color=INK, fmt="_", capsize=4, lw=1.5)
-    e.set_xticks(x, grouped_labels)
-    e.set(ylabel="Records", ylim=(0, None))
+def key(ax, n):
+    ax.legend(ncol=n, loc="upper left", borderaxespad=0, columnspacing=1.1, handlelength=1.4)
 
-    panel(f, "f", "EMDagent minus HTVS")
-    diff = get("full", "HT") - get("htvs", "HT")
-    m, lo, hi = interval(diff)
-    f.bar(np.arange(1, 41), np.sort(diff), width=.88, color=np.where(np.sort(diff)<0, ORANGE, BLUE))
-    f.axhline(0, color=INK, lw=.8)
-    f.text(.02, .96, f"Mean {number(m)}  (95% CI {number(lo)} to {number(hi)})\n"
-           f"{sum(diff>0)} higher, {sum(diff<0)} lower", va="top", transform=f.transAxes)
-    f.set(xlabel="Seed rank by difference (H + T)", ylabel="Difference in records",
-          xlim=(0, 41), ylim=(-10, 108), xticks=[1, 10, 20, 30, 40])
 
-    for j, (ax, letter, metric) in enumerate([(g, "g", "records"), (h, "h", "groups")]):
-        panel(ax, letter, "Paired differences in " + metric, "x")
-        data = [[get("full", t, j) - get(arm, t, j) for t in ("H", "T", "HT")] for arm in BASE[:2]]
-        forest(ax, data, ["H", "T", "H + T"],
-               [("EMDagent − HTVS", BLUE, "o"), ("EMDagent − fixed", ORANGE, "s")],
-               f"Mean difference in {metric} per seed")
+def limits(ax, x, y, row, colour, horizontal=False):
+    lo, hi = float(row["lower95"]), float(row["upper95"])
+    if horizontal:
+        ax.plot([lo, hi], [y, y], color=colour, lw=1.6)
+    else:
+        ax.plot([x, x], [lo, hi], color=colour, lw=1.3)
+    ax.plot(x, y, "o", color=colour, ms=4.4)
+
+
+def figure2(root, means, ci, names):
+    panels2 = ["Combined totals for H and T", "Composition of qualified records",
+               "Breadth of scaffold exploration", "Depth within scaffold families",
+               "Paired differences in breadth", "Paired differences in depth",
+               "Matched runs favouring EMDagent", "Scaffold coverage at increasing depth"]
+    fig, (a, b, c, d, e, f, g, h) = panels(panels2, 12.9)
+    runs = read(root, "analysis/run_statistics.csv")
+    names3 = [names[p] for p in BASE]
+    for j, (field, name, col) in enumerate([("records", "Qualified records", GREY),
+                                           ("groups", "Structural groups", BLUE)]):
+        vals = [round(float(means[p, "HT"][field])*80) for p in BASE]
+        labels(a, a.bar(np.arange(3)+.33*(j-.5), vals, .33, color=col, label=name))
+    a.set(xticks=range(3), xticklabels=names3, ylim=(0, 3950))
+    key(a, 2)
+    xx = [0, 1, 2, 3.6, 4.6, 5.6]
+    groups, totals = [np.array([round(float(means[p, t][m])*40) for t in TASKS for p in BASE])
+                      for m in ("groups", "records")]
+    b.bar(xx, groups, .8, color=BLUE, label="One per group")
+    b.bar(xx, totals-groups, .8, bottom=groups, color="#e2a477", label="Additional members")
+    for x, n in zip(xx, totals):
+        b.text(x, n+38, f"{n:,}", ha="center", fontsize=8)
+    b.set(xticks=xx, xticklabels=["HTVS", "Fixed", "Agent"]*2, ylim=(0, 2330))
+    b.set_xlabel("Task H                         Task T")
+    key(b, 2)
+    jitter = np.random.default_rng(15)
+    for ax, metric, label in [(c, "breadth", "Scaffolds per run"), (d, "depth", "Molecules per scaffold")]:
+        for j, (p, col) in enumerate(zip(BASE, [GREY, BLUE, RED])):
+            for i, task in enumerate(TASKS):
+                x = i*4.2+j
+                vals = [float(r[metric]) for r in runs if r["arm"] == p and r["task"] == task]
+                row = ci[p, task, metric]
+                mu = float(row["mean"])
+                ax.bar(x, mu, width=.86, color=col, alpha=.34, label=names[p] if not i else None)
+                ax.scatter(x+jitter.uniform(-.37, .37, len(vals)), vals, c=col, s=8, alpha=.74)
+                limits(ax, x, mu, row, INK)
+        ax.set(xticks=[1, 5.2], xticklabels=["Task H", "Task T"], ylabel=label,
+               ylim=(0, ax.get_ylim()[1]*1.18))
+        key(ax, 3)
+    paired = {(r["comparator"], r["task"], r["metric"]): r
+              for r in read(root, "analysis/paired_changes.csv")}
+    for ax, metric, title in [(e, "breadth", "Difference in scaffolds per run"),
+                              (f, "depth", "Difference in molecules per scaffold")]:
+        for j, (p, col) in enumerate(zip(BASE[:2], [BLUE, RED])):
+            for i, task in enumerate(["H", "T", "HT"]):
+                row = paired[p, task, metric]
+                x, y = float(row["mean_difference"]), 2-i+.14-.28*j
+                limits(ax, x, y, row, col, horizontal=True)
+            ax.plot([], [], "o-", color=col, label="Agent − "+names[p])
+        ax.axvline(0, color=GREY, lw=.8)
+        ax.set(yticks=[2, 1, 0], yticklabels=["H", "T", "Mean"], ylim=(-.52, 2.92), xlabel=title)
+        key(ax, 2)
+    wins = {(r["comparator"], r["task"]): r for r in read(root, "analysis/matched_wins.csv")}
+    vals = []
+    for t in ("H", "T", "HT"):
+        for p in BASE[:2]:
+            u = wins[p, t]
+            vals.append(["H + T" if t == "HT" else t, names[p]] +
+                        [u[k]+"/"+u["runs"] for k in ["broader", "deeper", "both"]])
+    table(g, ["Task", "Comparator", "Broader", "Deeper", "Both"], vals, [.15,.26,.2,.2,.19], height=1)
+    for p, col, marker in zip(BASE, [GREY, BLUE, RED], ["D", "s", "o"]):
+        v = [float(means[p, "HT"][f"families_ge_{k}"]) for k in range(2, 9)]
+        h.plot(range(2, 9), v, marker=marker, color=col, ms=4.3, label=names[p])
+    h.set(xlabel="Minimum qualifying molecules per scaffold", ylabel="Scaffolds per run",
+          xticks=range(2, 9), ylim=(-.2, 8.6))
+    key(h, 3)
     return fig
 
 
-def figure3(get):
-    fig, axes = plt.subplots(5, 2, figsize=(11.1, 14.1), layout="constrained")
-    fig.suptitle("Figure 3    Parent selection and request allocation", x=.02, ha="left",
-                 fontsize=15, weight="bold")
-    a, b, c, d, e, f, g, h, i, j = axes.flat
-    for col, (ax, letter, label) in enumerate([(a, "a", "Qualified records"), (b, "b", "Groups")]):
-        panel(ax, letter, label + " per run", "x")
-        for k, (task, color, _) in enumerate(TASKS):
-            means = [get(arm, task, col).mean() for arm in DECISIONS]
-            bars = ax.barh(np.arange(4)+(k-.5)*.37, means, .37, color=color, label=task)
-            ax.bar_label(bars, labels=list(map(number, means)), padding=3, fontsize=8)
-        ax.set_yticks(np.arange(4), DECISION_LABELS)
-        ax.set_ylim(3.6, -1.06)
-        ax.set_xlim(0, 56 if col == 0 else 20)
-        ax.set_xlabel("Mean per run")
-        ax.legend(ncol=2, loc="upper right")
-
-    for ax, letter, task in ((c, "c", "H"), (d, "d", "T")):
-        panel(ax, letter, f"Allocation and parent selection in task {task}")
-        fixed, allocation, parent, full = [get(arm, task) for arm in DECISIONS]
-        for x, y, color, fmt, label in [(fixed, allocation, BLUE, "s--", "Fixed parent rule"),
-                                        (parent, full, ORANGE, "o-", "Agent selects parents")]:
-            ax.plot([0, 1], [x.mean(), y.mean()], fmt, color=color, label=label)
-        m, lo, hi = interval((full - parent) - (allocation - fixed))
-        ax.text(.5, .055, f"Interaction {number(m)}  (95% CI {number(lo)} to {number(hi)})",
-                ha="center", transform=ax.transAxes, fontsize=9)
-        ax.set_xticks([0, 1], ["Fixed allocation", "Agent allocation"])
-        ax.set(xlim=(-.25, 1.25), ylim=(0, 60), ylabel="Mean records per run")
-        ax.legend(ncol=2, loc="upper center")
-
-    panel(e, "e", "Paired differences in yield", "x")
-    rng = np.random.default_rng(54)
-    e.axvline(0, color=GREY, ls="--", lw=1)
-    for k, (task, color, _) in enumerate(TASKS):
-        for idx, arm in enumerate(DECISIONS[:3]):
-            delta = get("full", task) - get(arm, task)
-            y = idx + (k-.5)*.38
-            e.scatter(delta, y+rng.uniform(-.10, .10, 40), marker="|" if k else "x",
-                      s=17, color=color, lw=.85, alpha=.68, label=task if not idx else None)
-            e.scatter(np.median(delta), y, s=32, marker="o", ec="white", lw=.6, color=INK,
-                      zorder=4, label="Median" if k == 1 and idx == 0 else None)
-    e.set_yticks(range(3), DECISION_LABELS[:3])
-    e.set_ylim(2.55, -1.1)
-    e.set_xlabel("EMDagent − comparator (records per run)")
-    e.legend(ncol=3, loc="upper center")
-
-    panel(f, "f", "Generator feedback and yield")
-    for k, (task, color, marker) in enumerate(TASKS):
-        for idx, arm in enumerate(FEEDBACK):
-            x = idx + (k-.5)*.37
-            values = get(arm, task)
-            f.scatter(x+rng.uniform(-.14, .14, 40), values, marker=marker, color=color,
-                      s=11, alpha=.64, label=task if idx == 0 else None)
-            f.scatter(x, values.mean(), s=72, color=color, marker=marker, ec=INK, lw=1.4)
-    f.set_xticks(range(3), ["Intact", "Withheld", "Exchanged"])
-    f.set(ylabel="Records per run", ylim=(0, 116))
-    f.legend(title="Large markers show means", title_fontsize=8, ncol=2, loc="upper center")
-
-    panel(g, "g", "Intact minus altered feedback by seed", grid=None)
-    deltas = [get("full", t) - get(arm, t) for arm in FEEDBACK[1:] for t in "HT"]
-    cmap = ListedColormap([BLUE, "#ADD0DF", "#F1F2F3", "#F2C4AE", ORANGE])
-    norm = BoundaryNorm([-np.inf, -9.5, -.5, .5, 9.5, np.inf], cmap.N)
-    g.imshow(deltas, cmap=cmap, norm=norm, interpolation="nearest", aspect="auto")
-    g.set_yticks(range(4), ["Withheld H", "Withheld T", "Exchanged H", "Exchanged T"])
-    g.set_xticks([0, 4, 9, 14, 19, 24, 29, 34, 39], [1, 5, 10, 15, 20, 25, 30, 35, 40])
-    g.set_xlabel("Matched seed number")
-    labels = ["≤−10", "−9 to −1", "0", "1 to 9", "≥10"]
-    g.legend(handles=[Patch(color=color, label=label) for color, label in zip(cmap.colors, labels)],
-             title="Difference in records", title_fontsize=8, loc="upper center",
-             bbox_to_anchor=(.5, -.26), ncol=5, columnspacing=1.0, handlelength=1.2)
-
-    panel(h, "h", "Mean yield under alternative policies", "x")
-    arms = ("random_random", "exp3_ucb", "ts_ei", "ts_llm_parent", "full")
-    forest(h, [[get(arm, task) for arm in arms] for task in "HT"],
-           ["Random", "EXP3/UCB", "TS/EI", "TS/LLM", "EMDagent"], TASKS,
-           "Mean records per run", zero=False)
-    for col, (ax, letter, metric) in enumerate([(i, "i", "records"), (j, "j", "groups")]):
-        panel(ax, letter, "Paired differences in " + metric, "x")
-        arms = DECISIONS[:3] + FEEDBACK[1:]
-        samples = [[get("full", t, col) - get(arm, t, col) for arm in arms] for t in "HT"]
-        forest(ax, samples, DECISION_LABELS[:3] + ("Withheld", "Exchanged"), TASKS,
-               f"EMDagent − comparator ({metric} per run)")
+def figure3(root, means, ci, names):
+    titles = ["Qualified records per run", "Scaffolds with at least three members",
+              "Decision effects on breadth", "Decision effects on depth",
+              "Effects on yield by seed", "Scaffolds with ≥3 members by seed",
+              "Yield under altered feedback", "Yield under alternative policies",
+              "Breadth and depth across policies", "Yield beyond three records per group"]
+    fig, (a,b,c,d,e,f,g,h,i,j) = panels(titles, 15.9)
+    primary = ["deterministic", "allocation_only", "parent_only", "full"]
+    for ax, var in [(a, "records"), (b, "families_ge_3")]:
+        for k, (task, col) in enumerate(zip(TASKS, [H, T])):
+            v = [float(means[p, task][var]) for p in primary]
+            bars = ax.barh(np.arange(4)+.16-.32*k, v, .32, color=col, label=task)
+            ax.bar_label(bars, labels=[printed(x) for x in v], fontsize=8, padding=3)
+        delta = [round((float(means[p, "HT"][var])-float(means[primary[0], "HT"][var]))*80)
+                 for p in primary]
+        ax.set(yticks=range(4), yticklabels=[names[p] for p in primary], ylim=(-.5, 4.38),
+               xlim=(0, ax.get_xlim()[1]*1.35))
+        for k in range(1, 4):
+            ax.text(.98, k, f"{delta[k]:+,}", transform=ax.get_yaxis_transform(),
+                    ha="right", va="center", fontsize=8, color=DARK)
+        ax.text(.98, .95, "Δ in 80 runs", transform=ax.transAxes, ha="right", va="top", fontsize=8)
+        key(ax, 2)
+    decisions = read(root, "analysis/decisions.csv")
+    for ax, metric, unit in [(c, "breadth", "Scaffolds per run"), (d, "depth", "Molecules per scaffold")]:
+        rows = [r for r in decisions if r["metric"] == metric]
+        ylabels = []
+        for pos, r in enumerate(rows):
+            lbl = r["decision"]
+            ylabels.append(lbl+" · "+r["other"] if pos < 4 else lbl)
+            limits(ax, float(r["mean_difference"]), 4-pos, r, [RED, RED, BLUE, BLUE, INK][pos], True)
+        ax.axvline(0, color=GREY, lw=.9)
+        ax.set(yticks=range(4,-1,-1), yticklabels=ylabels, ylim=(-.5,4.5), xlabel="Change in "+unit.lower())
+    effects = {(r["metric"], r["effect"]): r for r in read(root, "analysis/effect_summary.csv")}
+    data = read(root, "analysis/seed_effects.csv")
+    rng = np.random.default_rng(11)
+    for ax, metric, unit in [(e, "records", "records"), (f, "families_ge_3", "scaffolds")]:
+        eff = ["Parents", "Allocation", "Difference"]
+        for k, (name, col) in enumerate(zip(eff, [RED, DARK, INK])):
+            vals = [float(r["H_plus_T"]) for r in data if r["metric"] == metric and r["effect"] == name]
+            ax.scatter(vals, 2-k+rng.uniform(-.19,.19,len(vals)), color=col, s=12, alpha=.33)
+            r = effects[metric, name]
+            limits(ax, float(r["mean"]), 2-k, r, col, True)
+        ax.axvline(0, color=GREY, lw=.8)
+        lo, hi = ax.get_xlim()
+        xticks = [v for v in ax.get_xticks() if lo <= v <= hi]
+        ax.set_xlim(lo, hi+.47*(hi-lo))
+        ax.set_xticks(xticks)
+        for k, name in enumerate(eff):
+            r = effects[metric, name]
+            ax.text(.99, 2-k, printed(r["mean"])+"   "+r["positive"]+"/40", fontsize=8,
+                    va="center", ha="right", transform=ax.get_yaxis_transform())
+        ax.text(.99, 2.38, "Mean   Positive", fontsize=8, va="center", ha="right",
+                transform=ax.get_yaxis_transform())
+        ax.set(yticks=[2,1,0], yticklabels=eff, ylim=(-.5, 2.5), xlabel=f"Change in {unit} per seed (H + T)")
+    feedback = []
+    for label, p in [("Intact", "full"), ("Removed", "no_source_feedback"),
+                     ("Swapped", "permuted_source_feedback")]:
+        vals = [printed(means[p, t]["records"]) for t in TASKS]
+        if label == "Intact":
+            more = ["—", "—"]
+        else:
+            r = effects["records", label]
+            more = [printed(r["mean"]), printed(r["lower95"])+" to "+printed(r["upper95"])]
+        feedback.append([label]+vals+more)
+    table(g, ["Feedback","H","T","Δ (H + T)","95% CI"], feedback, [.21,.14,.14,.19,.32], height=.74)
+    g.text(.5, 0, "Δ = intact minus altered feedback, in records per seed", ha="center", fontsize=8,
+           transform=g.transAxes)
+    options = ["random_random", "exp3_ucb", "ts_ei", "ts_llm_parent", "full"]
+    for k, (task,col) in enumerate(zip(TASKS,[H,T])):
+        for pos, p in enumerate(options):
+            r = ci[p, task, "records"]
+            limits(h, float(r["mean"]), 4-pos+.13-.26*k, r, col, True)
+        h.plot([], [], "o-", color=col, label="Task "+task)
+    h.set(yticks=range(4,-1,-1), yticklabels=[names[p] for p in options], ylim=(-.5,5.5),
+          xlabel="Mean qualified records per run")
+    key(h, 2)
+    for p in options+["deterministic","htvs","ucb1_diversity"]:
+        r = means[p, "HT"]
+        x, y = float(r["breadth"]), float(r["depth"])
+        col = {"full":RED, "htvs":GREY, "deterministic":BLUE}.get(p,DARK)
+        i.plot(x, y, "o", color=col)
+        offset = {"exp3_ucb": (-15, -12), "random_random": (9, 7)}.get(p, (0, 6))
+        i.annotate(names[p], (x,y), xytext=offset, textcoords="offset points",
+                   ha="center", color=INK, fontsize=8)
+    i.set(xlim=(8.9,15.45), ylim=(1.43,3.3), xlabel="Scaffolds per run", ylabel="Molecules per scaffold")
+    for k, (arm, col) in enumerate([("full",RED),("exp3_ucb",DARK)]):
+        r = means[arm, "HT"]
+        capped, total = [round(float(r[v])*80) for v in ["capped_at_3", "records"]]
+        labels(j, j.bar(np.arange(3)+.35*(k-.5), [capped,total-capped,total], .35,
+                        color=col, label=names[arm]))
+    key(j, 2)
+    j.set(xticks=range(3), xticklabels=["Up to three","Beyond three","All records"], ylim=(0,3800))
     return fig
 
 
 def render(root, out):
-    """Write one PDF and one PNG per figure to an existing output directory."""
-    get = read_counts(root)
-    style = {"font.family": "DejaVu Sans", "font.size": 9, "axes.titlesize": 11,
-             "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": GREY,
-             "text.color": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
-             "legend.frameon": False, "legend.fontsize": 8.5, "pdf.fonttype": 42,
-             "figure.facecolor": "white", "axes.facecolor": "white"}
-    with plt.rc_context(style):
-        for name, draw in [("Fig2", figure2), ("Fig3", figure3)]:
-            fig = draw(get)
-            try:
-                for fmt in ("png", "pdf"):
-                    fig.savefig(out / f"{name}.{fmt}", dpi=160, facecolor="white")
-            finally:
-                plt.close(fig)
+    means = {(r["arm"],r["task"]): r for r in read(root, "analysis/policy_means.csv")}
+    ci = {(r["arm"],r["task"],r["metric"]): r for r in read(root, "analysis/run_means_ci.csv")}
+    names = {p:r["label"] for (p,t),r in means.items() if t == "HT"}
+    with plt.rc_context(STYLE):
+        for number, func in [(2,figure2),(3,figure3)]:
+            save(func(root,means,ci,names), out, number)

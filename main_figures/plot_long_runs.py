@@ -1,166 +1,68 @@
-"""Replot Figure 4 from the published counts for two single 100-round searches."""
-import csv
-import json
-from collections import Counter
-from pathlib import Path
-
+"""Numerical redraw of revised Fig. 4. See the archived Fig4.pdf for the structure drawings."""
 import matplotlib.pyplot as plt
 import numpy as np
 
-
-H, T, BOTH = "#15658A", "#C15B20", "#168075"
-INK, GREY = "#1D2C39", "#526573"
-
-
-def _table(ax, headings, rows, widths, tints, note):
-    ax.set_axis_off()
-    grid = ax.table(cellText=rows, colLabels=headings, colWidths=widths,
-                    cellLoc="center", bbox=[0, 0, 1, 0.86])
-    ax.text(0, 0.945, note, transform=ax.transAxes, fontsize=10, va="center")
-    grid.auto_set_font_size(False)
-    grid.set_fontsize(10)
-    for (i, j), cell in grid.get_celld().items():
-        cell.set_edgecolor("white")
-        cell.set_linewidth(1.6)
-        cell.set_facecolor(INK if i == 0 else tints[j])
-        cell.set_text_props(color="white" if i == 0 else INK,
-                            weight="bold" if i == 0 or j == 0 else "normal")
-
-
-def _draw(data, axes):
-    def read(filename):
-        with (data / filename).open(encoding="utf-8-sig", newline="") as f:
-            return list(csv.DictReader(f))
-
-    a, b, c, d, e, f, g, h = axes.flat
-    titles = [
-        "Discovery over 100 rounds", "Heavy-atom distributions",
-        "Recovery of reference scaffolds", "First appearances outside the reference",
-        "Cyclic scaffolds in the final sets", "Selection from scaffolds seen in both runs",
-        "Qualified molecules on shared scaffolds", "Predicted density differences",
-    ]
-    for ax, letter, title in zip(axes.flat, "abcdefgh", titles):
-        ax.set_title(f"{letter}    {title}", loc="left", fontsize=12, pad=10,
-                     color=INK, fontweight="bold")
-        ax.set_axisbelow(True)
-        ax.grid(axis="y", color="#E3EAED", linewidth=0.7)
-        ax.tick_params(length=3, color="#728792")
-
-    # Each task has 10,000 returns per round. The two runs are not replicates.
-    trajectory = read("by_round.csv")
-    for task, color, marker in [("H", H, "o"), ("T", T, "s")]:
-        rows = [r for r in trajectory if r["set"] == task]
-        rounds = [int(r["round"]) for r in rows]
-        for key, noun, style in [("unique", "molecules", "-"), ("scaffolds", "scaffolds", "--")]:
-            counts = np.array([int(r["cumulative_" + key]) for r in rows])
-            a.plot(rounds, counts / 1000, style, color=color, marker=marker,
-                   markevery=(4 if task == "H" else 9, 10), ms=3.3, lw=1.6,
-                   label=f"{task} {noun}  {counts[-1]:,}")
-    a.set(xlabel="Round", ylabel="Distinct count (thousands)", xlim=(0, 101),
-          ylim=(0, 610), xticks=[0, 25, 50, 75, 100])
-    a.legend(loc="upper left", fontsize=8.2, ncols=2, columnspacing=1, handlelength=2.3)
-
-    hist = read("histograms.csv")
-    summary = {r["set"]: r for r in read("summary.csv")}
-    ref_n = int(summary["H"]["reference_unique"])
-    for task, color, marker in [("ref", GREY, "D"), ("H", H, "o"), ("T", T, "s")]:
-        rows = [r for r in hist if r["set"] == task and r["feature"] == "size_dist"]
-        label = (f"Reference (n = {ref_n:,})" if task == "ref" else
-                 f"{task}   {float(summary[task]['heavy_atom_overlap_pct']):.1f}% overlap")
-        b.plot([int(r["value"]) for r in rows], [float(r["percent_of_set"]) for r in rows],
-               color=color, marker=marker, ms=3.1, lw=1.1, label=label,
-               markerfacecolor=color if task == "H" else "white", markeredgewidth=0.9)
-    b.set(xlabel="Heavy atoms per molecule", ylabel="Molecules (%)",
-          xlim=(-0.5, 75), ylim=(-0.25, 10.5), xticks=range(0, 76, 15))
-    b.legend(loc="upper right")
-
-    coverage = read("reference_intersections.csv")
-    labels = [r["size"].replace("_to_", "–").replace("_plus", "+") for r in coverage]
-    bars = c.bar(labels, [float(r["recovery_pct"]) for r in coverage], color=BOTH, width=0.69)
-    c.bar_label(bars, fmt="%.1f%%", padding=3)
-    c.bar_label(bars, labels=[f"{r['each_total']} / {r['total']}" for r in coverage],
-                label_type="center", color="white", fontweight="bold")
-    union = summary["HT"]
-    recovery = (f"{union['matched_scaffolds']} of {union['reference_scaffolds']} recovered "
-                f"({float(union['scaffold_recovery_pct']):.1f}%)")
-    c.text(0.01, 0.94, recovery, transform=c.transAxes, va="top")
-    c.set(xlabel="Reference molecules per scaffold", ylabel="Reference scaffolds found (%)",
-          ylim=(0, 107), yticks=range(0, 101, 25))
-
-    # HT is a deduplicated union, with each scaffold assigned to its first block.
-    blocks = read("by_25_rounds.csv")
-    counts = {(r["set"], r["first_round"]): int(r["added_absent"]) for r in blocks}
-    rows = []
-    for r in blocks:
-        if r["set"] == "HT":
-            start = r["first_round"]
-            rows.append([f"{start}–{r['last_round']}",
-                         *[f"{counts[k, start]:,}" for k in ("H", "T", "HT")],
-                         f"{float(r['added_absent_per_1000_added_unique']):.0f}"])
-    _table(d, ["Rounds", "H", "T", "Union", "Union per 1,000\nnew molecules"],
-           rows, [0.16, 0.15, 0.15, 0.21, 0.33],
-           ["#F0F3F5", "#DAEAF2", "#F7E5DA", "#DCEFEA", "#DCEFEA"],
-           f"{int(union['absent_scaffolds']):,} scaffolds among "
-           f"{int(union['valid_unique']):,} distinct molecules")
-
-    shared = json.loads((data / "shared_summary.json").read_text(encoding="utf-8-sig"))["shared"]
-    retained = {r["task"]: int(r["retained_cyclic"]) for r in read("retention.csv")}
-    both = shared["pair"]
-    totals = [retained["H"] - both, both, retained["T"] - both]
-    e.grid(False)
-    bars = e.barh(["H only", "Both", "T only"], totals, height=0.56, color=[H, BOTH, T])
-    e.bar_label(bars, labels=[f"{v:,}" for v in totals], padding=4)
-    e.invert_yaxis()
-    e.set(xlim=(0, max(totals) * 1.16), xlabel=f"Retained scaffolds (union = {sum(totals):,})")
-
-    # The denominator here is restricted to scaffolds observed by both tasks.
-    single = shared["union"] - both
-    _table(f, [f"Shared pool\nn = {shared['rings']:,}", "Retained in T", "Excluded in T"],
-           [["Retained in H", f"{both:,}", f"{shared['only_h']:,}"],
-            ["Excluded in H", f"{shared['only_t']:,}", f"{shared['neither']:,}"]],
-           [0.34, 0.33, 0.33], ["#DAEAF2", "#F7E5DA", "#F0F3F5"],
-           f"{single:,} of {shared['union']:,} retained by one task only "
-           f"({single / shared['union']:.1%})")
-
-    ranked = read("shared_counts.csv")
-    ranks = [int(r["rank"]) for r in ranked]
-    for task, color, sign in [("H", H, 1), ("T", T, -1)]:
-        vals = np.array([int(r[task + "_records"]) for r in ranked])
-        g.bar(ranks, sign * vals, width=0.82, color=color, label=f"{task} (n = {vals.sum()})")
-    g.axhline(0, color=INK, lw=0.8)
-    g.set(xlim=(0, len(ranks) + 1), xlabel="Scaffold rank by combined count",
-          ylabel="Qualified molecules", xticks=[1, 10, 20, 30, 40, 50, len(ranks)])
-    g.set_yticks(range(-10, 21, 5), labels=[str(abs(i)) for i in range(-10, 21, 5)])
-    g.legend(ncols=2, loc="upper right")
-
-    # One dot per scaffold, stacked at the archived precision of 0.01 g/cm³.
-    deltas = [float(r["H_minus_T_g_cm3"]) for r in read("representative_pairs.csv")]
-    for value, count in sorted(Counter(deltas).items()):
-        h.scatter([value] * count, range(1, count + 1), s=27, color=BOTH, linewidths=0)
-    q1, median, q3 = np.percentile(deltas, [25, 50, 75])
-    h.text(0.96, 0.93, f"{sum(v > 0 for v in deltas)} of {len(deltas)} higher in H\n"
-           f"Median  {median:+.2f} g cm⁻³\nMiddle 50%  {q1:+.2f} to {q3:+.2f}",
-           transform=h.transAxes, ha="right", va="top", linespacing=1.5,
-           bbox={"facecolor": "white", "edgecolor": "none"})
-    h.set(xlim=(0, max(deltas) + 0.02), ylim=(0, max(Counter(deltas).values()) + 1),
-          xlabel="Predicted density difference, H − T (g cm⁻³)", ylabel="Scaffold pairs")
+from main_figures.plot_benchmark import (read, save, panels, table, key, STYLE,
+                                         H, T, DARK, GREY, GOLD, INK)
 
 
 def render(root, out):
-    """Write Fig4.pdf and Fig4.png to the provided output directory."""
-    style = {"font.family": "DejaVu Sans", "font.size": 10, "text.color": INK,
-             "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": GREY,
-             "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
-             "legend.frameon": False, "legend.fontsize": 9, "pdf.fonttype": 42}
-    with plt.rc_context(style):
-        fig, axes = plt.subplots(4, 2, figsize=(12, 13.5), facecolor="white")
-        try:
-            fig.suptitle("Figure 4    Scaffold discovery and task-specific selection",
-                         x=.02, y=.99, ha="left", fontsize=15, weight="bold")
-            fig.subplots_adjust(left=0.09, right=0.98, bottom=0.055, top=0.938,
-                                wspace=0.25, hspace=0.58)
-            _draw(Path(root) / "long_runs", axes)
-            for ext in ("pdf", "png"):
-                fig.savefig(Path(out) / f"Fig4.{ext}", dpi=160, facecolor="white")
-        finally:
-            plt.close(fig)
+    with plt.rc_context(STYLE):
+        fig, (a,b,c,d,e,f,g,h) = panels(
+            ["New qualifying cyclic molecules in H", "New qualifying cyclic molecules in T",
+             "Earlier families gaining members", "First appearance of retained scaffolds",
+             "C4132 in task H", "C0250 in task H",
+             "Molecules on 56 shared scaffolds", "Predicted density on shared scaffolds"], 12.9)
+        raw = read(root,"analysis/long_blocks.csv")
+        data = {t:[r for r in raw if r["task"] == t] for t in "HT"}
+        blocks = [r["first"]+"–"+r["last"] for r in data["H"]]
+        for ax,task,col in [(a,"H",H),(b,"T",T)]:
+            rows = data[task]
+            bottom = np.zeros(4)
+            for field, colour, name in [("first_qualifying",col,"First"),
+                                        ("extra_earlier_blocks",GOLD,"Earlier family"),
+                                        ("extra_same_block",GREY,"Same interval")]:
+                y = np.array([int(r[field]) for r in rows])
+                ax.bar(blocks, y, bottom=bottom, color=colour, width=.72, label=name)
+                bottom += y
+            for j,count in enumerate(bottom):
+                ax.annotate(f"{count:.0f}",(j,count),ha="center",xytext=(0,4),textcoords="offset points")
+            ax.set(ylim=(0, max(bottom)*1.37), xlabel="Rounds")
+            key(ax,3)
+        for k,(t,col) in enumerate([("H",H),("T",T)]):
+            y = [int(r["earlier_families_growing"]) for r in data[t][1:]]
+            c.bar_label(c.bar(np.arange(3)+.35*(k-.5), y, .35, label="Task "+t, color=col),padding=2)
+        c.set(xticks=range(3),xticklabels=blocks[1:],ylim=(0,157),xlabel="Rounds")
+        key(c,2)
+        vals = [[label] for label in blocks]
+        for z in ("first_valid","first_qualifying"):
+            for t in "HT":
+                for j,row in enumerate(data[t]):
+                    vals[j].append(f"{int(row[z]):,}")
+        table(d,["Rounds","Valid H","Valid T","Qual. H","Qual. T"], vals,[.22,.19,.19,.2,.2])
+        sources = {r["code"]:r for r in read(root,"supplement/five_sources.csv")}
+        for ax,code in [(e,"C4132"),(f,"C0250")]:
+            r = sources[code]
+            values = [["Density (g cm⁻³)", r["density_model_g_cm3"],r["density_crystal_g_cm3"]],
+                      ["Velocity (m s⁻¹)", r["velocity_model_m_s"],r["velocity_calculated_literature_m_s"]]]
+            table(ax, ["Property","Prediction","Literature"], values,[.42,.28,.30], height=.57)
+            ax.text(.5,.87,"First seen in round "+r["first_round"],ha="center",transform=ax.transAxes)
+            ax.text(.5,.03,"Crystal density at "+r["crystal_temperature_K"]+" K. Literature velocity is calculated.",
+                    ha="center",fontsize=8.2,transform=ax.transAxes)
+        pairs = read(root,"long_runs/shared_counts.csv")
+        for t,sign,col in [("H",1,H),("T",-1,T)]:
+            v = [sign*int(r[t+"_records"]) for r in pairs]
+            g.bar(range(1,57), v, color=col, label=f"{t} (n = {abs(sum(v))})")
+        g.axhline(0,color=DARK,lw=.65)
+        g.set(xlim=(-.6,57),xticks=[1,10,20,30,40,50,56],xlabel="Scaffold rank by combined count",
+              ylabel="Qualifying molecules", ylim=(-17,29))
+        g.yaxis.set_major_formatter(lambda x,pos:f"{abs(x):g}")
+        key(g,2)
+        diff = [float(r["H_minus_T_g_cm3"]) for r in read(root,"long_runs/representative_pairs.csv")]
+        for x in sorted(set(diff)):
+            n = diff.count(x)
+            h.scatter([x]*n,range(1,n+1),s=20,c=GOLD)
+        h.set(xlabel="Predicted density difference, H − T (g cm⁻³)",ylabel="Scaffold pairs",
+              ylim=(0,max(diff.count(x) for x in diff)+1.5),xlim=(-.015,max(diff)+.02))
+        h.text(.98,.93,f"Median {np.median(diff):+.2f} g cm⁻³",ha="right",va="top",color=INK,transform=h.transAxes)
+        save(fig,out,4)
