@@ -1,0 +1,4 @@
+-r requirements.txt
+# The reference smoke test used the CPU build of torch.
+torch==2.7.1
+scipy==1.17.1
