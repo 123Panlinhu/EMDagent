@@ -1,10 +1,31 @@
-# EMDagent | Source data and analysis code
+# EMDagent | Workflow, source data and analysis code
 
 **An AI agent increases candidate yield and scaffold coverage in energetic molecule design**
 
-This repository contains the results and analysis scripts for the EMDagent 2.6.16.post1 study. The two searches used predicted properties for screening. The literature comparison distinguishes measured properties, published calculations and values with unverified provenance.
+This repository contains the public EMDagent 2.6.16.post1 workflow, the study results and the scripts used to analyse them. The two searches used predicted properties for screening. The literature comparison distinguishes measured properties, published calculations and values with unverified provenance.
 
 [Main figures](main_figures/index.csv) · [Supplementary figures and tables](source_index.csv) · [Analysis methods](ANALYSIS.md) · [Data dictionary](data_dictionary.md)
+
+## Choose a starting point
+
+| Goal | Download or open | Environment |
+| --- | --- | --- |
+| Run the example offline | [Workflow source](framework/) or [small source ZIP](https://github.com/123Panlinhu/EMDagent/releases/download/workflow-v2.6.16.post1/EMDagent-workflow-2.6.16.post1-source.zip) | Python 3.11 |
+| Run with STMG | [Workflow with weights](https://github.com/123Panlinhu/EMDagent/releases/download/workflow-v2.6.16.post1/EMDagent-workflow-2.6.16.post1-with-STMG.zip) or [weights only](https://github.com/123Panlinhu/EMDagent/releases/download/workflow-v2.6.16.post1/stmg.npz) | Python 3.11 |
+| Check the paper's results | [Frozen data and analysis ZIP](https://github.com/123Panlinhu/EMDagent/archive/4a44106b3e513c86cfe129480a0d8597ea660130.zip) or [run the checks below](#run-the-checks) | Python 3.13 |
+
+### Run the public example
+
+Use a fresh Python 3.11 environment. In a repository checkout, first run `cd framework`. For either workflow ZIP, open the extracted `EMDagent-workflow` directory. Then run
+
+```sh
+python -m pip install -r requirements.txt
+python -m emdagent
+```
+
+The default run uses scripted planning, a small sample deck and an RDKit example modifier. It executes four rounds of tool calls, plan validation, screening and feedback without an API key. The example uses a different screen and modifier from the paper. To use STMG or a live planner, follow the [workflow guide](framework/README.md). The [software release](https://github.com/123Panlinhu/EMDagent/releases/tag/workflow-v2.6.16.post1) includes the model weights and file checksums.
+
+The remaining sections describe the study data and analysis. Use a separate environment for those scripts. To run `framework/verify_archive.py`, pass the extracted **frozen** data directory at commit [`4a44106`](https://github.com/123Panlinhu/EMDagent/tree/4a44106b3e513c86cfe129480a0d8597ea660130). That check expects the original data manifest.
 
 ## Trace a result
 
@@ -85,9 +106,11 @@ The release contains SMILES and archived per-molecule predictions for all 2,998 
 
 ## Code availability
 
-The Python scripts in this repository analyse archived results and draw figures. The [Fig. 2a export script](benchmark/export_fig2a_records.py) records how the molecular table was extracted using the frozen evaluator on the cluster; that evaluator and its reference files are not part of this release. The release excludes the search engine, private generation rules, model weights and external service credentials. It cannot regenerate molecules, retrain the models or repeat the quantum chemical calculations. The optional [upstream aggregation script](quantum/summarise.py) requires two additional input files described in its header. The published checks and redraws work without them.
+The [public workflow](framework/) includes the planner, tool interfaces, protocol checks, a fixed decision policy, the [MIT-licensed example modifier](framework/emdagent/modifiers.py) and STMG inference code. See the [model card](framework/MODEL.md) and [licensing and attribution](framework/NOTICE.md). The [release](https://github.com/123Panlinhu/EMDagent/releases/tag/workflow-v2.6.16.post1) provides the STMG inference weights.
 
-For questions about additional material or access conditions, contact the corresponding authors listed in the manuscript. No independent licence for redistribution of upstream data or models is granted here.
+All 12 policies in the study used the same proprietary modification engine and rule library. The institution retains the intellectual property rights to these components. Editors and reviewers can request confidential access through the handling editor. After publication, researchers may request controlled access from the corresponding authors under an academic collaboration agreement, subject to institutional approval. See [access arrangements](framework/ACCESS.md).
+
+The archived data support statistical reanalysis. Repeating the original searches would also require the study modifier, property predictors, starting inputs and external services. The [Fig. 2a export script](benchmark/export_fig2a_records.py) documents how the molecular table was extracted with a separate frozen evaluator. The evaluator and its reference files are excluded. The optional [upstream aggregation script](quantum/summarise.py) needs two additional inputs described in its header. The checks and redraws above run without them. They do not retrain models or rerun quantum chemical calculations.
 
 ## Software note
 
